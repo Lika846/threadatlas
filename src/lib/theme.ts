@@ -13,6 +13,7 @@ export type Theme = "light" | "dark";
 /**
  * Runs in <head> before the page is painted, so a dark page never flashes light. Re-applies
  * when the system setting changes or another tab changes the choice. Kept in step with
- * `applyTheme` in the theme switch.
+ * `applyTheme` in the theme switch. A fixed literal with no interpolation; the storage key is
+ * written out as `THEME_STORAGE_KEY`'s value (checked by `theme.test.ts`).
  */
-export const THEME_SCRIPT = `(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function apply(){var c=null;try{c=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}d.setAttribute("data-theme",c==="light"||c==="dark"?c:m.matches?"dark":"light")}apply();m.addEventListener("change",apply);window.addEventListener("storage",function(e){if(e.key===${JSON.stringify(THEME_STORAGE_KEY)})apply()})})();`;
+export const THEME_SCRIPT = `(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function apply(){var c=null;try{c=localStorage.getItem("threadatlas-theme")}catch(e){}d.setAttribute("data-theme",c==="light"||c==="dark"?c:m.matches?"dark":"light")}apply();m.addEventListener("change",apply);window.addEventListener("storage",function(e){if(e.key==="threadatlas-theme")apply()})})();`;
