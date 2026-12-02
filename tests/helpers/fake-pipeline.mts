@@ -31,6 +31,12 @@ export type FakeIndexPipelineOptions = FakeFaults & {
   slowMarker?: string;
   slowMs?: number;
   dimensions?: number;
+  /**
+   * "text" (default): one pseudo-random vector per text. "words": the normalised sum of one
+   * pseudo-random vector per word, so texts sharing words are similar (G1e's synthetic archives
+   * with a structure to lay out; still no model).
+   */
+  vectors?: "text" | "words";
 };
 
 export type FakeHooks = {
@@ -66,6 +72,25 @@ function vectorOf(text: string, out: Float32Array, at: number, dims: number): vo
   }
 }
 
+const wordVectors = new Map<string, Float32Array>();
+/** The "words" mode: the sum of each word's own pseudo-random vector, normalised. */
+function wordsVectorOf(text: string, out: Float32Array, at: number, dims: number): void {
+  const sum = new Float64Array(dims);
+  for (const w of text.toLowerCase().match(/\p{L}+/gu) ?? []) {
+    let v = wordVectors.get(w);
+    if (!v) {
+      v = new Float32Array(dims);
+      vectorOf(w, v, 0, dims);
+      wordVectors.set(w, v);
+    }
+    for (let d = 0; d < dims; d++) sum[d]! += v[d]!;
+  }
+  let s = 0;
+  for (const x of sum) s += x * x;
+  const norm = Math.sqrt(s) || 1;
+  for (let d = 0; d < dims; d++) out[at + d] = s > 0 ? sum[d]! / norm : 0;
+}
+
 export function createFakeIndexPipeline(opts: FakeIndexPipelineOptions, hooks: FakeHooks): EmbeddingPipeline {
   const dims = opts.dimensions ?? 384;
   return {
@@ -87,7 +112,7 @@ export function createFakeIndexPipeline(opts: FakeIndexPipelineOptions, hooks: F
         if (has(batch, opts.poisonMarker)) throw new Error("synthetic native failure");
         if (opts.batchDelayMs) await sleep(opts.batchDelayMs);
         if (has(batch, opts.slowMarker)) await sleep(opts.slowMs ?? 250);
-        batch.forEach((t, i) => vectorOf(t, out, (b + i) * dims, dims));
+        batch.forEach((t, i) => (opts.vectors === "words" ? wordsVectorOf : vectorOf)(t, out, (b + i) * dims, dims));
         if (has(batch, opts.nanMarker)) out[b * dims] = Number.NaN;
         hooks.onBatchEnd?.(batch.length);
       }

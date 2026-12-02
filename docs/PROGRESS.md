@@ -10,7 +10,7 @@ reconstructed rules (R…). The decisions that shaped the product are summarised
 the sections that other documents cite (*M1 exit audit*, *M2.0 spike*, *M2 exit check*,
 *Prisma verification*, *Migrating an existing database*) are kept here in short form.
 
-_Last updated: 2026-11-19_
+_Last updated: 2026-12-02_
 
 ## Status
 
@@ -20,10 +20,14 @@ _Last updated: 2026-11-19_
 | M1 — Import and browse | ✅ Done (2026-11-07). See *M1 exit audit* |
 | M2 — Keyword search (SQLite FTS5) | ✅ Done (2026-11-09). See *M2 exit check* |
 | M3 — Theme grouping | ⚪ Not started (after M5) |
-| M4 — Interactive map | 🟡 Map-first layout: themes and topics in a synchronized outline, map and panel, state in the URL, keyboard-accessible, list-first on phones (2026-11-19). Experimental: settings chosen on synthetic data |
+| M4 — Interactive map | 🟡 Map-first layout: themes and topics in a synchronized outline, map and panel, state in the URL, keyboard-accessible, list-first on phones (2026-11-19). Experimental: settings chosen on synthetic data. Since D4.1e (ADR 0003 decision 8, awaiting review): the map groups topical sections by default, so a conversation can belong to several themes (adaptive themes, chunk-vote associations), with improved theme names; whole conversations are one switch away. The D0–D5 research phase is concluded; rediscovery gains are not shown |
 | M5 — Semantic retrieval | 🟡 Search by meaning done (2026-11-12); related conversations (2026-11-18). Open: a larger model for cross-language search, independent relevance judgements |
+| G1 — Knowledge graph and global semantic landscape | ✅ Done (2026-12-02). Ego graph (G1a–G1c.1), global graph server model (G1e) and the Graph page's landscape (G1f), approved after a positive but subjective exploratory evaluation on the owner's archive; not a controlled demonstration of better rediscovery. ADR 0004 |
+| G1g — Layout stability across imports | ⏸ Deferred: optional future improvement |
+| G2 — Rediscover | ⚪ Next major phase; not started (proposal first) |
+| G3 — Timeline | ⚪ Planned, after G2 |
 | M6 — Assistant over your archive | ⚪ Not started |
-| M7 — Portfolio release | 🟡 Release review done (2026-11-19): verification, privacy audit, clean installs, documentation. Not published yet |
+| M7 — Portfolio release | ✅ 0.1.0 published (2026-11-20). The section map, research phase and graph are prepared as the next public update (2026-12-02), not yet published |
 
 ## What works
 
@@ -42,7 +46,9 @@ _Last updated: 2026-11-19_
 - **Search by meaning:** a local multilingual model (`multilingual-e5-small`, run with ONNX
   Runtime in a separate process) indexes the conversations on request. Results combine
   exact-word and meaning matches. Nothing leaves the machine.
-- **Map** (experimental): conversations grouped into themes and, within them, topics. Wide
+- **Map** (experimental): conversations grouped into themes and, within them, topics; by
+  default their topical sections are grouped, so a conversation that covers several subjects
+  is found under each, and whole conversations are one switch away (D4.1e). Wide
   screens show an outline, a React Flow map and the selection's conversations side by side,
   from the same data; the selection is in the URL (Back and reload keep it). Small screens and
   200% zoom show the list first. The grouping corrects
@@ -50,14 +56,41 @@ _Last updated: 2026-11-19_
   together. The earlier k-means map stays available as a baseline (`/map?method=kmeans`).
 - **Related conversations** (experimental) on each conversation page, with a passage from
   each side that explains the link.
+- **Connections (knowledge graph, G1; the landscape's focus mode):** from a conversation (or the map's
+  selected conversation), its similar conversations and their themes as a list and a drawing;
+  expand a conversation to follow links further, collapse, or make another the focus. Every
+  link shows why it exists (score and passages; theme membership with links to the parts). A
+  derived read model with nothing stored (ADR 0004); the map stays the main interface.
+  **Revised direction (2026-11-30; done 2026-12-02):**
+  - a global semantic graph of all conversations becomes the primary graph view, with its own
+    navigation item; the ego graph becomes its focus mode (ADR 0004 decision 10,
+    `docs/g1-global-graph-proposal.md`);
+  - the G1e.0 layout spike (synthetic data; `docs/spikes/g1e0-layout/`) compared PCA, UMAP and
+    ForceAtlas2; after the owner's visual review the layout is UMAP with a PCA start, a fixed
+    seed, 15 neighbours and `minDist` 0.5;
+  - G1e (approved 2026-12-01) prepares the graph in a background worker from the
+    related conversations' vectors: its edges are exactly the related lists, its layout
+    reproducible per index state, evidence computed when a link is inspected; read-only
+    `/api/graph` endpoints (`docs/spikes/g1-graph/g1e/`);
+  - G1f (approved and committed 2026-12-02): **Graph** in the navigation (and **Open the
+    graph** on the home page, beside **Open the map**) opens the
+    semantic landscape: every indexed conversation at its prepared position (Sigma.js and
+    Graphology, WebGL), theme colours with a filter, titles as you zoom in, lines only for the
+    conversation pointed at or selected, a panel with each link's score, provenance and
+    on-request evidence, primary and secondary themes with their parts, title search, the ego
+    graph as focus mode, and a list as the accessible equivalent and no-WebGL fallback
+    (`docs/spikes/g1-graph/g1f/`). The owner's exploratory use on a real archive was positive
+    (one person, subjective); G1g, layout stability across imports, is deferred.
 - **Delete all imported data** with confirmation, including the search and semantic
   indexes.
 
 ## Main decisions
 
 - **Local-first and private by design** (ADR 0001): Next.js bound to `127.0.0.1`, a strict
-  Content Security Policy (`'self'`), telemetry off for Next.js and Prisma, no network code
-  in the app, a Host-header check against DNS rebinding. The test suites check this by
+  Content Security Policy (`'self'`), telemetry off for Next.js and Prisma, no outbound
+  requests at run time (the browser talks only to the local server over HTTP, the server to
+  its inference process over IPC; the model is downloaded once, by `npm run model:fetch`), a
+  Host-header check against DNS rebinding. The test suites check this by
   observation (a browser request guard, connection sampling), which can't prove zero
   traffic.
 - **Storage:** one SQLite file through Prisma 7 with the better-sqlite3 adapter. The app
@@ -76,6 +109,13 @@ _Last updated: 2026-11-19_
   15 (spike v3). Themes are named from a fixed vocabulary of everyday subjects matched by the
   local model (precomputed vectors, checked against the model version); topics by their two most
   typical titles. The result is cached in memory per index state and titles; nothing is stored.
+- **Section-based grouping** (ADR 0003, research phase D0–D5, concluded 2026-11-28): long
+  conversations are not one subject, so the map's default groups their topical sections (D2),
+  with the adaptive theme cut (D3d) and chunk-vote secondary associations (D3c), and names
+  themes by the improved rule (D4.1d.1): duplicates allowed, qualifiers only with member
+  agreement, "Mixed" only from a two-part split, otherwise a content name. Chosen in the owner's
+  single-user exploratory evaluation (D5) on top of synthetic evaluations; not shown to be more
+  accurate or to improve rediscovery. Evidence by kind: `docs/evaluation.md`.
 - **Search ranking (experimental until checked on real data):** each passage's score is reduced
   by half its mean similarity to those everyday subjects, so generic passages don't crowd out
   real matches (`docs/spikes/search-v3/`). Applied only when search runs the production model, a
@@ -218,16 +258,40 @@ tables, indexes and triggers, unchanged data, `migrate status`, `npm run db:chec
   thresholds and the subject vocabulary may need adjusting on a real or much larger archive
   ([limitations.md](limitations.md)). With at most 15 themes, some are broad (career, study and family
   together on one test set). Theme names are English.
-- **First map after a server restart** takes a few seconds on a large archive (about 6 s at
-  3,000 conversations). Other pages wait up to 1.5 s meanwhile, while the vectors and message
-  languages are read on the main thread; the tree itself runs in a worker. After indexing, the
-  map is prepared in the background.
+- **Misleading theme names** (found in a usability session, 2026-11-26; reproduced on synthetic
+  data; audit in `docs/spikes/d4.1d-naming/`). The original rule used each vocabulary name once
+  and always gave one. The improved rule (`docs/spikes/d4.1d1-naming/`), the default since
+  D4.1e, roughly halves misleading names on an independent synthetic set and was preferred in
+  the owner's evaluation, but heterogeneous or residual themes can still get a name that fits
+  part of them, a title-based fallback can describe only one topic, and specialised subjects
+  are missing from the vocabulary.
+- **Heterogeneous themes** (D5): some themes hold apparently unrelated conversations, and some
+  "also touching on" associations are minor or wrong. Confidence-aware handling is backlog
+  (`docs/d4.1-implementation-plan.md`).
+- **First map after indexing or a server restart** takes time on a large archive: the default
+  section map about 36 s for 2,953 long synthetic conversations (7,103 sections), whole
+  conversations about 12 s. The whole preparation runs in a worker thread (D4.1c.1), so other
+  pages stay responsive; after indexing, the section map is prepared in the background.
 - **Search close matches:** for vague queries in an archive full of near-identical template
   conversations, the close-match tier grows (4 → 15 on one test query).
-- **npm audit** (2026-11-19): 9 advisories, none reachable at runtime. In production
-  dependencies: `adm-zip`, which only onnxruntime-node's install script uses, to unpack Linux GPU
-  add-ons that ThreadAtlas skips; its fix needs onnxruntime-node 1.31, which has no Intel macOS
-  binary. The rest is in lint tooling (typescript-eslint, minimatch).
+- **npm audit** (2026-12-02, after updating `cross-spawn` 7.0.6 → 7.1.2 in the lockfile,
+  which fixed GHSA-ghv9-86vm-4v8m): 11 advisories remain in 3 packages (npm counts 12 affected
+  packages including their dependents: 5 high, 7 moderate, none critical), each checked against
+  its dependency path. None is in code the app runs while serving:
+  - **`adm-zip` 0.5.18** (high; GHSA-xcpc-8h2w-3j85, GHSA-vwc7-r8mq-g2x9, GHSA-7q85-xj36-vmfc,
+    GHSA-rcw4-f5rp-g42v, GHSA-j5f4-cc29-5x44, GHSA-p634-w6r4-rjp2, GHSA-c6fg-446q-cg94,
+    GHSA-8238-w5pm-2374; all ≤ 0.6.0). Path: `onnxruntime-node` 1.23.2 → `adm-zip`. Used only by
+    onnxruntime-node's install script (`script/install-utils.js`) to unpack CUDA packages it
+    downloads from NuGet on Linux x64; nothing on macOS, and nothing at all with
+    `ONNXRUNTIME_NODE_INSTALL=skip`. The fix needs onnxruntime-node ≥ 1.31, which has no Intel
+    macOS binary.
+  - **`effect` 3.20.0** (high; GHSA-7589-6fvf-x4pw, ReDoS in `Schema.TemplateLiteral`, ≤ 3.22.0).
+    Path: `prisma` 7.10.1 → `@prisma/config` → `effect`. Loaded only by the Prisma CLI
+    (`npm run db:*`) to read this repository's `prisma.config.ts`; `@prisma/config` doesn't use
+    `Schema.TemplateLiteral`, and the app's Prisma Client doesn't load it. npm's only offered
+    fix is a downgrade to Prisma 6.
+  - **`minimatch` 3.x** under `@typescript-eslint/typescript-estree` (moderate;
+    GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). Lint tooling only, on this repository's files.
 - **Not yet done:** an automated accessibility audit (the tests check landmarks, the skip
   link, keyboard order, focus and colour contrast by hand or by measurement); a real screen
   reader, Safari, Firefox and touch devices.

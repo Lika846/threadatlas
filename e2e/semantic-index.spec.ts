@@ -110,6 +110,7 @@ test("a missing model file: the panel and the home page say how to install it, a
   await expect(homeStep(page, "index")).toHaveAttribute("data-state", "current");
   await expect(homeStep(page, "index").getByRole("link", { name: "Continue indexing" })).toHaveAttribute("href", "/import#semantic-index-title");
   await expect(homeStep(page, "explore")).toHaveAttribute("data-state", "available");
+  await expect(homeStep(page, "explore").getByRole("link", { name: "Open the graph" })).toHaveAttribute("href", "/graph");
   const aside = `${MODEL_FILE}.aside`;
   fs.renameSync(MODEL_FILE, aside);
   try {
@@ -134,6 +135,21 @@ test("a missing model file: the panel and the home page say how to install it, a
   await page.goto("/");
   await expect(homeStep(page, "index")).toHaveAttribute("data-state", "done");
   await expect(homeStep(page, "explore")).toHaveAttribute("data-state", "current");
+  // The map stays the primary action; the graph follows it, as a secondary button.
+  const explore = homeStep(page, "explore").getByRole("link");
+  await expect(explore).toHaveText(["Open the map", "Open the graph", "Search", "All conversations"]);
+  const cls = (name: string) => homeStep(page, "explore").getByRole("link", { name }).getAttribute("class");
+  expect(await cls("Open the graph")).toBe(await cls("Search"));
+  expect(await cls("Open the map")).not.toBe(await cls("Open the graph"));
+  for (const viewport of [{ width: 375, height: 812 }, { width: 640, height: 400 }]) {
+    await page.setViewportSize(viewport);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await homeStep(page, "explore").getByRole("link", { name: "Open the graph" }).click();
+  await expect(page).toHaveURL("/graph");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.goto("/");
   await homeStep(page, "explore").getByRole("link", { name: "Open the map" }).click();
   await expect(page).toHaveURL("/map");
 });

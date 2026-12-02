@@ -5,6 +5,7 @@ const SECTIONS = [
   { label: "Conversations", path: "/conversations" },
   { label: "Search", path: "/search" },
   { label: "Map", path: "/map" },
+  { label: "Graph", path: "/graph" },
   { label: "Import", path: "/import" },
   { label: "Settings", path: "/settings" },
 ] as const;

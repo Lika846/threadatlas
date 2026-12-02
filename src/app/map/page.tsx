@@ -4,9 +4,16 @@ import { Suspense } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { getDb } from "@/lib/db/client";
 import { buildAtlas, type Atlas } from "@/lib/semantic/topics/atlas";
-import { atlasHref, parseAtlasParams, selectionOf, topicName, type AtlasParams, type Selection } from "@/lib/semantic/topics/atlas-view";
+import { atlasConversation, atlasHref, baseOf, honouredParams, mainThemeOf, parseAtlasParams, sectionDetails, selectionOf, themeCount, themesOf, topicName, withNaming, type AtlasParams, type SectionDetails, type Selection } from "@/lib/semantic/topics/atlas-view";
+import { TreeUnavailableError } from "@/lib/semantic/topics/hierarchy-host";
+import { messageHrefs, targetKey } from "@/lib/semantic/topics/message-links";
+import { mapExperimentsEnabled, SECTION_CONFIG_LABELS } from "@/lib/semantic/topics/section-config";
 import { AtlasOutline } from "./atlas-outline";
-import { AtlasPanel } from "./atlas-panel";
+import { AtlasPanel, type PanelDetails, type PickedConversation } from "./atlas-panel";
+import { ConfigSwitch } from "./config-switch";
+import { FallbackNote } from "./fallback-note";
+import { MethodSwitch } from "./method-switch";
+import { NamingSwitch } from "./naming-switch";
 import { TopicMapView, type AtlasMapData } from "./topic-map";
 import { LINK, NOTE } from "@/components/styles";
 
@@ -22,8 +29,9 @@ const TAB = "rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-2 
 const NOTE_BOX = `mt-4 max-w-prose ${NOTE.warning}`;
 
 /** The map's data: themes, and the selected theme's first topics. Same URLs as the outline. */
-function mapData(atlas: Atlas, params: AtlasParams, selection: Selection): AtlasMapData {
-  const base = { method: params.method, view: params.view };
+function mapData(atlas: Atlas, params: AtlasParams, selection: Selection, details: SectionDetails | null): AtlasMapData {
+  const related = new Set(details?.related.map((r) => r.theme.id) ?? []);
+  const base = baseOf(params);
   const selectedTheme = selection.kind === "theme" || selection.kind === "topic" || selection.kind === "loose" ? selection.theme.id : null;
   return {
     total: atlas.themes.reduce((n, t) => n + t.typical.length, 0),
@@ -34,9 +42,10 @@ function mapData(atlas: Atlas, params: AtlasParams, selection: Selection): Atlas
       return {
         id: t.id,
         name: t.name,
-        count: t.typical.length,
+        count: themeCount(t),
         href: atlasHref({ ...base, theme: t.id }),
         selected,
+        related: related.has(t.id),
         topics: topics.map((p) => ({
           id: p.id,
           label: p.titles[0] ?? "Untitled conversations",
@@ -87,42 +96,89 @@ function tabClass(current: boolean): string {
  * list first: the outline, or the selection's conversations once something is selected, with
  * the map one tap away (`?view=map`). Everything is in the URL (`atlas-view.ts`).
  * `?method=kmeans` shows the k-means baseline. Nothing is stored and no model runs.
+ *
+ * **Production (D4.1e).** The map groups conversations by their topical sections (the default,
+ * configuration C: adaptive themes with chunk-vote secondaries), where a conversation can be
+ * found through several themes: the panel marks its main theme and the themes it touches on, and
+ * links to the start of each part (`message-links.ts`). The grouping switch offers whole
+ * conversations instead (`?method=conversations`); the choice is kept in every map link. Both
+ * maps show the improved theme names. If the section map can't be shown, the page says why on
+ * every visit (`FallbackNote`) and the switch keeps "Sections" as the choice.
+ *
+ * With map experiments enabled on the server (`THREADATLAS_MAP_EXPERIMENTS=1`), two independent
+ * evaluation settings are offered:
+ * - the section map's configurations A, B and C (`ConfigSwitch`, `?config=`, D4.1d);
+ * - on both maps, the theme naming (`NamingSwitch`, `?naming=original`, D4.1d.1), which only
+ *   picks which prepared names are shown.
+ *
+ * Otherwise both parameters are ignored and neither switch is shown.
+ *
+ * **Knowledge graph (G1).** `?conversation=<id>` (from the conversation page and the graph)
+ * selects a conversation: its main theme is selected unless `theme` says otherwise, and the
+ * panel shows it with a link to its connections (`/graph`).
  */
 export default async function MapPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const params = parseAtlasParams(await searchParams);
+  const parsed = parseAtlasParams(await searchParams);
+  const experiments = mapExperimentsEnabled();
+  const params: AtlasParams = honouredParams(parsed, experiments);
   // The header renders at once; the atlas streams in when ready (the first time after indexing,
-  // its tree takes a few seconds in a worker thread, `hierarchy-host.ts`).
+  // it is prepared in a worker thread, which can take seconds: `atlas-host.ts`).
   return (
     <div data-layout="wide">
       <h1 className="text-3xl font-semibold tracking-tight">Map</h1>
       <p className="mt-2 max-w-prose text-neutral-600 dark:text-neutral-400">
         Your conversations grouped by meaning into themes and topics, in any language. A rough guide for exploring, not categories.
       </p>
+      <MethodSwitch params={params} />
+      {experiments && params.method === "sections" && <ConfigSwitch params={params} />}
+      {experiments && params.method !== "kmeans" && <NamingSwitch params={params} />}
+      {/* Keyed by method (and the section map's configuration): switching mounts a new boundary, so
+          "Preparing the map…" shows at once instead of the old map staying until the new one is
+          computed (D4.1c). */}
       <Suspense
+        key={params.method === "sections" ? `sections:${params.config}` : params.method}
         fallback={
           <p role="status" className="mt-6 text-neutral-600 dark:text-neutral-400" data-testid="atlas-preparing">
             Preparing the map…
           </p>
         }
       >
-        <AtlasBody params={params} />
+        <AtlasBody params={params} experiments={experiments} />
       </Suspense>
     </div>
   );
 }
 
-async function AtlasBody({ params }: { params: AtlasParams }) {
+/** The section map's panel details, with links to the start of each part (`message-links.ts`). */
+async function panelDetails(atlas: Atlas, params: AtlasParams, selection: Selection): Promise<PanelDetails | null> {
+  const details = sectionDetails(atlas, selection, params);
+  if (!details) return null;
+  const targets = [...details.partStart.values()];
+  const hrefs = targets.length > 0 ? await messageHrefs(getDb(), targets).catch(() => new Map<string, string>()) : new Map<string, string>();
+  const partHref = new Map<string, string>();
+  for (const [id, t] of details.partStart) {
+    const href = hrefs.get(targetKey(t));
+    if (href) partHref.set(id, href);
+  }
+  return { ...details, partHref };
+}
+
+async function AtlasBody({ params: requested, experiments }: { params: AtlasParams; experiments: boolean }) {
+  let params = requested;
   let atlas: Atlas | null;
+  let failure: "database" | "tree" = "database";
   try {
-    atlas = await buildAtlas(getDb(), { method: params.method });
-  } catch {
+    // The naming (D4.1d.1) only picks which prepared names are shown: nothing is computed again.
+    atlas = withNaming(await buildAtlas(getDb(), { method: params.method, config: params.config }), params.naming);
+  } catch (e) {
     atlas = null;
+    if (e instanceof TreeUnavailableError) failure = "tree";
   }
   if (atlas === null)
     return (
       <>
         <p role="alert" className="mt-6">
-          The map is not available: the database could not be read.
+          {failure === "tree" ? "The map couldn't be prepared this time; it will be tried again in a few minutes." : "The map is not available: the database could not be read."}
         </p>
       </>
     );
@@ -147,7 +203,12 @@ async function AtlasBody({ params }: { params: AtlasParams }) {
       </>
     );
 
+  // A selected conversation (G1) without a theme selects its main theme.
+  const conversation = params.conversation ? atlasConversation(atlas, params.conversation) : null;
+  if (conversation && params.theme === null) params = { ...params, theme: mainThemeOf(atlas, conversation.id) };
+  const picked: PickedConversation | null = conversation ? { conversation, ...themesOf(atlas, conversation.id) } : null;
   const selection = selectionOf(atlas, params);
+  const details = await panelDetails(atlas, params, selection);
   const selected = selection.kind !== "none";
   const showMap = params.view === "map";
   // Small screens: one of outline, panel or map; large screens: all three.
@@ -156,6 +217,7 @@ async function AtlasBody({ params }: { params: AtlasParams }) {
   const mapClass = showMap ? "block" : "hidden lg:block";
   return (
     <>
+      {atlas.fallback && <FallbackNote fallback={atlas.fallback} />}
       {atlas.ungrouped.length > 0 && <NotIndexedYet count={atlas.ungrouped.length} />}
       <nav aria-label="Map view" className="mt-4 flex flex-wrap gap-1 lg:hidden">
         <Link href={atlasHref({ ...params, view: "list", all: false })} scroll={false} aria-current={!showMap ? "page" : undefined} className={tabClass(!showMap)}>
@@ -170,17 +232,29 @@ async function AtlasBody({ params }: { params: AtlasParams }) {
         <div className={`${outlineClass} lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto lg:pr-1`}>
           <AtlasOutline atlas={atlas} params={params} selection={selection} />
           <p className="mt-4 px-2 text-sm text-neutral-600 dark:text-neutral-400">
-            {params.method === "kmeans" ? (
+            {atlas.method === "kmeans" ? (
               <>
                 Showing the k-means baseline (one level, without the language correction).{" "}
-                <Link href={atlasHref({ view: params.view })} className={LINK}>
-                  Back to themes and topics
+                <Link href={atlasHref({ method: "topics", config: params.config, naming: params.naming, view: params.view })} className={LINK}>
+                  Back to whole conversations
                 </Link>
                 .
               </>
-            ) : (
+            ) : atlas.method === "sections" ? (
               <>
-                <Link href={atlasHref({ method: "kmeans", view: params.view })} className={LINK}>
+                Grouped by sections
+                {experiments && (
+                  <>
+                    {" "}
+                    (configuration {SECTION_CONFIG_LABELS[atlas.sections?.config ?? params.config].letter}: {SECTION_CONFIG_LABELS[atlas.sections?.config ?? params.config].label.toLowerCase()})
+                  </>
+                )}
+                : a conversation that covers several subjects is listed under its main theme and also under each theme it touches on.
+              </>
+            ) : atlas.fallback ? null : (
+              <>
+                Grouped by whole conversations: each conversation is listed under one theme.{" "}
+                <Link href={atlasHref({ method: "kmeans", config: params.config, naming: params.naming, view: params.view })} className={LINK}>
                   Compare with the k-means baseline
                 </Link>{" "}
                 (the earlier one-level grouping).
@@ -192,10 +266,10 @@ async function AtlasBody({ params }: { params: AtlasParams }) {
           <noscript>
             <p className={NOTE_BOX}>The map needs JavaScript; the list next to it has the same themes and topics.</p>
           </noscript>
-          <TopicMapView data={mapData(atlas, params, selection)} className="h-[70vh] min-h-[24rem] lg:h-[calc(100vh-14rem)]" />
+          <TopicMapView data={mapData(atlas, params, selection, details)} className="h-[70vh] min-h-[24rem] lg:h-[calc(100vh-14rem)]" />
         </div>
         <div className={`${panelClass} mt-6 lg:mt-0 lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto`}>
-          <AtlasPanel atlas={atlas} params={params} selection={selection} />
+          <AtlasPanel atlas={atlas} params={params} selection={selection} details={details} picked={picked} />
         </div>
       </div>
     </>

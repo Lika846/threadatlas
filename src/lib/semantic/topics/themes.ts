@@ -65,7 +65,7 @@ const dot = (a: Float64Array, b: Float64Array) => {
 };
 
 /** Members ordered by closeness to their (unnormalised) average: most typical first, ties by index. */
-function typicalFirst(members: readonly number[], centred: readonly Float64Array[]): number[] {
+export function typicalFirst(members: readonly number[], centred: readonly Float64Array[]): number[] {
   if (members.length === 0) return [];
   const dims = centred[members[0]!]!.length;
   const centroid = new Float64Array(dims);
@@ -84,7 +84,7 @@ function groupsOf(assignment: readonly number[]): number[][] {
   return [...members.values()];
 }
 
-const bySizeThenFirst = (a: readonly number[], b: readonly number[]) => b.length - a.length || Math.min(...a) - Math.min(...b);
+export const bySizeThenFirst = (a: readonly number[], b: readonly number[]) => b.length - a.length || Math.min(...a) - Math.min(...b);
 
 /**
  * Builds the two levels from centred unit vectors in a stable order (the caller's order breaks

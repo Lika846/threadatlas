@@ -1,0 +1,18 @@
+{
+ "note": "Frozen on 2026-11-24 after the development grid (selection rule amended once on dev, see README) and before any held-out run. Parameters follow the declared rule in hierarchy.mts. Criteria compare a hierarchy with D2 (and the theme-count control) on the same held-out runs; a hierarchy is accepted as a candidate only if it meets all of them. chunkCriteria compare the frozen D3c chunk votes on the candidate hierarchy with the same votes on D2.",
+ "adaptive": { "minShare": 0.025, "shed": "keep" },
+ "topic": { "minShare": 0.01, "attachQuantile": 0 },
+ "criteria": {
+  "coverageGain": 0.1,
+  "overCountGain": 0.05,
+  "recallGain": 0.05,
+  "b3Drop": 0.01,
+  "incorrectRise": 0.02,
+  "fragmentationRise": 0.05,
+  "multiDrop": 0.05,
+  "unassignedMax": 0.1,
+  "largestRise": 0.05,
+  "msShare": 0.1
+ },
+ "chunkCriteria": { "multiGain": 0.05, "incorrectRise": 0.02 }
+}

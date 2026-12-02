@@ -24,6 +24,13 @@
     "db:check-migrations": "CHECKPOINT_DISABLE=1 PRISMA_HIDE_UPDATE_MESSAGE=1 node scripts/check-migrations.mjs < /dev/null",
     "db:deploy": "umask 077 && CHECKPOINT_DISABLE=1 PRISMA_HIDE_UPDATE_MESSAGE=1 prisma migrate deploy < /dev/null",
     "model:fetch": "node scripts/model-fetch.ts",
+    "diagnose": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/diagnose.ts",
+    "diagnose:grouping": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/compare-grouping.ts",
+    "diagnose:sections": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sections.ts",
+    "diagnose:intent": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/intent.ts",
+    "diagnose:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/content.ts",
+    "diagnose:associations": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/associations.ts",
+    "diagnose:hierarchy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/hierarchy.ts",
     "concepts:embed": "node scripts/concept-vectors.ts"
   },
   "dependencies": {
@@ -32,10 +39,13 @@
     "@prisma/client": "7.10.1",
     "@xyflow/react": "12.12.0",
     "better-sqlite3": "12.11.1",
+    "graphology": "0.26.0",
     "next": "16.4.6",
     "onnxruntime-node": "1.23.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "sigma": "3.0.3",
+    "umap-js": "1.4.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -46,6 +56,7 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "graphology-types": "0.24.8",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.4",
     "typescript": "5.9.3",

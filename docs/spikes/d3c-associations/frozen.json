@@ -1,0 +1,16 @@
+{
+ "note": "Frozen on 2026-11-24 after the development grid and before any held-out run. Parameters follow the declared rule in associations.mts (highest dev macro F1 with focused false rate at most D2 + 5 points; near ties to the most conservative value). Criteria compare a method with D2 on the same runs; a method is accepted as a candidate only if it meets all of them on the held-out set.",
+ "params": { "section": 0.02, "chunks": 0.2, "roles": 0.05, "content": 0 },
+ "criteria": {
+  "recoveryGain": 0.2,
+  "f1Gain": 0.02,
+  "precisionDrop": 0.03,
+  "focusedFalseMax": 0.05,
+  "focusedFalseRise": 0.05,
+  "focusedSubjectsMax": 1.1,
+  "incidentalRise": 0.1,
+  "sequentialDrop": 0.05,
+  "primaryDrop": 0.01,
+  "msShare": 0.25
+ }
+}

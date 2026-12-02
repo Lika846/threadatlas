@@ -37,6 +37,7 @@ import { resolveModelDir, verifyModelDir } from "../model-files.ts";
 import { E5_SMALL_MANIFEST } from "../model-manifest.ts";
 import { runIndexer, type IndexerResult, type LiveIndexerState } from "./indexer.ts";
 import { warmAtlas } from "../topics/atlas.ts";
+import { warmGlobalGraph } from "../graph/global-graph.ts";
 import { computeIndexStatus, type IndexStatus } from "./status.ts";
 import { retryFailed } from "./store.ts";
 
@@ -150,8 +151,9 @@ export async function startIndexing(where: Where = {}): Promise<StartOutcome> {
     }
     s.lastRun = result;
     if (s.session === session) s.session = null;
-    // Prepare the map for the new index in the background (worker thread; never throws).
-    if (result.indexed > 0) warmAtlas(getDb());
+    // Prepare the map for the new index in the background (worker thread; never throws), then the
+    // global graph if it is in use (G1e): one after the other, so their peaks never add up.
+    if (result.indexed > 0) void warmAtlas(getDb()).then(() => warmGlobalGraph(getDb()));
   })();
   return { outcome: "started" };
 }

@@ -1,0 +1,1399 @@
+{
+  "fixed": {
+    "clusters": [
+      {
+        "cluster": "health",
+        "probe": "coherent domain-specific cluster (clinical care)",
+        "accepted": [
+          "Health and wellbeing"
+        ],
+        "names": {
+          "production": {
+            "name": "Health and wellbeing",
+            "fits": true
+          },
+          "nearest": {
+            "name": "Health and wellbeing",
+            "fits": true
+          },
+          "centred": {
+            "name": "Health and wellbeing",
+            "fits": true
+          },
+          "corrected": {
+            "name": "Health and wellbeing",
+            "fits": true
+          },
+          "candidate": {
+            "name": "Health and wellbeing",
+            "fits": true
+          }
+        },
+        "production": {
+          "rank": 1,
+          "similarity": 0.86,
+          "best": {
+            "name": "Health and wellbeing",
+            "similarity": 0.86
+          },
+          "second": {
+            "name": "Money and personal finance",
+            "similarity": 0.839
+          },
+          "spread": 0.064,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Health and wellbeing",
+            "similarity": 0.352
+          },
+          {
+            "name": "Pets and animals",
+            "similarity": 0.115
+          },
+          {
+            "name": "Money and personal finance",
+            "similarity": 0.11
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 0.8,
+          "plurality": {
+            "name": "Health and wellbeing",
+            "share": 0.8
+          }
+        },
+        "parentChild": {
+          "topic": "Illness and symptoms",
+          "parentOfTopic": "Health and wellbeing"
+        },
+        "candidate": {
+          "broad": "Health and wellbeing",
+          "qualifier": "Illness and symptoms",
+          "similarity": 0.352,
+          "margin": 0.237,
+          "confident": true,
+          "name": "Health and wellbeing: Illness and symptoms",
+          "vocabulary": "Health and wellbeing"
+        }
+      },
+      {
+        "cluster": "ml",
+        "probe": "coherent computing cluster (machine learning)",
+        "accepted": [
+          "Programming and software",
+          "Computers, phones and gadgets"
+        ],
+        "names": {
+          "production": {
+            "name": "Languages",
+            "fits": false
+          },
+          "nearest": {
+            "name": "Programming and software",
+            "fits": true
+          },
+          "centred": {
+            "name": "Programming and software",
+            "fits": true
+          },
+          "corrected": {
+            "name": "Programming and software",
+            "fits": true
+          },
+          "candidate": {
+            "name": "Programming and software",
+            "fits": true
+          }
+        },
+        "production": {
+          "rank": 2,
+          "similarity": 0.851,
+          "best": {
+            "name": "Programming and software",
+            "similarity": 0.86
+          },
+          "second": {
+            "name": "Languages",
+            "similarity": 0.851
+          },
+          "spread": 0.047,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Programming and software",
+            "similarity": 0.266
+          },
+          {
+            "name": "Computers, phones and gadgets",
+            "similarity": 0.161
+          },
+          {
+            "name": "Languages",
+            "similarity": 0.08
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 0,
+          "plurality": {
+            "name": "Programming and software",
+            "share": 0.8
+          }
+        },
+        "parentChild": {
+          "topic": "Machine learning and AI",
+          "parentOfTopic": "Programming and software"
+        },
+        "candidate": {
+          "broad": "Programming and software",
+          "qualifier": "Machine learning and AI",
+          "similarity": 0.266,
+          "margin": 0.105,
+          "confident": true,
+          "name": "Programming and software: Machine learning and AI",
+          "vocabulary": "Programming and software"
+        }
+      },
+      {
+        "cluster": "writing",
+        "probe": "heterogeneous: writing help across unrelated subjects",
+        "accepted": [
+          "Writing and creativity"
+        ],
+        "names": {
+          "production": {
+            "name": "Writing and creativity",
+            "fits": true
+          },
+          "nearest": {
+            "name": "Writing and creativity",
+            "fits": true
+          },
+          "centred": {
+            "name": "Writing and creativity",
+            "fits": true
+          },
+          "corrected": {
+            "name": "Writing and creativity",
+            "fits": true
+          },
+          "candidate": {
+            "name": null,
+            "fits": false
+          }
+        },
+        "production": {
+          "rank": 1,
+          "similarity": 0.878,
+          "best": {
+            "name": "Writing and creativity",
+            "similarity": 0.878
+          },
+          "second": {
+            "name": "Languages",
+            "similarity": 0.875
+          },
+          "spread": 0.04,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Writing and creativity",
+            "similarity": 0.165
+          },
+          {
+            "name": "Paperwork, law and bureaucracy",
+            "similarity": 0.153
+          },
+          {
+            "name": "Society and politics",
+            "similarity": 0.147
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 0.6,
+          "plurality": {
+            "name": "Writing and creativity",
+            "share": 0.6
+          }
+        },
+        "parentChild": {
+          "topic": "Homework help",
+          "parentOfTopic": "Home and housing"
+        },
+        "candidate": {
+          "broad": "Writing and creativity",
+          "qualifier": "Essays",
+          "similarity": 0.165,
+          "margin": 0.012,
+          "confident": false,
+          "name": "Proofread my cover letter",
+          "vocabulary": null
+        }
+      },
+      {
+        "cluster": "bread",
+        "probe": "multilingual: one subject in English, Norwegian and Russian",
+        "accepted": [
+          "Food and cooking"
+        ],
+        "names": {
+          "production": {
+            "name": "Food and cooking",
+            "fits": true
+          },
+          "nearest": {
+            "name": "Food and cooking",
+            "fits": true
+          },
+          "centred": {
+            "name": "Food and cooking",
+            "fits": true
+          },
+          "corrected": {
+            "name": "Food and cooking",
+            "fits": true
+          },
+          "candidate": {
+            "name": "Food and cooking",
+            "fits": true
+          }
+        },
+        "production": {
+          "rank": 1,
+          "similarity": 0.875,
+          "best": {
+            "name": "Food and cooking",
+            "similarity": 0.875
+          },
+          "second": {
+            "name": "Gardening and plants",
+            "similarity": 0.851
+          },
+          "spread": 0.066,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Food and cooking",
+            "similarity": 0.398
+          },
+          {
+            "name": "Arts and crafts",
+            "similarity": 0.172
+          },
+          {
+            "name": "Gardening and plants",
+            "similarity": 0.166
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 0.83,
+          "plurality": {
+            "name": "Food and cooking",
+            "share": 0.83
+          }
+        },
+        "parentChild": {
+          "topic": "Bread and baking",
+          "parentOfTopic": "Food and cooking"
+        },
+        "candidate": {
+          "broad": "Food and cooking",
+          "qualifier": "Bread and baking",
+          "similarity": 0.398,
+          "margin": 0.226,
+          "confident": true,
+          "name": "Food and cooking: Bread and baking",
+          "vocabulary": "Food and cooking"
+        }
+      },
+      {
+        "cluster": "radio",
+        "probe": "no vocabulary name fits (amateur radio)",
+        "accepted": [],
+        "names": {
+          "production": {
+            "name": "Music",
+            "fits": false
+          },
+          "nearest": {
+            "name": "Music",
+            "fits": false
+          },
+          "centred": {
+            "name": "Computers, phones and gadgets",
+            "fits": false
+          },
+          "corrected": {
+            "name": "Computers, phones and gadgets",
+            "fits": false
+          },
+          "candidate": {
+            "name": null,
+            "fits": true
+          }
+        },
+        "production": {
+          "rank": 1,
+          "similarity": 0.852,
+          "best": {
+            "name": "Music",
+            "similarity": 0.852
+          },
+          "second": {
+            "name": "Science and nature",
+            "similarity": 0.852
+          },
+          "spread": 0.036,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Computers, phones and gadgets",
+            "similarity": 0.173
+          },
+          {
+            "name": "Music",
+            "similarity": 0.151
+          },
+          {
+            "name": "Cars and transport",
+            "similarity": 0.144
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 0.2,
+          "plurality": {
+            "name": "Science and nature",
+            "share": 0.4
+          }
+        },
+        "parentChild": {
+          "topic": "Homework help",
+          "parentOfTopic": "Home and housing"
+        },
+        "candidate": {
+          "broad": "Computers, phones and gadgets",
+          "qualifier": "Learning an instrument",
+          "similarity": 0.173,
+          "margin": 0.023,
+          "confident": false,
+          "name": "Building a dipole antenna for 40 metres",
+          "vocabulary": null
+        }
+      },
+      {
+        "cluster": "fitness",
+        "probe": "competitor for health names",
+        "accepted": [
+          "Fitness and sport",
+          "Health and wellbeing"
+        ],
+        "names": {
+          "production": {
+            "name": "Fitness and sport",
+            "fits": true
+          },
+          "nearest": {
+            "name": "Fitness and sport",
+            "fits": true
+          },
+          "centred": {
+            "name": "Fitness and sport",
+            "fits": true
+          },
+          "corrected": {
+            "name": "Fitness and sport",
+            "fits": true
+          },
+          "candidate": {
+            "name": "Fitness and sport",
+            "fits": true
+          }
+        },
+        "production": {
+          "rank": 1,
+          "similarity": 0.887,
+          "best": {
+            "name": "Fitness and sport",
+            "similarity": 0.887
+          },
+          "second": {
+            "name": "Health and wellbeing",
+            "similarity": 0.857
+          },
+          "spread": 0.079,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Fitness and sport",
+            "similarity": 0.568
+          },
+          {
+            "name": "Health and wellbeing",
+            "similarity": 0.183
+          },
+          {
+            "name": "Travel and outdoors",
+            "similarity": 0.131
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 1,
+          "plurality": {
+            "name": "Fitness and sport",
+            "share": 1
+          }
+        },
+        "parentChild": {
+          "topic": "Strength training and gym",
+          "parentOfTopic": "Fitness and sport"
+        },
+        "candidate": {
+          "broad": "Fitness and sport",
+          "qualifier": "Strength training and gym",
+          "similarity": 0.568,
+          "margin": 0.385,
+          "confident": true,
+          "name": "Fitness and sport: Strength training and gym",
+          "vocabulary": "Fitness and sport"
+        }
+      },
+      {
+        "cluster": "webdev",
+        "probe": "competitor for computing names",
+        "accepted": [
+          "Programming and software",
+          "Computers, phones and gadgets"
+        ],
+        "names": {
+          "production": {
+            "name": "Programming and software",
+            "fits": true
+          },
+          "nearest": {
+            "name": "Programming and software",
+            "fits": true
+          },
+          "centred": {
+            "name": "Paperwork, law and bureaucracy",
+            "fits": false
+          },
+          "corrected": {
+            "name": "Business and marketing",
+            "fits": false
+          },
+          "candidate": {
+            "name": "Programming and software",
+            "fits": true
+          }
+        },
+        "production": {
+          "rank": 1,
+          "similarity": 0.868,
+          "best": {
+            "name": "Programming and software",
+            "similarity": 0.868
+          },
+          "second": {
+            "name": "Languages",
+            "similarity": 0.859
+          },
+          "spread": 0.046,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Programming and software",
+            "similarity": 0.266
+          },
+          {
+            "name": "Paperwork, law and bureaucracy",
+            "similarity": 0.104
+          },
+          {
+            "name": "Business and marketing",
+            "similarity": 0.083
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 0.6,
+          "plurality": {
+            "name": "Programming and software",
+            "share": 0.6
+          }
+        },
+        "parentChild": {
+          "topic": "Git and version control",
+          "parentOfTopic": "Programming and software"
+        },
+        "candidate": {
+          "broad": "Programming and software",
+          "qualifier": "Git and version control",
+          "similarity": 0.266,
+          "margin": 0.162,
+          "confident": true,
+          "name": "Programming and software: Git and version control",
+          "vocabulary": "Programming and software"
+        }
+      },
+      {
+        "cluster": "family",
+        "probe": "competitor for personal names",
+        "accepted": [
+          "Family and relationships"
+        ],
+        "names": {
+          "production": {
+            "name": "Family and relationships",
+            "fits": true
+          },
+          "nearest": {
+            "name": "Family and relationships",
+            "fits": true
+          },
+          "centred": {
+            "name": "Family and relationships",
+            "fits": true
+          },
+          "corrected": {
+            "name": "Family and relationships",
+            "fits": true
+          },
+          "candidate": {
+            "name": "Family and relationships",
+            "fits": true
+          }
+        },
+        "production": {
+          "rank": 1,
+          "similarity": 0.88,
+          "best": {
+            "name": "Family and relationships",
+            "similarity": 0.88
+          },
+          "second": {
+            "name": "Health and wellbeing",
+            "similarity": 0.866
+          },
+          "spread": 0.057,
+          "withinCandidates": true
+        },
+        "centredTop3": [
+          {
+            "name": "Family and relationships",
+            "similarity": 0.326
+          },
+          {
+            "name": "Society and politics",
+            "similarity": 0.131
+          },
+          {
+            "name": "Health and wellbeing",
+            "similarity": 0.103
+          }
+        ],
+        "coverage": {
+          "sameAsTheme": 0.8,
+          "plurality": {
+            "name": "Family and relationships",
+            "share": 0.8
+          }
+        },
+        "parentChild": {
+          "topic": "Divorce and separation",
+          "parentOfTopic": "Family and relationships"
+        },
+        "candidate": {
+          "broad": "Family and relationships",
+          "qualifier": "Divorce and separation",
+          "similarity": 0.326,
+          "margin": 0.195,
+          "confident": true,
+          "name": "Family and relationships: Divorce and separation",
+          "vocabulary": "Family and relationships"
+        }
+      }
+    ],
+    "multilingual": [
+      {
+        "lang": "en",
+        "raw": [
+          "Food and cooking (0.87)",
+          "Gardening and plants (0.84)"
+        ],
+        "centred": [
+          "Food and cooking (0.483)",
+          "Gardening and plants (0.19)"
+        ],
+        "corrected": [
+          "Food and cooking (0.49)",
+          "Gardening and plants (0.196)"
+        ]
+      },
+      {
+        "lang": "no",
+        "raw": [
+          "Food and cooking (0.838)",
+          "Gardening and plants (0.826)"
+        ],
+        "centred": [
+          "Food and cooking (0.165)",
+          "Shopping and products (0.112)"
+        ],
+        "corrected": [
+          "Programming and software (0.117)",
+          "Money and personal finance (0.094)"
+        ]
+      },
+      {
+        "lang": "ru",
+        "raw": [
+          "Food and cooking (0.852)",
+          "Gardening and plants (0.824)"
+        ],
+        "centred": [
+          "Food and cooking (0.297)",
+          "Arts and crafts (0.156)"
+        ],
+        "corrected": [
+          "Languages (0.096)",
+          "Society and politics (0.091)"
+        ]
+      }
+    ],
+    "fits": {
+      "production": 6,
+      "nearest": 7,
+      "centred": 6,
+      "corrected": 6,
+      "candidate": 7
+    }
+  },
+  "maps": {
+    "conversations": [
+      {
+        "name": "Fitness and sport",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "fitness": 5
+        },
+        "majority": "fitness",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Fitness and sport: Strength training and gym",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Programming and software",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "ml": 5
+        },
+        "majority": "ml",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Programming and software: Machine learning and AI",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Money and personal finance",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "health": 4
+        },
+        "majority": "health",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Illness and symptoms",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Health and wellbeing",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 2,
+          "health": 1
+        },
+        "majority": "family",
+        "purity": 0.67,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Mental health and therapy",
+          "confident": true,
+          "fits": false
+        }
+      },
+      {
+        "name": "Family and relationships",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 3
+        },
+        "majority": "family",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Family and relationships: Divorce and separation",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Science and nature",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "radio": 3
+        },
+        "majority": "radio",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Propagation on the high frequency bands",
+          "confident": false,
+          "fits": true
+        }
+      },
+      {
+        "name": "Paperwork, law and bureaucracy",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "webdev": 3
+        },
+        "majority": "webdev",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Programming and software: Git and version control",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Writing and creativity",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "writing": 3
+        },
+        "majority": "writing",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Apology message to a friend",
+          "confident": false,
+          "fits": false
+        }
+      },
+      {
+        "name": "Food and cooking",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "bread": 2
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Gardening and plants",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "bread": 2
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Music",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "bread": 2
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Computers, phones and gadgets",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "radio": 2
+        },
+        "majority": "radio",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Studying for the ham radio licence exam",
+          "confident": false,
+          "fits": true
+        }
+      },
+      {
+        "name": "Languages",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "writing": 2
+        },
+        "majority": "writing",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Structure for an essay on the causes of the First World War",
+          "confident": false,
+          "fits": false
+        }
+      }
+    ],
+    "sections-baseline": [
+      {
+        "name": "Fitness and sport",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "fitness": 5
+        },
+        "majority": "fitness",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Fitness and sport: Strength training and gym",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Programming and software",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "ml": 5
+        },
+        "majority": "ml",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Programming and software: Machine learning and AI",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Money and personal finance",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "health": 4
+        },
+        "majority": "health",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Illness and symptoms",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Health and wellbeing",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 2,
+          "health": 1
+        },
+        "majority": "family",
+        "purity": 0.67,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Mental health and therapy",
+          "confident": true,
+          "fits": false
+        }
+      },
+      {
+        "name": "Family and relationships",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 3
+        },
+        "majority": "family",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Family and relationships: Divorce and separation",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Science and nature",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "radio": 3
+        },
+        "majority": "radio",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Propagation on the high frequency bands",
+          "confident": false,
+          "fits": true
+        }
+      },
+      {
+        "name": "Paperwork, law and bureaucracy",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "webdev": 3
+        },
+        "majority": "webdev",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Programming and software: Git and version control",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Writing and creativity",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "writing": 3
+        },
+        "majority": "writing",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Apology message to a friend",
+          "confident": false,
+          "fits": false
+        }
+      },
+      {
+        "name": "Food and cooking",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "bread": 2
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Gardening and plants",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "bread": 2
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Music",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "bread": 2
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Computers, phones and gadgets",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "radio": 2
+        },
+        "majority": "radio",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Studying for the ham radio licence exam",
+          "confident": false,
+          "fits": true
+        }
+      },
+      {
+        "name": "Languages",
+        "nameSource": "vocabulary",
+        "size": 2,
+        "clusters": {
+          "writing": 2
+        },
+        "majority": "writing",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Structure for an essay on the causes of the First World War",
+          "confident": false,
+          "fits": false
+        }
+      }
+    ],
+    "sections-adaptive": [
+      {
+        "name": "Fitness and sport",
+        "nameSource": "vocabulary",
+        "size": 7,
+        "clusters": {
+          "fitness": 5,
+          "bread": 2
+        },
+        "majority": "fitness",
+        "purity": 0.71,
+        "fits": true,
+        "candidate": {
+          "name": "Fitness and sport: Strength training and gym",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Languages",
+        "nameSource": "vocabulary",
+        "size": 6,
+        "clusters": {
+          "ml": 5,
+          "webdev": 1
+        },
+        "majority": "ml",
+        "purity": 0.83,
+        "fits": false,
+        "candidate": {
+          "name": "Programming and software: Machine learning and AI",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Music",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "radio": 5
+        },
+        "majority": "radio",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Building a dipole antenna for 40 metres",
+          "confident": false,
+          "fits": true
+        }
+      },
+      {
+        "name": "Writing and creativity",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "writing": 5
+        },
+        "majority": "writing",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Polite email to my professor about an extension",
+          "confident": false,
+          "fits": false
+        }
+      },
+      {
+        "name": "Food and cooking",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "bread": 4
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Money and personal finance",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "health": 4
+        },
+        "majority": "health",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Illness and symptoms",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Programming and software",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "webdev": 4
+        },
+        "majority": "webdev",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Programming and software: Git and version control",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Health and wellbeing",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 2,
+          "health": 1
+        },
+        "majority": "family",
+        "purity": 0.67,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Mental health and therapy",
+          "confident": true,
+          "fits": false
+        }
+      },
+      {
+        "name": "Family and relationships",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 3
+        },
+        "majority": "family",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Family and relationships: Divorce and separation",
+          "confident": true,
+          "fits": true
+        }
+      }
+    ],
+    "sections-adaptive-votes": [
+      {
+        "name": "Fitness and sport",
+        "nameSource": "vocabulary",
+        "size": 7,
+        "clusters": {
+          "fitness": 5,
+          "bread": 2
+        },
+        "majority": "fitness",
+        "purity": 0.71,
+        "fits": true,
+        "candidate": {
+          "name": "Fitness and sport: Strength training and gym",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Languages",
+        "nameSource": "vocabulary",
+        "size": 6,
+        "clusters": {
+          "ml": 5,
+          "webdev": 1
+        },
+        "majority": "ml",
+        "purity": 0.83,
+        "fits": false,
+        "candidate": {
+          "name": "Programming and software: Machine learning and AI",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Music",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "radio": 5
+        },
+        "majority": "radio",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Building a dipole antenna for 40 metres",
+          "confident": false,
+          "fits": true
+        }
+      },
+      {
+        "name": "Writing and creativity",
+        "nameSource": "vocabulary",
+        "size": 5,
+        "clusters": {
+          "writing": 5
+        },
+        "majority": "writing",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Polite email to my professor about an extension",
+          "confident": false,
+          "fits": false
+        }
+      },
+      {
+        "name": "Food and cooking",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "bread": 4
+        },
+        "majority": "bread",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Food and cooking: Bread and baking",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Money and personal finance",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "health": 4
+        },
+        "majority": "health",
+        "purity": 1,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Illness and symptoms",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Programming and software",
+        "nameSource": "vocabulary",
+        "size": 4,
+        "clusters": {
+          "webdev": 4
+        },
+        "majority": "webdev",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Programming and software: Git and version control",
+          "confident": true,
+          "fits": true
+        }
+      },
+      {
+        "name": "Health and wellbeing",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 2,
+          "health": 1
+        },
+        "majority": "family",
+        "purity": 0.67,
+        "fits": false,
+        "candidate": {
+          "name": "Health and wellbeing: Mental health and therapy",
+          "confident": true,
+          "fits": false
+        }
+      },
+      {
+        "name": "Family and relationships",
+        "nameSource": "vocabulary",
+        "size": 3,
+        "clusters": {
+          "family": 3
+        },
+        "majority": "family",
+        "purity": 1,
+        "fits": true,
+        "candidate": {
+          "name": "Family and relationships: Divorce and separation",
+          "confident": true,
+          "fits": true
+        }
+      }
+    ]
+  }
+}

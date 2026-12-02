@@ -1,0 +1,2777 @@
+{
+  "set": "independent",
+  "rule": {
+    "version": 1,
+    "broad": {
+      "similarity": 0.2,
+      "margin": 0.05
+    },
+    "qualifier": {
+      "similarity": 0.25,
+      "share": 0.5
+    },
+    "mixed": {
+      "minMembers": 2,
+      "minShare": 0.2,
+      "maxSimilarity": 0.3
+    }
+  },
+  "conversations": 57,
+  "chunks": 287,
+  "fixed": {
+    "clusters": [
+      {
+        "cluster": "veg-garden",
+        "probe": "coherent; shares its broad name with houseplants",
+        "expect": "subject",
+        "original": {
+          "name": "Gardening and plants",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "similarity": 0.511,
+          "margin": 0.261,
+          "name": "Gardening and plants",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Gardening and plants",
+          "qualifier": "omitted",
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.511
+            },
+            {
+              "name": "Science and nature",
+              "similarity": 0.25
+            },
+            {
+              "name": "Food and cooking",
+              "similarity": 0.13
+            }
+          ],
+          "specific": [
+            {
+              "name": "Vegetable garden",
+              "similarity": 0.417
+            },
+            {
+              "name": "Houseplants",
+              "similarity": 0.36
+            },
+            {
+              "name": "Lawn and garden care",
+              "similarity": 0.288
+            }
+          ],
+          "specificShare": 0.25,
+          "members": [
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.407,
+              "margin": 0.189,
+              "specific": "Houseplants"
+            },
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.369,
+              "margin": 0.181,
+              "specific": "Weather and climate"
+            },
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.265,
+              "margin": 0.057,
+              "specific": "Vegetable garden"
+            },
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.336,
+              "margin": 0.165,
+              "specific": "Houseplants"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Gardening and plants",
+              "members": 4
+            }
+          ],
+          "split": {
+            "sizes": [
+              2,
+              2
+            ],
+            "names": [
+              {
+                "name": "Gardening and plants",
+                "similarity": 0.376,
+                "margin": 0.208
+              },
+              {
+                "name": "Gardening and plants",
+                "similarity": 0.471,
+                "margin": 0.224
+              }
+            ],
+            "similarity": 0.365
+          },
+          "halfSimilarity": 0.443
+        }
+      },
+      {
+        "cluster": "houseplants",
+        "probe": "coherent; shares its broad name with veg-garden",
+        "expect": "subject",
+        "original": {
+          "name": "Science and nature",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.536,
+          "margin": 0.265,
+          "name": "Gardening and plants: Houseplants",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Gardening and plants",
+          "qualifier": "appropriate",
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.536
+            },
+            {
+              "name": "Science and nature",
+              "similarity": 0.27
+            },
+            {
+              "name": "Home and housing",
+              "similarity": 0.111
+            }
+          ],
+          "specific": [
+            {
+              "name": "Houseplants",
+              "similarity": 0.444
+            },
+            {
+              "name": "Vegetable garden",
+              "similarity": 0.347
+            },
+            {
+              "name": "Lawn and garden care",
+              "similarity": 0.264
+            }
+          ],
+          "specificShare": 0.5,
+          "members": [
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.344,
+              "margin": 0.053,
+              "specific": "Weather and climate"
+            },
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.473,
+              "margin": 0.295,
+              "specific": "Houseplants"
+            },
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.36,
+              "margin": 0.184,
+              "specific": "Houseplants"
+            },
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.316,
+              "margin": 0.188,
+              "specific": "Renovation"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Gardening and plants",
+              "members": 4
+            }
+          ],
+          "split": {
+            "sizes": [
+              2,
+              2
+            ],
+            "names": [
+              {
+                "name": "Gardening and plants",
+                "similarity": 0.487,
+                "margin": 0.302
+              },
+              {
+                "name": "Gardening and plants",
+                "similarity": 0.422,
+                "margin": 0.149
+              }
+            ],
+            "similarity": 0.438
+          },
+          "halfSimilarity": 0.438
+        }
+      },
+      {
+        "cluster": "dogs",
+        "probe": "coherent; shares its broad name with cats; one Norwegian conversation",
+        "expect": "subject",
+        "original": {
+          "name": "Fitness and sport",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.326,
+          "margin": 0.109,
+          "name": "Pets and animals",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Pets and animals",
+          "qualifier": "omitted",
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Pets and animals",
+              "similarity": 0.326
+            },
+            {
+              "name": "Fitness and sport",
+              "similarity": 0.217
+            },
+            {
+              "name": "Games and entertainment",
+              "similarity": 0.165
+            }
+          ],
+          "specific": [
+            {
+              "name": "Dogs",
+              "similarity": 0.295
+            },
+            {
+              "name": "Stress and anxiety",
+              "similarity": 0.258
+            },
+            {
+              "name": "Pain and injuries",
+              "similarity": 0.24
+            }
+          ],
+          "specificShare": 0.25,
+          "members": [
+            {
+              "name": "Games and entertainment",
+              "similarity": 0.287,
+              "margin": 0.081,
+              "specific": "Parenting young children"
+            },
+            {
+              "name": "Fitness and sport",
+              "similarity": 0.29,
+              "margin": 0.184,
+              "specific": "Strength training and gym"
+            },
+            {
+              "name": "Pets and animals",
+              "similarity": 0.291,
+              "margin": 0.176,
+              "specific": "Stress and anxiety"
+            },
+            {
+              "name": "Pets and animals",
+              "similarity": 0.21,
+              "margin": 0.078,
+              "specific": "Dogs"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Pets and animals",
+              "members": 2
+            },
+            {
+              "name": "Fitness and sport",
+              "members": 1
+            },
+            {
+              "name": "Games and entertainment",
+              "members": 1
+            }
+          ],
+          "split": {
+            "sizes": [
+              1,
+              3
+            ],
+            "names": [
+              {
+                "name": "Pets and animals",
+                "similarity": 0.21,
+                "margin": 0.078
+              },
+              {
+                "name": "Pets and animals",
+                "similarity": 0.277,
+                "margin": 0.088
+              }
+            ],
+            "similarity": 0.14
+          },
+          "halfSimilarity": 0.231
+        }
+      },
+      {
+        "cluster": "cats",
+        "probe": "coherent; shares its broad name with dogs; one Russian conversation",
+        "expect": "subject",
+        "original": {
+          "name": "Pets and animals",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "similarity": 0.489,
+          "margin": 0.396,
+          "name": "Pets and animals: Cats",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Pets and animals",
+          "qualifier": "appropriate",
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Pets and animals",
+              "similarity": 0.489
+            },
+            {
+              "name": "Home and housing",
+              "similarity": 0.093
+            },
+            {
+              "name": "Beauty and fashion",
+              "similarity": 0.07
+            }
+          ],
+          "specific": [
+            {
+              "name": "Cats",
+              "similarity": 0.425
+            },
+            {
+              "name": "Other pets",
+              "similarity": 0.369
+            },
+            {
+              "name": "Animals and nature",
+              "similarity": 0.262
+            }
+          ],
+          "specificShare": 0.75,
+          "members": [
+            {
+              "name": "Pets and animals",
+              "similarity": 0.34,
+              "margin": 0.268,
+              "specific": "Other pets"
+            },
+            {
+              "name": "Pets and animals",
+              "similarity": 0.361,
+              "margin": 0.131,
+              "specific": "Cats"
+            },
+            {
+              "name": "Pets and animals",
+              "similarity": 0.272,
+              "margin": 0.128,
+              "specific": "Cats"
+            },
+            {
+              "name": "Pets and animals",
+              "similarity": 0.295,
+              "margin": 0.138,
+              "specific": "Cats"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Pets and animals",
+              "members": 4
+            }
+          ],
+          "split": {
+            "sizes": [
+              1,
+              3
+            ],
+            "names": [
+              {
+                "name": "Pets and animals",
+                "similarity": 0.295,
+                "margin": 0.137
+              },
+              {
+                "name": "Pets and animals",
+                "similarity": 0.45,
+                "margin": 0.323
+              }
+            ],
+            "similarity": 0.236
+          },
+          "halfSimilarity": 0.393
+        }
+      },
+      {
+        "cluster": "taxes",
+        "probe": "multilingual (English and Norwegian)",
+        "expect": "subject",
+        "original": {
+          "name": "Money and personal finance",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "similarity": 0.384,
+          "margin": 0.187,
+          "name": "Money and personal finance: Taxes",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Money and personal finance",
+          "qualifier": "appropriate",
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Money and personal finance",
+              "similarity": 0.384
+            },
+            {
+              "name": "Paperwork, law and bureaucracy",
+              "similarity": 0.197
+            },
+            {
+              "name": "Work and career",
+              "similarity": 0.133
+            }
+          ],
+          "specific": [
+            {
+              "name": "Taxes",
+              "similarity": 0.419
+            },
+            {
+              "name": "Renting and landlords",
+              "similarity": 0.305
+            },
+            {
+              "name": "Loans and mortgages",
+              "similarity": 0.3
+            }
+          ],
+          "specificShare": 0.6,
+          "members": [
+            {
+              "name": "Money and personal finance",
+              "similarity": 0.278,
+              "margin": 0.028,
+              "specific": "Renting and landlords"
+            },
+            {
+              "name": "Money and personal finance",
+              "similarity": 0.384,
+              "margin": 0.237,
+              "specific": "Taxes"
+            },
+            {
+              "name": "Money and personal finance",
+              "similarity": 0.256,
+              "margin": 0.081,
+              "specific": "Taxes"
+            },
+            {
+              "name": "Money and personal finance",
+              "similarity": 0.261,
+              "margin": 0.165,
+              "specific": "Loans and mortgages"
+            },
+            {
+              "name": "Money and personal finance",
+              "similarity": 0.209,
+              "margin": 0.109,
+              "specific": "Taxes"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Money and personal finance",
+              "members": 5
+            }
+          ],
+          "split": {
+            "sizes": [
+              3,
+              2
+            ],
+            "names": [
+              {
+                "name": "Money and personal finance",
+                "similarity": 0.377,
+                "margin": 0.152
+              },
+              {
+                "name": "Money and personal finance",
+                "similarity": 0.254,
+                "margin": 0.157
+              }
+            ],
+            "similarity": 0.365
+          },
+          "halfSimilarity": 0.718
+        }
+      },
+      {
+        "cluster": "cycling",
+        "probe": "multilingual (English, Norwegian, Russian)",
+        "expect": "subject",
+        "original": {
+          "name": "Cars and transport",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "similarity": 0.228,
+          "margin": 0.08,
+          "name": "Cars and transport: Cycling and bikes",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Cars and transport",
+          "qualifier": "appropriate",
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Cars and transport",
+              "similarity": 0.228
+            },
+            {
+              "name": "Fitness and sport",
+              "similarity": 0.148
+            },
+            {
+              "name": "Travel and outdoors",
+              "similarity": 0.141
+            }
+          ],
+          "specific": [
+            {
+              "name": "Cycling and bikes",
+              "similarity": 0.495
+            },
+            {
+              "name": "Cars and driving",
+              "similarity": 0.215
+            },
+            {
+              "name": "Running and races",
+              "similarity": 0.181
+            }
+          ],
+          "specificShare": 1,
+          "members": [
+            {
+              "name": "Cars and transport",
+              "similarity": 0.193,
+              "margin": 0.002,
+              "specific": "Cycling and bikes"
+            },
+            {
+              "name": "Travel and outdoors",
+              "similarity": 0.27,
+              "margin": 0.012,
+              "specific": "Cycling and bikes"
+            },
+            {
+              "name": "Shopping and products",
+              "similarity": 0.119,
+              "margin": 0.014,
+              "specific": "Cycling and bikes"
+            },
+            {
+              "name": "Shopping and products",
+              "similarity": 0.154,
+              "margin": 0.077,
+              "specific": "Cycling and bikes"
+            },
+            {
+              "name": "Arts and crafts",
+              "similarity": 0.135,
+              "margin": 0.016,
+              "specific": "Cycling and bikes"
+            },
+            {
+              "name": "Cars and transport",
+              "similarity": 0.195,
+              "margin": 0.039,
+              "specific": "Cycling and bikes"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Cars and transport",
+              "members": 2
+            },
+            {
+              "name": "Shopping and products",
+              "members": 2
+            },
+            {
+              "name": "Arts and crafts",
+              "members": 1
+            },
+            {
+              "name": "Travel and outdoors",
+              "members": 1
+            }
+          ],
+          "split": {
+            "sizes": [
+              2,
+              4
+            ],
+            "names": [
+              {
+                "name": "Cars and transport",
+                "similarity": 0.274,
+                "margin": 0.062
+              },
+              {
+                "name": "Cars and transport",
+                "similarity": 0.147,
+                "margin": 0.013
+              }
+            ],
+            "similarity": 0.208
+          },
+          "halfSimilarity": 0.622
+        }
+      },
+      {
+        "cluster": "watch-repair",
+        "probe": "coherent specialised subject missing from the vocabulary",
+        "expect": "unmatched",
+        "original": {
+          "name": "watch",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.205,
+          "margin": 0.054,
+          "name": "Arts and crafts",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Arts and crafts",
+          "qualifier": null,
+          "verdict": "misleading"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Arts and crafts",
+              "similarity": 0.205
+            },
+            {
+              "name": "Beauty and fashion",
+              "similarity": 0.152
+            },
+            {
+              "name": "Writing and creativity",
+              "similarity": 0.106
+            }
+          ],
+          "specific": [
+            {
+              "name": "Learning an instrument",
+              "similarity": 0.216
+            },
+            {
+              "name": "Physics",
+              "similarity": 0.184
+            },
+            {
+              "name": "Space and astronomy",
+              "similarity": 0.164
+            }
+          ],
+          "specificShare": 0.25,
+          "members": [
+            {
+              "name": "Fitness and sport",
+              "similarity": 0.188,
+              "margin": 0.035,
+              "specific": "Physics"
+            },
+            {
+              "name": "Beauty and fashion",
+              "similarity": 0.111,
+              "margin": 0.015,
+              "specific": "Learning an instrument"
+            },
+            {
+              "name": "Arts and crafts",
+              "similarity": 0.231,
+              "margin": 0.131,
+              "specific": "Energy and heating"
+            },
+            {
+              "name": "Arts and crafts",
+              "similarity": 0.292,
+              "margin": 0.107,
+              "specific": "Pottery"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Arts and crafts",
+              "members": 2
+            },
+            {
+              "name": "Beauty and fashion",
+              "members": 1
+            },
+            {
+              "name": "Fitness and sport",
+              "members": 1
+            }
+          ],
+          "split": {
+            "sizes": [
+              2,
+              2
+            ],
+            "names": [
+              {
+                "name": "Arts and crafts",
+                "similarity": 0.345,
+                "margin": 0.169
+              },
+              {
+                "name": "Fitness and sport",
+                "similarity": 0.162,
+                "margin": 0.015
+              }
+            ],
+            "similarity": 0.281
+          },
+          "halfSimilarity": 0.351
+        }
+      },
+      {
+        "cluster": "beekeeping",
+        "probe": "coherent specialised subject missing from the vocabulary",
+        "expect": "unmatched",
+        "original": {
+          "name": "Health and wellbeing",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.186,
+          "margin": 0.036,
+          "broad": null,
+          "qualifier": null,
+          "name": "Swarm prevention in spring",
+          "kind": "unmatched",
+          "source": "title",
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Science and nature",
+              "similarity": 0.186
+            },
+            {
+              "name": "Gardening and plants",
+              "similarity": 0.15
+            },
+            {
+              "name": "Health and wellbeing",
+              "similarity": 0.122
+            }
+          ],
+          "specific": [
+            {
+              "name": "Biology",
+              "similarity": 0.169
+            },
+            {
+              "name": "Animals and nature",
+              "similarity": 0.141
+            },
+            {
+              "name": "Vegetable garden",
+              "similarity": 0.141
+            }
+          ],
+          "specificShare": 0.25,
+          "members": [
+            {
+              "name": "Science and nature",
+              "similarity": 0.119,
+              "margin": 0.02,
+              "specific": "Biology"
+            },
+            {
+              "name": "Health and wellbeing",
+              "similarity": 0.208,
+              "margin": 0.053,
+              "specific": "Nutrition and diet"
+            },
+            {
+              "name": "Arts and crafts",
+              "similarity": 0.222,
+              "margin": 0.09,
+              "specific": "Bread and baking"
+            },
+            {
+              "name": "Science and nature",
+              "similarity": 0.148,
+              "margin": 0.029,
+              "specific": "Weather and climate"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Science and nature",
+              "members": 2
+            },
+            {
+              "name": "Arts and crafts",
+              "members": 1
+            },
+            {
+              "name": "Health and wellbeing",
+              "members": 1
+            }
+          ],
+          "split": {
+            "sizes": [
+              2,
+              2
+            ],
+            "names": [
+              {
+                "name": "Science and nature",
+                "similarity": 0.169,
+                "margin": 0.05
+              },
+              {
+                "name": "Food and cooking",
+                "similarity": 0.158,
+                "margin": 0.012
+              }
+            ],
+            "similarity": 0.422
+          },
+          "halfSimilarity": 0.491
+        }
+      },
+      {
+        "cluster": "pests",
+        "probe": "a broad name fits (home), no specific name does",
+        "expect": "subject",
+        "original": {
+          "name": "Travel and outdoors",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.27,
+          "margin": 0.126,
+          "name": "Pets and animals: Animals and nature",
+          "kind": "subject",
+          "source": "vocabulary",
+          "broad": "Pets and animals",
+          "qualifier": null,
+          "verdict": "misleading"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Pets and animals",
+              "similarity": 0.27
+            },
+            {
+              "name": "Science and nature",
+              "similarity": 0.145
+            },
+            {
+              "name": "Games and entertainment",
+              "similarity": 0.123
+            }
+          ],
+          "specific": [
+            {
+              "name": "Animals and nature",
+              "similarity": 0.294
+            },
+            {
+              "name": "Other pets",
+              "similarity": 0.213
+            },
+            {
+              "name": "Houseplants",
+              "similarity": 0.171
+            }
+          ],
+          "specificShare": 0.75,
+          "members": [
+            {
+              "name": "Arts and crafts",
+              "similarity": 0.161,
+              "margin": 0.039,
+              "specific": "Packing"
+            },
+            {
+              "name": "Pets and animals",
+              "similarity": 0.202,
+              "margin": 0.004,
+              "specific": "Animals and nature"
+            },
+            {
+              "name": "Pets and animals",
+              "similarity": 0.253,
+              "margin": 0.093,
+              "specific": "Animals and nature"
+            },
+            {
+              "name": "Home and housing",
+              "similarity": 0.182,
+              "margin": 0.053,
+              "specific": "Animals and nature"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Pets and animals",
+              "members": 2
+            },
+            {
+              "name": "Arts and crafts",
+              "members": 1
+            },
+            {
+              "name": "Home and housing",
+              "members": 1
+            }
+          ],
+          "split": {
+            "sizes": [
+              2,
+              2
+            ],
+            "names": [
+              {
+                "name": "Pets and animals",
+                "similarity": 0.251,
+                "margin": 0.078
+              },
+              {
+                "name": "Pets and animals",
+                "similarity": 0.196,
+                "margin": 0.036
+              }
+            ],
+            "similarity": 0.35
+          },
+          "halfSimilarity": 0.417
+        }
+      },
+      {
+        "cluster": "appliances",
+        "probe": "a broad name fits (buying appliances), no specific name does",
+        "expect": "subject",
+        "original": {
+          "name": "Computers, phones and gadgets",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.192,
+          "margin": 0.038,
+          "broad": null,
+          "qualifier": null,
+          "name": "Choosing a washing machine",
+          "kind": "unmatched",
+          "source": "title",
+          "verdict": "fallback"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Computers, phones and gadgets",
+              "similarity": 0.192
+            },
+            {
+              "name": "Programming and software",
+              "similarity": 0.155
+            },
+            {
+              "name": "Shopping and products",
+              "similarity": 0.14
+            }
+          ],
+          "specific": [
+            {
+              "name": "Energy and heating",
+              "similarity": 0.334
+            },
+            {
+              "name": "Smart home devices",
+              "similarity": 0.272
+            },
+            {
+              "name": "Physics",
+              "similarity": 0.213
+            }
+          ],
+          "specificShare": 0.5,
+          "members": [
+            {
+              "name": "Family and relationships",
+              "similarity": 0.176,
+              "margin": 0.02,
+              "specific": "Smart home devices"
+            },
+            {
+              "name": "Computers, phones and gadgets",
+              "similarity": 0.235,
+              "margin": 0.041,
+              "specific": "Laptops and computers"
+            },
+            {
+              "name": "Food and cooking",
+              "similarity": 0.2,
+              "margin": 0.035,
+              "specific": "Energy and heating"
+            },
+            {
+              "name": "Family and relationships",
+              "similarity": 0.11,
+              "margin": 0.002,
+              "specific": "Energy and heating"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Family and relationships",
+              "members": 2
+            },
+            {
+              "name": "Computers, phones and gadgets",
+              "members": 1
+            },
+            {
+              "name": "Food and cooking",
+              "members": 1
+            }
+          ],
+          "split": {
+            "sizes": [
+              1,
+              3
+            ],
+            "names": [
+              {
+                "name": "Computers, phones and gadgets",
+                "similarity": 0.235,
+                "margin": 0.041
+              },
+              {
+                "name": "Food and cooking",
+                "similarity": 0.13,
+                "margin": 0.007
+              }
+            ],
+            "similarity": 0.108
+          },
+          "halfSimilarity": 0.389
+        }
+      },
+      {
+        "cluster": "mixed-two",
+        "probe": "heterogeneous: three cooking and three car conversations",
+        "expect": "mixed",
+        "original": {
+          "name": "Food and cooking",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.454,
+          "margin": 0.267,
+          "name": "Mixed: Cars and transport · Food and cooking",
+          "kind": "mixed",
+          "source": "mixed",
+          "broad": null,
+          "qualifier": null,
+          "subjects": [
+            "Cars and transport",
+            "Food and cooking"
+          ],
+          "verdict": "correct"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Food and cooking",
+              "similarity": 0.454
+            },
+            {
+              "name": "Cars and transport",
+              "similarity": 0.187
+            },
+            {
+              "name": "Programming and software",
+              "similarity": 0.095
+            }
+          ],
+          "specific": [
+            {
+              "name": "Vegetarian cooking",
+              "similarity": 0.405
+            },
+            {
+              "name": "Dinner recipes and meal planning",
+              "similarity": 0.381
+            },
+            {
+              "name": "Bread and baking",
+              "similarity": 0.33
+            }
+          ],
+          "specificShare": 0.33,
+          "members": [
+            {
+              "name": "Food and cooking",
+              "similarity": 0.474,
+              "margin": 0.337,
+              "specific": "Vegetarian cooking"
+            },
+            {
+              "name": "Food and cooking",
+              "similarity": 0.48,
+              "margin": 0.342,
+              "specific": "Dinner recipes and meal planning"
+            },
+            {
+              "name": "Food and cooking",
+              "similarity": 0.552,
+              "margin": 0.407,
+              "specific": "Vegetarian cooking"
+            },
+            {
+              "name": "Cars and transport",
+              "similarity": 0.356,
+              "margin": 0.228,
+              "specific": "Cars and driving"
+            },
+            {
+              "name": "Cars and transport",
+              "similarity": 0.384,
+              "margin": 0.255,
+              "specific": "Cars and driving"
+            },
+            {
+              "name": "Cars and transport",
+              "similarity": 0.27,
+              "margin": 0.121,
+              "specific": "Cars and driving"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Cars and transport",
+              "members": 3
+            },
+            {
+              "name": "Food and cooking",
+              "members": 3
+            }
+          ],
+          "split": {
+            "sizes": [
+              3,
+              3
+            ],
+            "names": [
+              {
+                "name": "Cars and transport",
+                "similarity": 0.464,
+                "margin": 0.321
+              },
+              {
+                "name": "Food and cooking",
+                "similarity": 0.606,
+                "margin": 0.471
+              }
+            ],
+            "similarity": -0.158
+          },
+          "halfSimilarity": 0.329
+        }
+      },
+      {
+        "cluster": "mixed-many",
+        "probe": "heterogeneous: five unrelated single conversations",
+        "expect": "mixed",
+        "original": {
+          "name": "Languages",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "similarity": 0.182,
+          "margin": 0.019,
+          "broad": null,
+          "qualifier": null,
+          "name": "Best man speech opening",
+          "kind": "unmatched",
+          "source": "title",
+          "verdict": "fallback"
+        },
+        "diagnostics": {
+          "broad": [
+            {
+              "name": "Languages",
+              "similarity": 0.182
+            },
+            {
+              "name": "Work and career",
+              "similarity": 0.164
+            },
+            {
+              "name": "Society and politics",
+              "similarity": 0.161
+            }
+          ],
+          "specific": [
+            {
+              "name": "Job interviews",
+              "similarity": 0.316
+            },
+            {
+              "name": "Salary negotiation",
+              "similarity": 0.273
+            },
+            {
+              "name": "Job applications and CVs",
+              "similarity": 0.231
+            }
+          ],
+          "specificShare": 0,
+          "members": [
+            {
+              "name": "Events and celebrations",
+              "similarity": 0.204,
+              "margin": 0.019,
+              "specific": "Speeches and toasts"
+            },
+            {
+              "name": "Fitness and sport",
+              "similarity": 0.329,
+              "margin": 0.106,
+              "specific": "Pain and injuries"
+            },
+            {
+              "name": "Paperwork, law and bureaucracy",
+              "similarity": 0.261,
+              "margin": 0.079,
+              "specific": "Residence permits and visas"
+            },
+            {
+              "name": "Programming and software",
+              "similarity": 0.214,
+              "margin": 0.032,
+              "specific": "Python and data analysis"
+            },
+            {
+              "name": "Business and marketing",
+              "similarity": 0.212,
+              "margin": 0.02,
+              "specific": "Salary negotiation"
+            }
+          ],
+          "ownBroad": [
+            {
+              "name": "Business and marketing",
+              "members": 1
+            },
+            {
+              "name": "Events and celebrations",
+              "members": 1
+            },
+            {
+              "name": "Fitness and sport",
+              "members": 1
+            },
+            {
+              "name": "Paperwork, law and bureaucracy",
+              "members": 1
+            },
+            {
+              "name": "Programming and software",
+              "members": 1
+            }
+          ],
+          "split": {
+            "sizes": [
+              1,
+              4
+            ],
+            "names": [
+              {
+                "name": "Fitness and sport",
+                "similarity": 0.329,
+                "margin": 0.107
+              },
+              {
+                "name": "Languages",
+                "similarity": 0.168,
+                "margin": 0.003
+              }
+            ],
+            "similarity": -0.043
+          },
+          "halfSimilarity": 0.033
+        }
+      }
+    ],
+    "summary": {
+      "original": {
+        "labels": 12,
+        "correct": 5,
+        "misleading": 7,
+        "fallbackVerdicts": 0,
+        "nonSubject": 1,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 0,
+          "other": 0,
+          "forced": 0,
+          "omitted": 4
+        }
+      },
+      "improved": {
+        "labels": 12,
+        "correct": 8,
+        "misleading": 2,
+        "fallbackVerdicts": 2,
+        "nonSubject": 4,
+        "mixed": 1,
+        "qualifiers": {
+          "appropriate": 4,
+          "other": 0,
+          "forced": 0,
+          "omitted": 2
+        }
+      }
+    }
+  },
+  "maps": {
+    "conversations": [
+      {
+        "original": {
+          "name": "Money and personal finance",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Money and personal finance: Taxes",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "appropriate"
+        },
+        "units": 8,
+        "clusters": {
+          "taxes": 5,
+          "dogs": 1,
+          "salary": 1,
+          "visa": 1
+        },
+        "purity": 0.63,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Gardening and plants",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Gardening and plants: Houseplants",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "other"
+        },
+        "units": 7,
+        "clusters": {
+          "houseplants": 4,
+          "veg-garden": 2,
+          "cycling": 1
+        },
+        "purity": 0.57,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Pets and animals",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Pets and animals",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 6,
+        "clusters": {
+          "cats": 4,
+          "dogs": 2
+        },
+        "purity": 0.67,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Computers, phones and gadgets",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Computers, phones and gadgets",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 5,
+        "clusters": {
+          "appliances": 3,
+          "cycling": 1,
+          "watch-repair": 1
+        },
+        "purity": 0.6,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Cars and transport",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Cars and transport: Cycling and bikes",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "appropriate"
+        },
+        "units": 4,
+        "clusters": {
+          "cycling": 3,
+          "cars": 1
+        },
+        "purity": 0.75,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Food and cooking",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Food and cooking",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 4,
+        "clusters": {
+          "cooking": 3,
+          "toast": 1
+        },
+        "purity": 0.75,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Health and wellbeing",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Treating varroa mites",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "beekeeping": 3
+        },
+        "purity": 1,
+        "expect": "unmatched"
+      },
+      {
+        "original": {
+          "name": "Travel and outdoors",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Pets and animals: Animals and nature",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "pests": 3
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Science and nature",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Gardening and plants: Weather and climate",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 2,
+        "clusters": {
+          "beekeeping": 1,
+          "veg-garden": 1
+        },
+        "purity": 0.5,
+        "expect": "unmatched"
+      },
+      {
+        "original": {
+          "name": "Shopping and products",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Replacing a mainspring",
+          "kind": "unmatched",
+          "verdict": "fallback",
+          "qualifier": null
+        },
+        "units": 2,
+        "clusters": {
+          "cycling": 1,
+          "watch-repair": 1
+        },
+        "purity": 0.5,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Fitness and sport",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Fitness and sport",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 2,
+        "clusters": {
+          "dogs": 2
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Car battery keeps dying",
+          "verdict": "fallback",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Cars and transport: Cars and driving",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "appropriate"
+        },
+        "units": 2,
+        "clusters": {
+          "cars": 2
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Writing and creativity",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Watch",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 2,
+        "clusters": {
+          "watch-repair": 2
+        },
+        "purity": 1,
+        "expect": "unmatched"
+      }
+    ],
+    "sections-baseline": [
+      {
+        "original": {
+          "name": "Money and personal finance",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Money and personal finance: Taxes",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "appropriate"
+        },
+        "units": 8,
+        "clusters": {
+          "taxes": 6,
+          "salary": 1,
+          "visa": 1
+        },
+        "purity": 0.75,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Pets and animals",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Pets and animals",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 7,
+        "clusters": {
+          "cats": 4,
+          "dogs": 3
+        },
+        "purity": 0.57,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Gardening and plants",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Gardening and plants: Houseplants",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "other"
+        },
+        "units": 7,
+        "clusters": {
+          "houseplants": 5,
+          "veg-garden": 2
+        },
+        "purity": 0.71,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Cars and transport",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Cars and transport: Cycling and bikes",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "appropriate"
+        },
+        "units": 6,
+        "clusters": {
+          "cycling": 5,
+          "cars": 1
+        },
+        "purity": 0.83,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Food and cooking",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Food and cooking",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 4,
+        "clusters": {
+          "cooking": 3,
+          "toast": 1
+        },
+        "purity": 0.75,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Computers, phones and gadgets",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Choosing",
+          "kind": "unmatched",
+          "verdict": "fallback",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "appliances": 3
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Health and wellbeing",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Treating varroa mites",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "beekeeping": 3
+        },
+        "purity": 1,
+        "expect": "unmatched"
+      },
+      {
+        "original": {
+          "name": "Music",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Watch",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "watch-repair": 3
+        },
+        "purity": 1,
+        "expect": "unmatched"
+      },
+      {
+        "original": {
+          "name": "Travel and outdoors",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Pets and animals: Animals and nature",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "pests": 3
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Science and nature",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Gardening and plants: Weather and climate",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 2,
+        "clusters": {
+          "beekeeping": 1,
+          "veg-garden": 1
+        },
+        "purity": 0.5,
+        "expect": "unmatched"
+      },
+      {
+        "original": {
+          "name": "Shopping and products",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Riktig sykkelstørrelse",
+          "kind": "unmatched",
+          "verdict": "fallback",
+          "qualifier": null
+        },
+        "units": 2,
+        "clusters": {
+          "cycling": 1,
+          "watch-repair": 1
+        },
+        "purity": 0.5,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Fitness and sport",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Fitness and sport",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 2,
+        "clusters": {
+          "dogs": 2
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Engine warning light on",
+          "verdict": "fallback",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Cars and transport: Cars and driving",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "appropriate"
+        },
+        "units": 2,
+        "clusters": {
+          "cars": 2
+        },
+        "purity": 1,
+        "expect": "subject"
+      }
+    ],
+    "sections-adaptive": [
+      {
+        "original": {
+          "name": "Cars and transport",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Cars and transport: Cycling and bikes",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "other"
+        },
+        "units": 11,
+        "clusters": {
+          "cycling": 6,
+          "cars": 3,
+          "knee": 1,
+          "watch-repair": 1
+        },
+        "purity": 0.55,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Gardening and plants",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Gardening and plants: Houseplants",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "other"
+        },
+        "units": 10,
+        "clusters": {
+          "houseplants": 5,
+          "veg-garden": 4,
+          "beekeeping": 1
+        },
+        "purity": 0.5,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Pets and animals",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Pets and animals",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 9,
+        "clusters": {
+          "dogs": 5,
+          "cats": 4
+        },
+        "purity": 0.56,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Money and personal finance",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Money and personal finance",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 9,
+        "clusters": {
+          "taxes": 6,
+          "python": 1,
+          "salary": 1,
+          "visa": 1
+        },
+        "purity": 0.67,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Computers, phones and gadgets",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Choosing",
+          "kind": "unmatched",
+          "verdict": "fallback",
+          "qualifier": null
+        },
+        "units": 5,
+        "clusters": {
+          "appliances": 5
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Fitness and sport",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Watch",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 5,
+        "clusters": {
+          "watch-repair": 4,
+          "cycling": 1
+        },
+        "purity": 0.8,
+        "expect": "unmatched"
+      },
+      {
+        "original": {
+          "name": "Food and cooking",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Food and cooking",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 4,
+        "clusters": {
+          "cooking": 3,
+          "toast": 1
+        },
+        "purity": 0.75,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Science and nature",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Pets and animals: Animals and nature",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 4,
+        "clusters": {
+          "pests": 4
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Health and wellbeing",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Treating varroa mites",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "beekeeping": 3
+        },
+        "purity": 1,
+        "expect": "unmatched"
+      }
+    ],
+    "sections-adaptive-votes": [
+      {
+        "original": {
+          "name": "Cars and transport",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Cars and transport: Cycling and bikes",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "other"
+        },
+        "units": 11,
+        "clusters": {
+          "cycling": 6,
+          "cars": 3,
+          "knee": 1,
+          "watch-repair": 1
+        },
+        "purity": 0.55,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Gardening and plants",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Gardening and plants: Houseplants",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "other"
+        },
+        "units": 10,
+        "clusters": {
+          "houseplants": 5,
+          "veg-garden": 4,
+          "beekeeping": 1
+        },
+        "purity": 0.5,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Pets and animals",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Pets and animals",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 9,
+        "clusters": {
+          "dogs": 5,
+          "cats": 4
+        },
+        "purity": 0.56,
+        "expect": "either"
+      },
+      {
+        "original": {
+          "name": "Money and personal finance",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Money and personal finance",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 9,
+        "clusters": {
+          "taxes": 6,
+          "python": 1,
+          "salary": 1,
+          "visa": 1
+        },
+        "purity": 0.67,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Computers, phones and gadgets",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Choosing",
+          "kind": "unmatched",
+          "verdict": "fallback",
+          "qualifier": null
+        },
+        "units": 5,
+        "clusters": {
+          "appliances": 5
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Fitness and sport",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Watch",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 5,
+        "clusters": {
+          "watch-repair": 4,
+          "cycling": 1
+        },
+        "purity": 0.8,
+        "expect": "unmatched"
+      },
+      {
+        "original": {
+          "name": "Food and cooking",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "improved": {
+          "name": "Food and cooking",
+          "kind": "subject",
+          "verdict": "correct",
+          "qualifier": "omitted"
+        },
+        "units": 4,
+        "clusters": {
+          "cooking": 3,
+          "toast": 1
+        },
+        "purity": 0.75,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Science and nature",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Pets and animals: Animals and nature",
+          "kind": "subject",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "units": 4,
+        "clusters": {
+          "pests": 4
+        },
+        "purity": 1,
+        "expect": "subject"
+      },
+      {
+        "original": {
+          "name": "Health and wellbeing",
+          "verdict": "misleading",
+          "qualifier": null
+        },
+        "improved": {
+          "name": "Treating varroa mites",
+          "kind": "unmatched",
+          "verdict": "correct",
+          "qualifier": null
+        },
+        "units": 3,
+        "clusters": {
+          "beekeeping": 3
+        },
+        "purity": 1,
+        "expect": "unmatched"
+      }
+    ]
+  },
+  "mapSummary": {
+    "conversations": {
+      "original": {
+        "labels": 13,
+        "correct": 5,
+        "misleading": 7,
+        "fallbackVerdicts": 1,
+        "nonSubject": 1,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 0,
+          "other": 0,
+          "forced": 0,
+          "omitted": 5
+        }
+      },
+      "improved": {
+        "labels": 13,
+        "correct": 8,
+        "misleading": 4,
+        "fallbackVerdicts": 1,
+        "nonSubject": 3,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 3,
+          "other": 1,
+          "forced": 0,
+          "omitted": 2
+        }
+      }
+    },
+    "sections-baseline": {
+      "original": {
+        "labels": 13,
+        "correct": 5,
+        "misleading": 7,
+        "fallbackVerdicts": 1,
+        "nonSubject": 1,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 0,
+          "other": 0,
+          "forced": 0,
+          "omitted": 5
+        }
+      },
+      "improved": {
+        "labels": 13,
+        "correct": 8,
+        "misleading": 3,
+        "fallbackVerdicts": 2,
+        "nonSubject": 4,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 3,
+          "other": 1,
+          "forced": 0,
+          "omitted": 2
+        }
+      }
+    },
+    "sections-adaptive": {
+      "original": {
+        "labels": 9,
+        "correct": 5,
+        "misleading": 4,
+        "fallbackVerdicts": 0,
+        "nonSubject": 0,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 0,
+          "other": 0,
+          "forced": 0,
+          "omitted": 5
+        }
+      },
+      "improved": {
+        "labels": 9,
+        "correct": 7,
+        "misleading": 1,
+        "fallbackVerdicts": 1,
+        "nonSubject": 3,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 0,
+          "other": 2,
+          "forced": 0,
+          "omitted": 3
+        }
+      }
+    },
+    "sections-adaptive-votes": {
+      "original": {
+        "labels": 9,
+        "correct": 5,
+        "misleading": 4,
+        "fallbackVerdicts": 0,
+        "nonSubject": 0,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 0,
+          "other": 0,
+          "forced": 0,
+          "omitted": 5
+        }
+      },
+      "improved": {
+        "labels": 9,
+        "correct": 7,
+        "misleading": 1,
+        "fallbackVerdicts": 1,
+        "nonSubject": 3,
+        "mixed": 0,
+        "qualifiers": {
+          "appropriate": 0,
+          "other": 2,
+          "forced": 0,
+          "omitted": 3
+        }
+      }
+    }
+  },
+  "long": [
+    {
+      "id": "long-dog-taxes",
+      "parts": [
+        "dogs",
+        "taxes"
+      ],
+      "sections": 2,
+      "perMap": {
+        "sections-baseline": [
+          {
+            "cluster": "dogs",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Pets and animals",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Pets and animals",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            }
+          },
+          {
+            "cluster": "taxes",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Money and personal finance",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Money and personal finance: Taxes",
+              "verdict": "correct",
+              "qualifier": "appropriate"
+            }
+          }
+        ],
+        "sections-adaptive": [
+          {
+            "cluster": "dogs",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Pets and animals",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Pets and animals",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            }
+          },
+          {
+            "cluster": "taxes",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Money and personal finance",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Money and personal finance",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            }
+          }
+        ],
+        "sections-adaptive-votes": [
+          {
+            "cluster": "dogs",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Pets and animals",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Pets and animals",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            }
+          },
+          {
+            "cluster": "taxes",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Money and personal finance",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Money and personal finance",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "long-plants-cycling",
+      "parts": [
+        "houseplants",
+        "cycling"
+      ],
+      "sections": 2,
+      "perMap": {
+        "sections-baseline": [
+          {
+            "cluster": "houseplants",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Gardening and plants",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Gardening and plants: Houseplants",
+              "verdict": "correct",
+              "qualifier": "appropriate"
+            }
+          },
+          {
+            "cluster": "cycling",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Cars and transport",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Cars and transport: Cycling and bikes",
+              "verdict": "correct",
+              "qualifier": "appropriate"
+            }
+          }
+        ],
+        "sections-adaptive": [
+          {
+            "cluster": "houseplants",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Gardening and plants",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Gardening and plants: Houseplants",
+              "verdict": "correct",
+              "qualifier": "appropriate"
+            }
+          },
+          {
+            "cluster": "cycling",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Cars and transport",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Cars and transport: Cycling and bikes",
+              "verdict": "correct",
+              "qualifier": "appropriate"
+            }
+          }
+        ],
+        "sections-adaptive-votes": [
+          {
+            "cluster": "houseplants",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Gardening and plants",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Gardening and plants: Houseplants",
+              "verdict": "correct",
+              "qualifier": "appropriate"
+            }
+          },
+          {
+            "cluster": "cycling",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Cars and transport",
+              "verdict": "correct",
+              "qualifier": "omitted"
+            },
+            "improved": {
+              "name": "Cars and transport: Cycling and bikes",
+              "verdict": "correct",
+              "qualifier": "appropriate"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "long-watch-appliances",
+      "parts": [
+        "watch-repair",
+        "appliances"
+      ],
+      "sections": 2,
+      "perMap": {
+        "sections-baseline": [
+          {
+            "cluster": "watch-repair",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Music",
+              "verdict": "misleading",
+              "qualifier": null
+            },
+            "improved": {
+              "name": "Watch",
+              "verdict": "correct",
+              "qualifier": null
+            }
+          },
+          {
+            "cluster": "appliances",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Computers, phones and gadgets",
+              "verdict": "misleading",
+              "qualifier": null
+            },
+            "improved": {
+              "name": "Choosing",
+              "verdict": "fallback",
+              "qualifier": null
+            }
+          }
+        ],
+        "sections-adaptive": [
+          {
+            "cluster": "watch-repair",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Fitness and sport",
+              "verdict": "misleading",
+              "qualifier": null
+            },
+            "improved": {
+              "name": "Watch",
+              "verdict": "correct",
+              "qualifier": null
+            }
+          },
+          {
+            "cluster": "appliances",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Computers, phones and gadgets",
+              "verdict": "misleading",
+              "qualifier": null
+            },
+            "improved": {
+              "name": "Choosing",
+              "verdict": "fallback",
+              "qualifier": null
+            }
+          }
+        ],
+        "sections-adaptive-votes": [
+          {
+            "cluster": "watch-repair",
+            "messages": [
+              "n1",
+              "n12"
+            ],
+            "original": {
+              "name": "Fitness and sport",
+              "verdict": "misleading",
+              "qualifier": null
+            },
+            "improved": {
+              "name": "Watch",
+              "verdict": "correct",
+              "qualifier": null
+            }
+          },
+          {
+            "cluster": "appliances",
+            "messages": [
+              "n13",
+              "n24"
+            ],
+            "original": {
+              "name": "Computers, phones and gadgets",
+              "verdict": "misleading",
+              "qualifier": null
+            },
+            "improved": {
+              "name": "Choosing",
+              "verdict": "fallback",
+              "qualifier": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "invariance": {
+    "topics:baseline:namings": true,
+    "topics:experiments-on-off": true,
+    "sections:baseline:namings": true,
+    "sections:experiments-on-off": true,
+    "sections:adaptive:namings": true,
+    "sections:adaptive-votes:namings": true
+  }
+}

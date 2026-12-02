@@ -1,0 +1,7524 @@
+[
+ {
+  "id": "dev-commands-garden-0",
+  "set": "dev",
+  "subject": "garden",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I took about 400 photos of my vegetable beds this summer and they all have names like IMG_4821. Can I rename them by the date they were taken so I can follow how the beans and squash grew?",
+    "spans": [
+     [
+      0,
+      188,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "You can do it from the terminal with ExifTool, which reads the date each photo was taken:\n\n```bash\ncd ~/Pictures/garden-beds\nmkdir -p by-date\nexiftool -r '-FileName<DateTimeOriginal' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' .\nls by-date | head -n 5\n```\n\nThe `-d` option sets the format of the new names, and `%%-c` adds a counter when two photos were taken in the same second.",
+    "spans": [
+     [
+      0,
+      89,
+      "prose"
+     ],
+     [
+      91,
+      98,
+      "command"
+     ],
+     [
+      99,
+      124,
+      "command"
+     ],
+     [
+      125,
+      141,
+      "command"
+     ],
+     [
+      142,
+      221,
+      "command"
+     ],
+     [
+      222,
+      244,
+      "command"
+     ],
+     [
+      245,
+      248,
+      "command"
+     ],
+     [
+      250,
+      372,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It printed this:\n\n    1 directories created\n  412 image files updated\n    2 image files unchanged\n2025-06-14_081502.jpg\n2025-06-14_081544.jpg",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      22,
+      43,
+      "output"
+     ],
+     [
+      46,
+      69,
+      "output"
+     ],
+     [
+      74,
+      97,
+      "output"
+     ],
+     [
+      98,
+      119,
+      "output"
+     ],
+     [
+      120,
+      141,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Two files had no date in their metadata, which happens with screenshots and edited copies. Give them the file's modification date instead:\n\n```console\n$ exiftool '-FileName<FileModifyDate' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' -if 'not $DateTimeOriginal' .\n    2 image files updated\n```\n\nNow the beds line up week by week, so you can compare when the beans flowered and when the squash took over the path.",
+    "spans": [
+     [
+      0,
+      138,
+      "prose"
+     ],
+     [
+      140,
+      150,
+      "command"
+     ],
+     [
+      151,
+      255,
+      "command"
+     ],
+     [
+      260,
+      281,
+      "output"
+     ],
+     [
+      282,
+      285,
+      "command"
+     ],
+     [
+      287,
+      404,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-commands-food-0",
+  "set": "dev",
+  "subject": "food",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I photograph every dish I cook for my recipe notebook, but the files are named randomly. How do I rename them by date so I can match each photo to the recipe I tried that day?",
+    "spans": [
+     [
+      0,
+      175,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "You can do it from the terminal with ExifTool, which reads the date each photo was taken:\n\n```bash\ncd ~/Pictures/recipe-photos\nmkdir -p by-date\nexiftool -r '-FileName<DateTimeOriginal' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' .\nls by-date | head -n 5\n```\n\nThe `-d` option sets the format of the new names, and `%%-c` adds a counter when two photos were taken in the same second.",
+    "spans": [
+     [
+      0,
+      89,
+      "prose"
+     ],
+     [
+      91,
+      98,
+      "command"
+     ],
+     [
+      99,
+      126,
+      "command"
+     ],
+     [
+      127,
+      143,
+      "command"
+     ],
+     [
+      144,
+      223,
+      "command"
+     ],
+     [
+      224,
+      246,
+      "command"
+     ],
+     [
+      247,
+      250,
+      "command"
+     ],
+     [
+      252,
+      374,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It printed this:\n\n    1 directories created\n  236 image files updated\n    2 image files unchanged\n2025-06-14_081502.jpg\n2025-06-14_081544.jpg",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      22,
+      43,
+      "output"
+     ],
+     [
+      46,
+      69,
+      "output"
+     ],
+     [
+      74,
+      97,
+      "output"
+     ],
+     [
+      98,
+      119,
+      "output"
+     ],
+     [
+      120,
+      141,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Two files had no date in their metadata, which happens with screenshots and edited copies. Give them the file's modification date instead:\n\n```console\n$ exiftool '-FileName<FileModifyDate' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' -if 'not $DateTimeOriginal' .\n    2 image files updated\n```\n\nWith the photos in date order you can put each one next to its recipe and note what you would change about the seasoning next time.",
+    "spans": [
+     [
+      0,
+      138,
+      "prose"
+     ],
+     [
+      140,
+      150,
+      "command"
+     ],
+     [
+      151,
+      255,
+      "command"
+     ],
+     [
+      260,
+      281,
+      "output"
+     ],
+     [
+      282,
+      285,
+      "command"
+     ],
+     [
+      287,
+      418,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-commands-fitness-0",
+  "set": "dev",
+  "subject": "fitness",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My phone has hundreds of progress photos from my year of strength training. I'd like them renamed by date so I can compare my squat form and posture month by month.",
+    "spans": [
+     [
+      0,
+      164,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "You can do it from the terminal with ExifTool, which reads the date each photo was taken:\n\n```bash\ncd ~/Pictures/training-progress\nmkdir -p by-date\nexiftool -r '-FileName<DateTimeOriginal' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' .\nls by-date | head -n 5\n```\n\nThe `-d` option sets the format of the new names, and `%%-c` adds a counter when two photos were taken in the same second.",
+    "spans": [
+     [
+      0,
+      89,
+      "prose"
+     ],
+     [
+      91,
+      98,
+      "command"
+     ],
+     [
+      99,
+      130,
+      "command"
+     ],
+     [
+      131,
+      147,
+      "command"
+     ],
+     [
+      148,
+      227,
+      "command"
+     ],
+     [
+      228,
+      250,
+      "command"
+     ],
+     [
+      251,
+      254,
+      "command"
+     ],
+     [
+      256,
+      378,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It printed this:\n\n    1 directories created\n  158 image files updated\n    2 image files unchanged\n2025-06-14_081502.jpg\n2025-06-14_081544.jpg",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      22,
+      43,
+      "output"
+     ],
+     [
+      46,
+      69,
+      "output"
+     ],
+     [
+      74,
+      97,
+      "output"
+     ],
+     [
+      98,
+      119,
+      "output"
+     ],
+     [
+      120,
+      141,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Two files had no date in their metadata, which happens with screenshots and edited copies. Give them the file's modification date instead:\n\n```console\n$ exiftool '-FileName<FileModifyDate' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' -if 'not $DateTimeOriginal' .\n    2 image files updated\n```\n\nComparing the same lift a month apart makes it much easier to see whether your hips and knees track better as the weights go up.",
+    "spans": [
+     [
+      0,
+      138,
+      "prose"
+     ],
+     [
+      140,
+      150,
+      "command"
+     ],
+     [
+      151,
+      255,
+      "command"
+     ],
+     [
+      260,
+      281,
+      "output"
+     ],
+     [
+      282,
+      285,
+      "command"
+     ],
+     [
+      287,
+      415,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-commands-money-0",
+  "set": "dev",
+  "subject": "money",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I photograph every receipt for my household budget, and the folder is a mess. Can I rename the receipt photos by date so they match my monthly spending sheet?",
+    "spans": [
+     [
+      0,
+      158,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "You can do it from the terminal with ExifTool, which reads the date each photo was taken:\n\n```bash\ncd ~/Pictures/receipts\nmkdir -p by-date\nexiftool -r '-FileName<DateTimeOriginal' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' .\nls by-date | head -n 5\n```\n\nThe `-d` option sets the format of the new names, and `%%-c` adds a counter when two photos were taken in the same second.",
+    "spans": [
+     [
+      0,
+      89,
+      "prose"
+     ],
+     [
+      91,
+      98,
+      "command"
+     ],
+     [
+      99,
+      121,
+      "command"
+     ],
+     [
+      122,
+      138,
+      "command"
+     ],
+     [
+      139,
+      218,
+      "command"
+     ],
+     [
+      219,
+      241,
+      "command"
+     ],
+     [
+      242,
+      245,
+      "command"
+     ],
+     [
+      247,
+      369,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It printed this:\n\n    1 directories created\n  318 image files updated\n    2 image files unchanged\n2025-06-14_081502.jpg\n2025-06-14_081544.jpg",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      22,
+      43,
+      "output"
+     ],
+     [
+      46,
+      69,
+      "output"
+     ],
+     [
+      74,
+      97,
+      "output"
+     ],
+     [
+      98,
+      119,
+      "output"
+     ],
+     [
+      120,
+      141,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Two files had no date in their metadata, which happens with screenshots and edited copies. Give them the file's modification date instead:\n\n```console\n$ exiftool '-FileName<FileModifyDate' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' -if 'not $DateTimeOriginal' .\n    2 image files updated\n```\n\nMatching receipts to the sheet by date makes it quick to check grocery and fuel spending against the budget at the end of each month.",
+    "spans": [
+     [
+      0,
+      138,
+      "prose"
+     ],
+     [
+      140,
+      150,
+      "command"
+     ],
+     [
+      151,
+      255,
+      "command"
+     ],
+     [
+      260,
+      281,
+      "output"
+     ],
+     [
+      282,
+      285,
+      "command"
+     ],
+     [
+      287,
+      420,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-commands-travel-0",
+  "set": "dev",
+  "subject": "travel",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "After three weeks backpacking through Vietnam I have photos from two cameras with clashing names. How do I rename them all by the time they were taken so the trip is in order?",
+    "spans": [
+     [
+      0,
+      175,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "You can do it from the terminal with ExifTool, which reads the date each photo was taken:\n\n```bash\ncd ~/Pictures/vietnam-trip\nmkdir -p by-date\nexiftool -r '-FileName<DateTimeOriginal' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' .\nls by-date | head -n 5\n```\n\nThe `-d` option sets the format of the new names, and `%%-c` adds a counter when two photos were taken in the same second.",
+    "spans": [
+     [
+      0,
+      89,
+      "prose"
+     ],
+     [
+      91,
+      98,
+      "command"
+     ],
+     [
+      99,
+      125,
+      "command"
+     ],
+     [
+      126,
+      142,
+      "command"
+     ],
+     [
+      143,
+      222,
+      "command"
+     ],
+     [
+      223,
+      245,
+      "command"
+     ],
+     [
+      246,
+      249,
+      "command"
+     ],
+     [
+      251,
+      373,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It printed this:\n\n    1 directories created\n  874 image files updated\n    2 image files unchanged\n2025-06-14_081502.jpg\n2025-06-14_081544.jpg",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      22,
+      43,
+      "output"
+     ],
+     [
+      46,
+      69,
+      "output"
+     ],
+     [
+      74,
+      97,
+      "output"
+     ],
+     [
+      98,
+      119,
+      "output"
+     ],
+     [
+      120,
+      141,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Two files had no date in their metadata, which happens with screenshots and edited copies. Give them the file's modification date instead:\n\n```console\n$ exiftool '-FileName<FileModifyDate' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' -if 'not $DateTimeOriginal' .\n    2 image files updated\n```\n\nWith both cameras in one timeline, the trip reads in order from Hanoi to the Mekong Delta, which makes choosing photos for an album much easier.",
+    "spans": [
+     [
+      0,
+      138,
+      "prose"
+     ],
+     [
+      140,
+      150,
+      "command"
+     ],
+     [
+      151,
+      255,
+      "command"
+     ],
+     [
+      260,
+      281,
+      "output"
+     ],
+     [
+      282,
+      285,
+      "command"
+     ],
+     [
+      287,
+      431,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-commands-home-0",
+  "set": "dev",
+  "subject": "home",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "We're renovating the kitchen and I photograph the progress every day. Can I rename the photos by date so I have a timeline for the builder and the insurance company?",
+    "spans": [
+     [
+      0,
+      165,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "You can do it from the terminal with ExifTool, which reads the date each photo was taken:\n\n```bash\ncd ~/Pictures/kitchen-renovation\nmkdir -p by-date\nexiftool -r '-FileName<DateTimeOriginal' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' .\nls by-date | head -n 5\n```\n\nThe `-d` option sets the format of the new names, and `%%-c` adds a counter when two photos were taken in the same second.",
+    "spans": [
+     [
+      0,
+      89,
+      "prose"
+     ],
+     [
+      91,
+      98,
+      "command"
+     ],
+     [
+      99,
+      131,
+      "command"
+     ],
+     [
+      132,
+      148,
+      "command"
+     ],
+     [
+      149,
+      228,
+      "command"
+     ],
+     [
+      229,
+      251,
+      "command"
+     ],
+     [
+      252,
+      255,
+      "command"
+     ],
+     [
+      257,
+      379,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It printed this:\n\n    1 directories created\n  191 image files updated\n    2 image files unchanged\n2025-06-14_081502.jpg\n2025-06-14_081544.jpg",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      22,
+      43,
+      "output"
+     ],
+     [
+      46,
+      69,
+      "output"
+     ],
+     [
+      74,
+      97,
+      "output"
+     ],
+     [
+      98,
+      119,
+      "output"
+     ],
+     [
+      120,
+      141,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Two files had no date in their metadata, which happens with screenshots and edited copies. Give them the file's modification date instead:\n\n```console\n$ exiftool '-FileName<FileModifyDate' -d 'by-date/%Y-%m-%d_%H%M%S%%-c.%%e' -if 'not $DateTimeOriginal' .\n    2 image files updated\n```\n\nA dated timeline of the renovation is exactly what the builder and the insurer will ask for if there is a dispute about the plumbing or the tiles.",
+    "spans": [
+     [
+      0,
+      138,
+      "prose"
+     ],
+     [
+      140,
+      150,
+      "command"
+     ],
+     [
+      151,
+      255,
+      "command"
+     ],
+     [
+      260,
+      281,
+      "output"
+     ],
+     [
+      282,
+      285,
+      "command"
+     ],
+     [
+      287,
+      433,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-codecentric-code-0",
+  "set": "dev",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "In pandas, how do I group my sales data by month and get the total and the average order value for each month?",
+    "spans": [
+     [
+      0,
+      110,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Convert the date column to a monthly period and group by it:\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"sales.csv\", parse_dates=[\"order_date\"])\nmonthly = df.groupby(df[\"order_date\"].dt.to_period(\"M\"))[\"total\"].agg([\"sum\", \"mean\"])\nprint(monthly)\n```",
+    "spans": [
+     [
+      0,
+      60,
+      "prose"
+     ],
+     [
+      62,
+      71,
+      "code"
+     ],
+     [
+      72,
+      91,
+      "code"
+     ],
+     [
+      93,
+      150,
+      "code"
+     ],
+     [
+      151,
+      237,
+      "code"
+     ],
+     [
+      238,
+      252,
+      "code"
+     ],
+     [
+      253,
+      256,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Now I get this error:\n\nTraceback (most recent call last):\n  File \"report.py\", line 4, in <module>\n    monthly = df.groupby(df[\"order_date\"].dt.to_period(\"M\"))[\"total\"].agg([\"sum\", \"mean\"])\nAttributeError: Can only use .dt accessor with datetimelike values",
+    "spans": [
+     [
+      0,
+      21,
+      "prose"
+     ],
+     [
+      23,
+      57,
+      "log"
+     ],
+     [
+      60,
+      97,
+      "log"
+     ],
+     [
+      102,
+      188,
+      "log"
+     ],
+     [
+      189,
+      255,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The order_date column was read as text because some rows hold an empty string. Parse it explicitly and drop the rows that fail:\n\n```python\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"], errors=\"coerce\")\ndf = df.dropna(subset=[\"order_date\"])\n```",
+    "spans": [
+     [
+      0,
+      127,
+      "prose"
+     ],
+     [
+      129,
+      138,
+      "code"
+     ],
+     [
+      139,
+      207,
+      "code"
+     ],
+     [
+      208,
+      245,
+      "code"
+     ],
+     [
+      246,
+      249,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-codecentric-code-1",
+  "set": "dev",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My React component fetches the user profile in useEffect, but the request runs twice and sometimes shows the wrong user. What am I doing wrong?",
+    "spans": [
+     [
+      0,
+      143,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Make the user id a dependency, and ignore responses from requests that are no longer current:\n\n```jsx\nuseEffect(() => {\n  let ignore = false;\n  fetch(`/api/users/${userId}`)\n    .then((r) => r.json())\n    .then((data) => {\n      if (!ignore) setProfile(data);\n    });\n  return () => {\n    ignore = true;\n  };\n}, [userId]);\n```",
+    "spans": [
+     [
+      0,
+      93,
+      "prose"
+     ],
+     [
+      95,
+      101,
+      "code"
+     ],
+     [
+      102,
+      119,
+      "code"
+     ],
+     [
+      122,
+      141,
+      "code"
+     ],
+     [
+      144,
+      173,
+      "code"
+     ],
+     [
+      178,
+      200,
+      "code"
+     ],
+     [
+      205,
+      222,
+      "code"
+     ],
+     [
+      229,
+      259,
+      "code"
+     ],
+     [
+      264,
+      267,
+      "code"
+     ],
+     [
+      270,
+      284,
+      "code"
+     ],
+     [
+      289,
+      303,
+      "code"
+     ],
+     [
+      306,
+      308,
+      "code"
+     ],
+     [
+      309,
+      322,
+      "code"
+     ],
+     [
+      323,
+      326,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Now the console shows this:\n\nWarning: Can't perform a React state update on an unmounted component.\n    at Profile (Profile.jsx:12:9)\n    at App (App.jsx:8:5)",
+    "spans": [
+     [
+      0,
+      27,
+      "prose"
+     ],
+     [
+      29,
+      99,
+      "log"
+     ],
+     [
+      104,
+      133,
+      "log"
+     ],
+     [
+      138,
+      158,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "That warning comes from an older React version, and the cleanup above already prevents the update. In React 18, StrictMode runs effects twice in development, which is why you saw two requests. Keep the cleanup and wrap the provider like this:\n\n```jsx\n<React.StrictMode>\n  <App />\n</React.StrictMode>\n```",
+    "spans": [
+     [
+      0,
+      242,
+      "prose"
+     ],
+     [
+      244,
+      250,
+      "code"
+     ],
+     [
+      251,
+      269,
+      "code"
+     ],
+     [
+      272,
+      279,
+      "code"
+     ],
+     [
+      280,
+      299,
+      "code"
+     ],
+     [
+      300,
+      303,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-codecentric-code-2",
+  "set": "dev",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How do I list every customer with their number of orders in SQL, including the customers who have never ordered anything?",
+    "spans": [
+     [
+      0,
+      121,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Use a left join, so customers without orders are kept, and count a column from the orders table:\n\n```sql\nSELECT c.name, COUNT(o.id) AS orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY orders DESC;\n```",
+    "spans": [
+     [
+      0,
+      96,
+      "prose"
+     ],
+     [
+      98,
+      104,
+      "code"
+     ],
+     [
+      105,
+      141,
+      "code"
+     ],
+     [
+      142,
+      158,
+      "code"
+     ],
+     [
+      159,
+      201,
+      "code"
+     ],
+     [
+      202,
+      223,
+      "code"
+     ],
+     [
+      224,
+      245,
+      "code"
+     ],
+     [
+      246,
+      249,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "I added the order id to the select list and Postgres says:\n\nERROR:  column \"o.id\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 1: SELECT c.name, o.id, COUNT(o.id) AS orders",
+    "spans": [
+     [
+      0,
+      58,
+      "prose"
+     ],
+     [
+      60,
+      152,
+      "log"
+     ],
+     [
+      153,
+      203,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Every selected column must be grouped or aggregated. If you want the latest order too, aggregate it:\n\n```sql\nSELECT c.name, COUNT(o.id) AS orders, MAX(o.created_at) AS last_order\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name;\n```",
+    "spans": [
+     [
+      0,
+      100,
+      "prose"
+     ],
+     [
+      102,
+      108,
+      "code"
+     ],
+     [
+      109,
+      178,
+      "code"
+     ],
+     [
+      179,
+      195,
+      "code"
+     ],
+     [
+      196,
+      238,
+      "code"
+     ],
+     [
+      239,
+      261,
+      "code"
+     ],
+     [
+      262,
+      265,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-codecentric-code-3",
+  "set": "dev",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I tried to merge my feature branch and git says there are conflicts in two files. How do I resolve them without losing my changes?",
+    "spans": [
+     [
+      0,
+      130,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "List the conflicted files, edit each one to keep the lines you want, then mark them resolved:\n\n```bash\ngit status\ngit diff --name-only --diff-filter=U\ngit add src/config.js src/routes.js\ngit commit\n```",
+    "spans": [
+     [
+      0,
+      93,
+      "prose"
+     ],
+     [
+      95,
+      102,
+      "command"
+     ],
+     [
+      103,
+      113,
+      "command"
+     ],
+     [
+      114,
+      150,
+      "command"
+     ],
+     [
+      151,
+      186,
+      "command"
+     ],
+     [
+      187,
+      197,
+      "command"
+     ],
+     [
+      198,
+      201,
+      "command"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what the merge printed:\n\nAuto-merging src/config.js\nCONFLICT (content): Merge conflict in src/config.js\nAuto-merging src/routes.js\nCONFLICT (content): Merge conflict in src/routes.js\nAutomatic merge failed; fix conflicts and then commit the result.",
+    "spans": [
+     [
+      0,
+      31,
+      "prose"
+     ],
+     [
+      33,
+      59,
+      "output"
+     ],
+     [
+      60,
+      111,
+      "output"
+     ],
+     [
+      112,
+      138,
+      "output"
+     ],
+     [
+      139,
+      190,
+      "output"
+     ],
+     [
+      191,
+      256,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Open each file and look for the conflict markers. Keep the version you want, delete the markers, then stage the file. If it goes wrong you can start again:\n\n```bash\ngit merge --abort\ngit merge feature/login\n```",
+    "spans": [
+     [
+      0,
+      155,
+      "prose"
+     ],
+     [
+      157,
+      164,
+      "command"
+     ],
+     [
+      165,
+      182,
+      "command"
+     ],
+     [
+      183,
+      206,
+      "command"
+     ],
+     [
+      207,
+      210,
+      "command"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-codecentric-code-4",
+  "set": "dev",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I need a regular expression that finds Norwegian postcodes and eight-digit phone numbers in a text. Can you show me how in Python?",
+    "spans": [
+     [
+      0,
+      130,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Use word boundaries so longer numbers are not matched by accident:\n\n```python\nimport re\n\nPOSTCODE = re.compile(r\"\\b\\d{4}\\b\")\nPHONE = re.compile(r\"\\b(?:\\+47\\s?)?\\d{8}\\b\")\nprint(POSTCODE.findall(text), PHONE.findall(text))\n```",
+    "spans": [
+     [
+      0,
+      66,
+      "prose"
+     ],
+     [
+      68,
+      77,
+      "code"
+     ],
+     [
+      78,
+      87,
+      "code"
+     ],
+     [
+      89,
+      124,
+      "code"
+     ],
+     [
+      125,
+      169,
+      "code"
+     ],
+     [
+      170,
+      220,
+      "code"
+     ],
+     [
+      221,
+      224,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "I changed the pattern a bit and now it fails:\n\nTraceback (most recent call last):\n  File \"find.py\", line 4, in <module>\n    PHONE = re.compile(r\"\\b(?:\\+47\\s?\\d{8}\\b\")\nre.error: missing ), unterminated subpattern at position 2",
+    "spans": [
+     [
+      0,
+      45,
+      "prose"
+     ],
+     [
+      47,
+      81,
+      "log"
+     ],
+     [
+      84,
+      119,
+      "log"
+     ],
+     [
+      124,
+      166,
+      "log"
+     ],
+     [
+      167,
+      225,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The group that starts with `(?:` is never closed. Close it after the country code:\n\n```python\nPHONE = re.compile(r\"\\b(?:\\+47\\s?)?\\d{8}\\b\")\n```",
+    "spans": [
+     [
+      0,
+      82,
+      "prose"
+     ],
+     [
+      84,
+      93,
+      "code"
+     ],
+     [
+      94,
+      138,
+      "code"
+     ],
+     [
+      139,
+      142,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-codecentric-code-5",
+  "set": "dev",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How do I download twenty URLs at the same time in Python with asyncio instead of one after another?",
+    "spans": [
+     [
+      0,
+      99,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Create one task per URL with aiohttp and wait for them together:\n\n```python\nimport asyncio\nimport aiohttp\n\nasync def fetch(session, url):\n    async with session.get(url) as r:\n        return await r.text()\n\nasync def main(urls):\n    async with aiohttp.ClientSession() as session:\n        return await asyncio.gather(*(fetch(session, u) for u in urls))\n\nresults = asyncio.run(main(urls))\n```",
+    "spans": [
+     [
+      0,
+      64,
+      "prose"
+     ],
+     [
+      66,
+      75,
+      "code"
+     ],
+     [
+      76,
+      90,
+      "code"
+     ],
+     [
+      91,
+      105,
+      "code"
+     ],
+     [
+      107,
+      137,
+      "code"
+     ],
+     [
+      142,
+      175,
+      "code"
+     ],
+     [
+      184,
+      205,
+      "code"
+     ],
+     [
+      207,
+      228,
+      "code"
+     ],
+     [
+      233,
+      279,
+      "code"
+     ],
+     [
+      288,
+      351,
+      "code"
+     ],
+     [
+      353,
+      386,
+      "code"
+     ],
+     [
+      387,
+      390,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "In my notebook it says:\n\nRuntimeError: asyncio.run() cannot be called from a running event loop",
+    "spans": [
+     [
+      0,
+      23,
+      "prose"
+     ],
+     [
+      25,
+      95,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Jupyter already runs an event loop, so await the coroutine directly instead of calling asyncio.run:\n\n```python\nresults = await main(urls)\n```",
+    "spans": [
+     [
+      0,
+      99,
+      "prose"
+     ],
+     [
+      101,
+      110,
+      "code"
+     ],
+     [
+      111,
+      137,
+      "code"
+     ],
+     [
+      138,
+      141,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-structured-garden-0",
+  "set": "dev",
+  "subject": "garden",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you give me a sowing calendar for a small vegetable patch in a cold climate?",
+    "spans": [
+     [
+      0,
+      80,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Here is a simple calendar for a cold climate:\nWeek 12 – sow tomatoes and peppers indoors\nWeek 16 – sow peas and spinach outside\nWeek 18 – plant onion sets and early potatoes\nWeek 21 – plant out the tomatoes after the last frost\nWeek 24 – sow a second row of lettuce and radish",
+    "spans": [
+     [
+      0,
+      45,
+      "prose"
+     ],
+     [
+      46,
+      88,
+      "prose"
+     ],
+     [
+      89,
+      127,
+      "prose"
+     ],
+     [
+      128,
+      173,
+      "prose"
+     ],
+     [
+      174,
+      227,
+      "prose"
+     ],
+     [
+      228,
+      276,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How much seed do I need for a 2 x 3 m bed of carrots?",
+    "spans": [
+     [
+      0,
+      53,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "For a bed of 2 x 3 m:\n- 5 rows, 25 cm apart\n- about 3 g of seed per row\n- 15 g in total\nThin the seedlings to 5 cm once they are 3 cm tall.",
+    "spans": [
+     [
+      0,
+      21,
+      "prose"
+     ],
+     [
+      22,
+      43,
+      "prose"
+     ],
+     [
+      44,
+      71,
+      "prose"
+     ],
+     [
+      72,
+      87,
+      "prose"
+     ],
+     [
+      88,
+      139,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-structured-food-0",
+  "set": "dev",
+  "subject": "food",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you give me a simple chickpea curry for four people?",
+    "spans": [
+     [
+      0,
+      56,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Chickpea curry for 4\n- 2 tins of chickpeas (2 x 400 g)\n- 1 tin of coconut milk\n- 2 onions, 3 garlic cloves\n- 1 tbsp curry powder\n- 300 g spinach\nCook the onions for 10 min, add the spices, then the chickpeas and coconut milk, and simmer for 20 min.",
+    "spans": [
+     [
+      0,
+      20,
+      "prose"
+     ],
+     [
+      21,
+      54,
+      "prose"
+     ],
+     [
+      55,
+      78,
+      "prose"
+     ],
+     [
+      79,
+      106,
+      "prose"
+     ],
+     [
+      107,
+      128,
+      "prose"
+     ],
+     [
+      129,
+      144,
+      "prose"
+     ],
+     [
+      145,
+      248,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How long does it keep?",
+    "spans": [
+     [
+      0,
+      22,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Up to 3 days in the fridge\nUp to 3 months in the freezer\nReheat until piping hot all the way through.",
+    "spans": [
+     [
+      0,
+      26,
+      "prose"
+     ],
+     [
+      27,
+      56,
+      "prose"
+     ],
+     [
+      57,
+      101,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-structured-fitness-0",
+  "set": "dev",
+  "subject": "fitness",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you write me a simple three-day strength programme for a beginner?",
+    "spans": [
+     [
+      0,
+      70,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Monday: squat 5 x 5 at 60 kg\nWednesday: bench press 5 x 5 at 40 kg\nFriday: deadlift 3 x 5 at 80 kg\nAdd 2.5 kg each week while every rep feels solid.",
+    "spans": [
+     [
+      0,
+      28,
+      "prose"
+     ],
+     [
+      29,
+      66,
+      "prose"
+     ],
+     [
+      67,
+      98,
+      "prose"
+     ],
+     [
+      99,
+      148,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How should I warm up?",
+    "spans": [
+     [
+      0,
+      21,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Warm-up: 5 min rowing, then 2 light sets\nRest: 2–3 min between work sets\nStop a set when your form breaks down.",
+    "spans": [
+     [
+      0,
+      40,
+      "prose"
+     ],
+     [
+      41,
+      72,
+      "prose"
+     ],
+     [
+      73,
+      111,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-structured-money-0",
+  "set": "dev",
+  "subject": "money",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you set up a simple monthly budget for me?",
+    "spans": [
+     [
+      0,
+      46,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "| Item | Per month |\n|---|---|\n| Rent | 9 500 kr |\n| Food | 4 000 kr |\n| Transport | 900 kr |\n| Savings | 2 000 kr |\nTotal = 16 400 kr",
+    "spans": [
+     [
+      0,
+      20,
+      "prose"
+     ],
+     [
+      21,
+      30,
+      "prose"
+     ],
+     [
+      31,
+      50,
+      "prose"
+     ],
+     [
+      51,
+      70,
+      "prose"
+     ],
+     [
+      71,
+      93,
+      "prose"
+     ],
+     [
+      94,
+      116,
+      "prose"
+     ],
+     [
+      117,
+      134,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How big should my emergency fund be?",
+    "spans": [
+     [
+      0,
+      36,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Emergency fund target: 3 x 16 400 = 49 200 kr\nMonthly saving: 2 000 kr\nTime to reach it: about 25 months",
+    "spans": [
+     [
+      0,
+      45,
+      "prose"
+     ],
+     [
+      46,
+      70,
+      "prose"
+     ],
+     [
+      71,
+      104,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-structured-travel-0",
+  "set": "dev",
+  "subject": "travel",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you plan a week in Italy by train, starting in Rome?",
+    "spans": [
+     [
+      0,
+      56,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Day 1 – Rome (2 nights)\nDay 3 – train to Florence, 1 h 35 min\nDay 5 – day trip to Siena by bus\nDay 6 – Bologna (1 night)\nDay 7 – fly home from Bologna",
+    "spans": [
+     [
+      0,
+      23,
+      "prose"
+     ],
+     [
+      24,
+      61,
+      "prose"
+     ],
+     [
+      62,
+      94,
+      "prose"
+     ],
+     [
+      95,
+      120,
+      "prose"
+     ],
+     [
+      121,
+      150,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What does the Florence day look like?",
+    "spans": [
+     [
+      0,
+      37,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "08:15 Roma Termini → 09:50 Firenze S.M.N.\n10:30 check in and leave the bags\n14:00 Uffizi (book a time slot)\n19:30 dinner in Santo Spirito",
+    "spans": [
+     [
+      0,
+      41,
+      "prose"
+     ],
+     [
+      42,
+      75,
+      "prose"
+     ],
+     [
+      76,
+      107,
+      "prose"
+     ],
+     [
+      108,
+      137,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dev-structured-home-0",
+  "set": "dev",
+  "subject": "home",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you make a cleaning schedule for a small flat?",
+    "spans": [
+     [
+      0,
+      50,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Daily: dishes, wipe the kitchen counters\nWeekly: vacuum, mop the floors, change the towels\nMonthly: clean the oven, descale the kettle\nTwice a year: wash the windows, defrost the freezer",
+    "spans": [
+     [
+      0,
+      40,
+      "prose"
+     ],
+     [
+      41,
+      90,
+      "prose"
+     ],
+     [
+      91,
+      134,
+      "prose"
+     ],
+     [
+      135,
+      186,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How do I descale the kettle?",
+    "spans": [
+     [
+      0,
+      28,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "1 part vinegar to 1 part water\nBoil, leave for 1 hour, rinse twice\nBoil once more with clean water before you use it.",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ],
+     [
+      31,
+      66,
+      "prose"
+     ],
+     [
+      67,
+      117,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-commands-garden-0",
+  "set": "heldout",
+  "subject": "garden",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My weather station logs rainfall and soil moisture for the allotment into a new CSV every month. How do I combine the files and see the latest rainfall so I know when to water?",
+    "spans": [
+     [
+      0,
+      176,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The csvkit tools can stack the monthly files into one and pick out a column:\n\n```bash\npip install csvkit\ncsvstack allotment/*.csv > allotment-all.csv\ncsvstat --count allotment-all.csv\ncsvcut -c date,rain_mm allotment-all.csv | csvsort -c date | tail -n 5\n```\n\n`csvstack` keeps the header row only once, and `csvcut` picks the two columns before they are sorted by date.",
+    "spans": [
+     [
+      0,
+      76,
+      "prose"
+     ],
+     [
+      78,
+      85,
+      "command"
+     ],
+     [
+      86,
+      104,
+      "command"
+     ],
+     [
+      105,
+      149,
+      "command"
+     ],
+     [
+      150,
+      183,
+      "command"
+     ],
+     [
+      184,
+      254,
+      "command"
+     ],
+     [
+      255,
+      258,
+      "command"
+     ],
+     [
+      260,
+      369,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what I got:\n\nRow count: 365\ndate,rain_mm\n2025-11-28,14.5\n2025-12-05,9.0\ncsvsort: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe5 in position 1123",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      35,
+      "output"
+     ],
+     [
+      36,
+      48,
+      "output"
+     ],
+     [
+      49,
+      64,
+      "output"
+     ],
+     [
+      65,
+      79,
+      "output"
+     ],
+     [
+      80,
+      162,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The export is in Latin-1, not UTF-8, so tell csvkit which encoding to read:\n\n```console\n$ csvsort -e latin1 -c date allotment-all.csv | csvcut -c date,rain_mm | tail -n 3\ndate,rain_mm\n2025-12-19,11.0\n2025-12-27,6.5\n```\n\nIf the last week shows less than about ten millimetres of rain, give the beds a deep soak in the evening rather than a little water every day.",
+    "spans": [
+     [
+      0,
+      75,
+      "prose"
+     ],
+     [
+      77,
+      87,
+      "command"
+     ],
+     [
+      88,
+      170,
+      "command"
+     ],
+     [
+      171,
+      183,
+      "output"
+     ],
+     [
+      184,
+      199,
+      "output"
+     ],
+     [
+      200,
+      214,
+      "output"
+     ],
+     [
+      215,
+      218,
+      "command"
+     ],
+     [
+      220,
+      362,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-commands-food-0",
+  "set": "heldout",
+  "subject": "food",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I keep my meal-prep shopping in monthly CSV exports from the supermarket app. How can I join them and see what I've spent on vegetables lately?",
+    "spans": [
+     [
+      0,
+      143,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The csvkit tools can stack the monthly files into one and pick out a column:\n\n```bash\npip install csvkit\ncsvstack groceries/*.csv > groceries-all.csv\ncsvstat --count groceries-all.csv\ncsvcut -c date,veg_cost groceries-all.csv | csvsort -c date | tail -n 5\n```\n\n`csvstack` keeps the header row only once, and `csvcut` picks the two columns before they are sorted by date.",
+    "spans": [
+     [
+      0,
+      76,
+      "prose"
+     ],
+     [
+      78,
+      85,
+      "command"
+     ],
+     [
+      86,
+      104,
+      "command"
+     ],
+     [
+      105,
+      149,
+      "command"
+     ],
+     [
+      150,
+      183,
+      "command"
+     ],
+     [
+      184,
+      255,
+      "command"
+     ],
+     [
+      256,
+      259,
+      "command"
+     ],
+     [
+      261,
+      370,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what I got:\n\nRow count: 412\ndate,veg_cost\n2025-11-28,14.5\n2025-12-05,9.0\ncsvsort: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe5 in position 1123",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      35,
+      "output"
+     ],
+     [
+      36,
+      49,
+      "output"
+     ],
+     [
+      50,
+      65,
+      "output"
+     ],
+     [
+      66,
+      80,
+      "output"
+     ],
+     [
+      81,
+      163,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The export is in Latin-1, not UTF-8, so tell csvkit which encoding to read:\n\n```console\n$ csvsort -e latin1 -c date groceries-all.csv | csvcut -c date,veg_cost | tail -n 3\ndate,veg_cost\n2025-12-19,11.0\n2025-12-27,6.5\n```\n\nSeeing the vegetable spending week by week makes it easy to plan cheaper meals around what is in season.",
+    "spans": [
+     [
+      0,
+      75,
+      "prose"
+     ],
+     [
+      77,
+      87,
+      "command"
+     ],
+     [
+      88,
+      171,
+      "command"
+     ],
+     [
+      172,
+      185,
+      "output"
+     ],
+     [
+      186,
+      201,
+      "output"
+     ],
+     [
+      202,
+      216,
+      "output"
+     ],
+     [
+      217,
+      220,
+      "command"
+     ],
+     [
+      222,
+      326,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-commands-fitness-0",
+  "set": "heldout",
+  "subject": "fitness",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My running watch exports each month of runs as a CSV file. How do I merge them and look at my recent weekly distance before the half marathon?",
+    "spans": [
+     [
+      0,
+      142,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The csvkit tools can stack the monthly files into one and pick out a column:\n\n```bash\npip install csvkit\ncsvstack runs/*.csv > runs-all.csv\ncsvstat --count runs-all.csv\ncsvcut -c date,distance_km runs-all.csv | csvsort -c date | tail -n 5\n```\n\n`csvstack` keeps the header row only once, and `csvcut` picks the two columns before they are sorted by date.",
+    "spans": [
+     [
+      0,
+      76,
+      "prose"
+     ],
+     [
+      78,
+      85,
+      "command"
+     ],
+     [
+      86,
+      104,
+      "command"
+     ],
+     [
+      105,
+      139,
+      "command"
+     ],
+     [
+      140,
+      168,
+      "command"
+     ],
+     [
+      169,
+      238,
+      "command"
+     ],
+     [
+      239,
+      242,
+      "command"
+     ],
+     [
+      244,
+      353,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what I got:\n\nRow count: 187\ndate,distance_km\n2025-11-28,14.5\n2025-12-05,9.0\ncsvsort: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe5 in position 1123",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      35,
+      "output"
+     ],
+     [
+      36,
+      52,
+      "output"
+     ],
+     [
+      53,
+      68,
+      "output"
+     ],
+     [
+      69,
+      83,
+      "output"
+     ],
+     [
+      84,
+      166,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The export is in Latin-1, not UTF-8, so tell csvkit which encoding to read:\n\n```console\n$ csvsort -e latin1 -c date runs-all.csv | csvcut -c date,distance_km | tail -n 3\ndate,distance_km\n2025-12-19,11.0\n2025-12-27,6.5\n```\n\nIf the weekly distance has jumped by more than about ten percent, take an easy week before the half marathon to avoid an injury.",
+    "spans": [
+     [
+      0,
+      75,
+      "prose"
+     ],
+     [
+      77,
+      87,
+      "command"
+     ],
+     [
+      88,
+      169,
+      "command"
+     ],
+     [
+      170,
+      186,
+      "output"
+     ],
+     [
+      187,
+      202,
+      "output"
+     ],
+     [
+      203,
+      217,
+      "output"
+     ],
+     [
+      218,
+      221,
+      "command"
+     ],
+     [
+      223,
+      351,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-commands-money-0",
+  "set": "heldout",
+  "subject": "money",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My bank lets me download each month's transactions as a CSV. How do I stack them into one file and look at my latest savings transfers?",
+    "spans": [
+     [
+      0,
+      135,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The csvkit tools can stack the monthly files into one and pick out a column:\n\n```bash\npip install csvkit\ncsvstack transactions/*.csv > transactions-all.csv\ncsvstat --count transactions-all.csv\ncsvcut -c date,amount transactions-all.csv | csvsort -c date | tail -n 5\n```\n\n`csvstack` keeps the header row only once, and `csvcut` picks the two columns before they are sorted by date.",
+    "spans": [
+     [
+      0,
+      76,
+      "prose"
+     ],
+     [
+      78,
+      85,
+      "command"
+     ],
+     [
+      86,
+      104,
+      "command"
+     ],
+     [
+      105,
+      155,
+      "command"
+     ],
+     [
+      156,
+      192,
+      "command"
+     ],
+     [
+      193,
+      265,
+      "command"
+     ],
+     [
+      266,
+      269,
+      "command"
+     ],
+     [
+      271,
+      380,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what I got:\n\nRow count: 1290\ndate,amount\n2025-11-28,14.5\n2025-12-05,9.0\ncsvsort: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe5 in position 1123",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      36,
+      "output"
+     ],
+     [
+      37,
+      48,
+      "output"
+     ],
+     [
+      49,
+      64,
+      "output"
+     ],
+     [
+      65,
+      79,
+      "output"
+     ],
+     [
+      80,
+      162,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The export is in Latin-1, not UTF-8, so tell csvkit which encoding to read:\n\n```console\n$ csvsort -e latin1 -c date transactions-all.csv | csvcut -c date,amount | tail -n 3\ndate,amount\n2025-12-19,11.0\n2025-12-27,6.5\n```\n\nOnce the savings transfers are in one column, you can check that the monthly amount matches the plan for your emergency fund.",
+    "spans": [
+     [
+      0,
+      75,
+      "prose"
+     ],
+     [
+      77,
+      87,
+      "command"
+     ],
+     [
+      88,
+      172,
+      "command"
+     ],
+     [
+      173,
+      184,
+      "output"
+     ],
+     [
+      185,
+      200,
+      "output"
+     ],
+     [
+      201,
+      215,
+      "output"
+     ],
+     [
+      216,
+      219,
+      "command"
+     ],
+     [
+      221,
+      346,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-commands-travel-0",
+  "set": "heldout",
+  "subject": "travel",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I log every flight and train for my travel budget in monthly CSV files. How can I combine them and see the most recent fares?",
+    "spans": [
+     [
+      0,
+      125,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The csvkit tools can stack the monthly files into one and pick out a column:\n\n```bash\npip install csvkit\ncsvstack trips/*.csv > trips-all.csv\ncsvstat --count trips-all.csv\ncsvcut -c date,fare_eur trips-all.csv | csvsort -c date | tail -n 5\n```\n\n`csvstack` keeps the header row only once, and `csvcut` picks the two columns before they are sorted by date.",
+    "spans": [
+     [
+      0,
+      76,
+      "prose"
+     ],
+     [
+      78,
+      85,
+      "command"
+     ],
+     [
+      86,
+      104,
+      "command"
+     ],
+     [
+      105,
+      141,
+      "command"
+     ],
+     [
+      142,
+      171,
+      "command"
+     ],
+     [
+      172,
+      239,
+      "command"
+     ],
+     [
+      240,
+      243,
+      "command"
+     ],
+     [
+      245,
+      354,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what I got:\n\nRow count: 96\ndate,fare_eur\n2025-11-28,14.5\n2025-12-05,9.0\ncsvsort: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe5 in position 1123",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      34,
+      "output"
+     ],
+     [
+      35,
+      48,
+      "output"
+     ],
+     [
+      49,
+      64,
+      "output"
+     ],
+     [
+      65,
+      79,
+      "output"
+     ],
+     [
+      80,
+      162,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The export is in Latin-1, not UTF-8, so tell csvkit which encoding to read:\n\n```console\n$ csvsort -e latin1 -c date trips-all.csv | csvcut -c date,fare_eur | tail -n 3\ndate,fare_eur\n2025-12-19,11.0\n2025-12-27,6.5\n```\n\nWith all the fares together it is easy to see that booking trains three weeks ahead has been cheaper than flying on the shorter trips.",
+    "spans": [
+     [
+      0,
+      75,
+      "prose"
+     ],
+     [
+      77,
+      87,
+      "command"
+     ],
+     [
+      88,
+      167,
+      "command"
+     ],
+     [
+      168,
+      181,
+      "output"
+     ],
+     [
+      182,
+      197,
+      "output"
+     ],
+     [
+      198,
+      212,
+      "output"
+     ],
+     [
+      213,
+      216,
+      "command"
+     ],
+     [
+      218,
+      352,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-commands-home-0",
+  "set": "heldout",
+  "subject": "home",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Our smart meter app exports electricity use as one CSV per month. How do I put them together and see the latest readings now that it's getting cold?",
+    "spans": [
+     [
+      0,
+      148,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The csvkit tools can stack the monthly files into one and pick out a column:\n\n```bash\npip install csvkit\ncsvstack electricity/*.csv > electricity-all.csv\ncsvstat --count electricity-all.csv\ncsvcut -c date,kwh electricity-all.csv | csvsort -c date | tail -n 5\n```\n\n`csvstack` keeps the header row only once, and `csvcut` picks the two columns before they are sorted by date.",
+    "spans": [
+     [
+      0,
+      76,
+      "prose"
+     ],
+     [
+      78,
+      85,
+      "command"
+     ],
+     [
+      86,
+      104,
+      "command"
+     ],
+     [
+      105,
+      153,
+      "command"
+     ],
+     [
+      154,
+      189,
+      "command"
+     ],
+     [
+      190,
+      258,
+      "command"
+     ],
+     [
+      259,
+      262,
+      "command"
+     ],
+     [
+      264,
+      373,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what I got:\n\nRow count: 8760\ndate,kwh\n2025-11-28,14.5\n2025-12-05,9.0\ncsvsort: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe5 in position 1123",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      36,
+      "output"
+     ],
+     [
+      37,
+      45,
+      "output"
+     ],
+     [
+      46,
+      61,
+      "output"
+     ],
+     [
+      62,
+      76,
+      "output"
+     ],
+     [
+      77,
+      159,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The export is in Latin-1, not UTF-8, so tell csvkit which encoding to read:\n\n```console\n$ csvsort -e latin1 -c date electricity-all.csv | csvcut -c date,kwh | tail -n 3\ndate,kwh\n2025-12-19,11.0\n2025-12-27,6.5\n```\n\nIf the readings jump on cold days, check the heat pump settings and close the doors to rooms you don't use.",
+    "spans": [
+     [
+      0,
+      75,
+      "prose"
+     ],
+     [
+      77,
+      87,
+      "command"
+     ],
+     [
+      88,
+      168,
+      "command"
+     ],
+     [
+      169,
+      177,
+      "output"
+     ],
+     [
+      178,
+      193,
+      "output"
+     ],
+     [
+      194,
+      208,
+      "output"
+     ],
+     [
+      209,
+      212,
+      "command"
+     ],
+     [
+      214,
+      321,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-codecentric-code-0",
+  "set": "heldout",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Rust won't let me push to a vector while I'm iterating over it. How do I fix this borrow checker error?",
+    "spans": [
+     [
+      0,
+      103,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Collect the new values first, then extend the vector after the loop:\n\n```rust\nlet mut items = vec![1, 2, 3];\nlet doubled: Vec<i32> = items.iter().map(|x| x * 2).collect();\nitems.extend(doubled);\nprintln!(\"{:?}\", items);\n```",
+    "spans": [
+     [
+      0,
+      68,
+      "prose"
+     ],
+     [
+      70,
+      77,
+      "code"
+     ],
+     [
+      78,
+      108,
+      "code"
+     ],
+     [
+      109,
+      171,
+      "code"
+     ],
+     [
+      172,
+      194,
+      "code"
+     ],
+     [
+      195,
+      219,
+      "code"
+     ],
+     [
+      220,
+      223,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "The original version gave me this:\n\nerror[E0502]: cannot borrow `items` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:9\n7 |         items.push(item * 2);\n  |         ^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here",
+    "spans": [
+     [
+      0,
+      34,
+      "prose"
+     ],
+     [
+      36,
+      123,
+      "log"
+     ],
+     [
+      125,
+      144,
+      "log"
+     ],
+     [
+      145,
+      178,
+      "log"
+     ],
+     [
+      181,
+      238,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The loop holds an immutable borrow of the whole vector, so it cannot be changed inside the loop. If you need indices, loop over a range instead:\n\n```rust\nfor i in 0..items.len() {\n    let x = items[i];\n    items.push(x * 2);\n}\n```",
+    "spans": [
+     [
+      0,
+      144,
+      "prose"
+     ],
+     [
+      146,
+      153,
+      "code"
+     ],
+     [
+      154,
+      179,
+      "code"
+     ],
+     [
+      184,
+      201,
+      "code"
+     ],
+     [
+      206,
+      224,
+      "code"
+     ],
+     [
+      225,
+      226,
+      "code"
+     ],
+     [
+      227,
+      230,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-codecentric-code-1",
+  "set": "heldout",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How do I centre a card horizontally and vertically on the page with CSS flexbox, and keep it centred on small screens?",
+    "spans": [
+     [
+      0,
+      118,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Make the page a flex container that fills the viewport, and centre on both axes:\n\n```css\nbody {\n  display: flex;\n  min-height: 100vh;\n  align-items: center;\n  justify-content: center;\n  margin: 0;\n}\n.card {\n  width: min(90vw, 28rem);\n}\n```",
+    "spans": [
+     [
+      0,
+      80,
+      "prose"
+     ],
+     [
+      82,
+      88,
+      "code"
+     ],
+     [
+      89,
+      95,
+      "code"
+     ],
+     [
+      98,
+      112,
+      "code"
+     ],
+     [
+      115,
+      133,
+      "code"
+     ],
+     [
+      136,
+      156,
+      "code"
+     ],
+     [
+      159,
+      183,
+      "code"
+     ],
+     [
+      186,
+      196,
+      "code"
+     ],
+     [
+      197,
+      198,
+      "code"
+     ],
+     [
+      199,
+      206,
+      "code"
+     ],
+     [
+      209,
+      233,
+      "code"
+     ],
+     [
+      234,
+      235,
+      "code"
+     ],
+     [
+      236,
+      239,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Safari's console shows this for my stylesheet:\n\n[Warning] Invalid CSS property declaration at: 4 (style.css, line 4)\n[Warning] Unknown property name: justify-items (style.css, line 5)",
+    "spans": [
+     [
+      0,
+      46,
+      "prose"
+     ],
+     [
+      48,
+      116,
+      "log"
+     ],
+     [
+      117,
+      183,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "`justify-items` doesn't apply to flex containers, so drop it and keep `justify-content`. The width rule makes the card shrink on phones:\n\n```css\n.card {\n  width: min(90vw, 28rem);\n  padding: 1.5rem;\n}\n```",
+    "spans": [
+     [
+      0,
+      136,
+      "prose"
+     ],
+     [
+      138,
+      144,
+      "code"
+     ],
+     [
+      145,
+      152,
+      "code"
+     ],
+     [
+      155,
+      179,
+      "code"
+     ],
+     [
+      182,
+      198,
+      "code"
+     ],
+     [
+      199,
+      200,
+      "code"
+     ],
+     [
+      201,
+      204,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-codecentric-code-2",
+  "set": "heldout",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My Docker Compose app can't connect to the Postgres container. The web service says connection refused. What's wrong?",
+    "spans": [
+     [
+      0,
+      117,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Inside Compose, services reach each other by service name, not localhost. Point the web service at the db service:\n\n```yaml\nservices:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n  web:\n    build: .\n    environment:\n      PGHOST: db\n    depends_on:\n      - db\n```",
+    "spans": [
+     [
+      0,
+      114,
+      "prose"
+     ],
+     [
+      116,
+      123,
+      "code"
+     ],
+     [
+      124,
+      133,
+      "code"
+     ],
+     [
+      136,
+      139,
+      "code"
+     ],
+     [
+      144,
+      162,
+      "code"
+     ],
+     [
+      167,
+      179,
+      "code"
+     ],
+     [
+      186,
+      212,
+      "code"
+     ],
+     [
+      215,
+      219,
+      "code"
+     ],
+     [
+      224,
+      232,
+      "code"
+     ],
+     [
+      237,
+      249,
+      "code"
+     ],
+     [
+      256,
+      266,
+      "code"
+     ],
+     [
+      271,
+      282,
+      "code"
+     ],
+     [
+      289,
+      293,
+      "code"
+     ],
+     [
+      294,
+      297,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "The logs from docker compose up:\n\nweb-1  | psycopg2.OperationalError: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused\ndb-1   | 2026-03-02 07:15:01.123 UTC [1] LOG:  database system is ready to accept connections",
+    "spans": [
+     [
+      0,
+      32,
+      "prose"
+     ],
+     [
+      34,
+      155,
+      "log"
+     ],
+     [
+      156,
+      249,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The web service started before Postgres was ready and tried localhost. Add a health check so it waits:\n\n```yaml\n  db:\n    healthcheck:\n      test: [\"CMD\", \"pg_isready\"]\n      interval: 2s\n  web:\n    depends_on:\n      db:\n        condition: service_healthy\n```",
+    "spans": [
+     [
+      0,
+      102,
+      "prose"
+     ],
+     [
+      104,
+      111,
+      "code"
+     ],
+     [
+      114,
+      117,
+      "code"
+     ],
+     [
+      122,
+      134,
+      "code"
+     ],
+     [
+      141,
+      168,
+      "code"
+     ],
+     [
+      175,
+      187,
+      "code"
+     ],
+     [
+      190,
+      194,
+      "code"
+     ],
+     [
+      199,
+      210,
+      "code"
+     ],
+     [
+      217,
+      220,
+      "code"
+     ],
+     [
+      229,
+      255,
+      "code"
+     ],
+     [
+      256,
+      259,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-codecentric-code-3",
+  "set": "heldout",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My Go program starts goroutines in a loop, but main exits before they finish. How do I wait for all of them?",
+    "spans": [
+     [
+      0,
+      108,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Use a sync.WaitGroup: add one before each goroutine starts and call Done when it ends:\n\n```go\nvar wg sync.WaitGroup\nfor _, url := range urls {\n\twg.Add(1)\n\tgo func(u string) {\n\t\tdefer wg.Done()\n\t\tfetch(u)\n\t}(url)\n}\nwg.Wait()\n```",
+    "spans": [
+     [
+      0,
+      86,
+      "prose"
+     ],
+     [
+      88,
+      93,
+      "code"
+     ],
+     [
+      94,
+      115,
+      "code"
+     ],
+     [
+      116,
+      142,
+      "code"
+     ],
+     [
+      144,
+      153,
+      "code"
+     ],
+     [
+      155,
+      174,
+      "code"
+     ],
+     [
+      177,
+      192,
+      "code"
+     ],
+     [
+      195,
+      203,
+      "code"
+     ],
+     [
+      205,
+      211,
+      "code"
+     ],
+     [
+      212,
+      213,
+      "code"
+     ],
+     [
+      214,
+      223,
+      "code"
+     ],
+     [
+      224,
+      227,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Now it hangs and then prints:\n\nfatal error: all goroutines are asleep - deadlock!\n\ngoroutine 1 [semacquire]:\nsync.runtime_Semacquire(0xc000012118)\n\t/usr/local/go/src/runtime/sema.go:62 +0x25",
+    "spans": [
+     [
+      0,
+      29,
+      "prose"
+     ],
+     [
+      31,
+      81,
+      "log"
+     ],
+     [
+      83,
+      108,
+      "log"
+     ],
+     [
+      109,
+      146,
+      "log"
+     ],
+     [
+      148,
+      190,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Something calls Add more often than Done, or a goroutine blocks on a channel nobody reads. Make sure every path calls Done, and close the results channel after Wait:\n\n```go\ngo func() {\n\twg.Wait()\n\tclose(results)\n}()\n```",
+    "spans": [
+     [
+      0,
+      165,
+      "prose"
+     ],
+     [
+      167,
+      172,
+      "code"
+     ],
+     [
+      173,
+      184,
+      "code"
+     ],
+     [
+      186,
+      195,
+      "code"
+     ],
+     [
+      197,
+      211,
+      "code"
+     ],
+     [
+      212,
+      215,
+      "code"
+     ],
+     [
+      216,
+      219,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-codecentric-code-4",
+  "set": "heldout",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How do I write a TypeScript function that takes an array of objects and a key, and returns the values of that key with the right type?",
+    "spans": [
+     [
+      0,
+      134,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Constrain the key to the keys of the element type, and index with it:\n\n```ts\nfunction pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map((item) => item[key]);\n}\n\nconst names = pluck(users, \"name\");\n```",
+    "spans": [
+     [
+      0,
+      69,
+      "prose"
+     ],
+     [
+      71,
+      76,
+      "code"
+     ],
+     [
+      77,
+      143,
+      "code"
+     ],
+     [
+      146,
+      184,
+      "code"
+     ],
+     [
+      185,
+      186,
+      "code"
+     ],
+     [
+      188,
+      223,
+      "code"
+     ],
+     [
+      224,
+      227,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "My first try gave this:\n\nsrc/pluck.ts:2:31 - error TS2339: Property 'name' does not exist on type 'T'.",
+    "spans": [
+     [
+      0,
+      23,
+      "prose"
+     ],
+     [
+      25,
+      102,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Indexing `T` with a fixed name fails because `T` might not have it. With `K extends keyof T` the compiler knows the key exists, and the return type follows from it:\n\n```ts\nconst ages: number[] = pluck(users, \"age\");\n```",
+    "spans": [
+     [
+      0,
+      164,
+      "prose"
+     ],
+     [
+      166,
+      171,
+      "code"
+     ],
+     [
+      172,
+      215,
+      "code"
+     ],
+     [
+      216,
+      219,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-codecentric-code-5",
+  "set": "heldout",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I wrote a bash script that loops over files with spaces in their names, and it splits them into pieces. How do I loop over them safely?",
+    "spans": [
+     [
+      0,
+      135,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Let the shell expand the glob directly and always quote the variable:\n\n```bash\nfor f in ./*.pdf; do\n  mv -- \"$f\" \"archive/$(date +%Y)-${f#./}\"\ndone\n```",
+    "spans": [
+     [
+      0,
+      69,
+      "prose"
+     ],
+     [
+      71,
+      78,
+      "command"
+     ],
+     [
+      79,
+      99,
+      "command"
+     ],
+     [
+      102,
+      142,
+      "command"
+     ],
+     [
+      143,
+      147,
+      "command"
+     ],
+     [
+      148,
+      151,
+      "command"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "The old version printed:\n\nmv: cannot stat 'Annual': No such file or directory\nmv: cannot stat 'Report.pdf': No such file or directory",
+    "spans": [
+     [
+      0,
+      24,
+      "prose"
+     ],
+     [
+      26,
+      77,
+      "log"
+     ],
+     [
+      78,
+      133,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Looping over the output of ls splits names at spaces. The glob keeps each name whole, and the quotes keep it whole when passed to mv. For files in subfolders, use find:\n\n```bash\nfind . -name '*.pdf' -print0 | while IFS= read -r -d '' f; do\n  echo \"$f\"\ndone\n```",
+    "spans": [
+     [
+      0,
+      168,
+      "prose"
+     ],
+     [
+      170,
+      177,
+      "command"
+     ],
+     [
+      178,
+      239,
+      "command"
+     ],
+     [
+      242,
+      251,
+      "command"
+     ],
+     [
+      252,
+      256,
+      "command"
+     ],
+     [
+      257,
+      260,
+      "command"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-structured-garden-0",
+  "set": "heldout",
+  "subject": "garden",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "When should I prune my fruit trees?",
+    "spans": [
+     [
+      0,
+      35,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Pruning plan for fruit trees\n- Apple and pear: late winter, before the buds open\n- Plum and cherry: summer, after the harvest\n- Remove dead, crossing and inward-growing branches\n- Never take more than 1/4 of the canopy in a year",
+    "spans": [
+     [
+      0,
+      28,
+      "prose"
+     ],
+     [
+      29,
+      80,
+      "prose"
+     ],
+     [
+      81,
+      125,
+      "prose"
+     ],
+     [
+      126,
+      177,
+      "prose"
+     ],
+     [
+      178,
+      228,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What tools do I need?",
+    "spans": [
+     [
+      0,
+      21,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Tools:\n- sharp bypass secateurs\n- a pruning saw for branches over 2 cm\n- wipe the blades with alcohol between trees",
+    "spans": [
+     [
+      0,
+      6,
+      "prose"
+     ],
+     [
+      7,
+      31,
+      "prose"
+     ],
+     [
+      32,
+      70,
+      "prose"
+     ],
+     [
+      71,
+      115,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-structured-food-0",
+  "set": "heldout",
+  "subject": "food",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you make a weekly meal plan for two adults on a budget?",
+    "spans": [
+     [
+      0,
+      59,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Weekly meal plan\nMon – lentil soup with bread\nTue – salmon, potatoes, green beans\nWed – vegetable stir-fry with rice\nThu – leftovers\nFri – homemade pizza",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      17,
+      45,
+      "prose"
+     ],
+     [
+      46,
+      81,
+      "prose"
+     ],
+     [
+      82,
+      116,
+      "prose"
+     ],
+     [
+      117,
+      132,
+      "prose"
+     ],
+     [
+      133,
+      153,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "And the shopping list?",
+    "spans": [
+     [
+      0,
+      22,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "- 500 g red lentils\n- 4 salmon fillets\n- 1 kg potatoes\n- 2 peppers, 1 broccoli\n- 500 g flour, 7 g dry yeast",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      20,
+      38,
+      "prose"
+     ],
+     [
+      39,
+      54,
+      "prose"
+     ],
+     [
+      55,
+      78,
+      "prose"
+     ],
+     [
+      79,
+      107,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-structured-fitness-0",
+  "set": "heldout",
+  "subject": "fitness",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you give me an eight-week plan to run my first 10 km?",
+    "spans": [
+     [
+      0,
+      57,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "10 km plan, 8 weeks\n| Week | Runs | Longest run |\n|---|---|---|\n| 1 | 3 | 5 km |\n| 4 | 3 | 7 km |\n| 8 | 3 | 10 km (race) |",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      20,
+      49,
+      "prose"
+     ],
+     [
+      50,
+      63,
+      "prose"
+     ],
+     [
+      64,
+      80,
+      "prose"
+     ],
+     [
+      81,
+      97,
+      "prose"
+     ],
+     [
+      98,
+      122,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What paces should I use?",
+    "spans": [
+     [
+      0,
+      24,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Easy pace: you can talk in full sentences\nTempo: 20 min comfortably hard\nRest: at least 1 day between runs",
+    "spans": [
+     [
+      0,
+      41,
+      "prose"
+     ],
+     [
+      42,
+      72,
+      "prose"
+     ],
+     [
+      73,
+      106,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-structured-money-0",
+  "set": "heldout",
+  "subject": "money",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How should I pay off my debts, smallest first?",
+    "spans": [
+     [
+      0,
+      46,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Paying off debt: smallest balance first\n1. Card A – 3 200 kr at 22 %\n2. Card B – 8 900 kr at 19 %\n3. Car loan – 64 000 kr at 6 %\nPay the minimum on all of them, and everything extra on the first.",
+    "spans": [
+     [
+      0,
+      39,
+      "prose"
+     ],
+     [
+      40,
+      68,
+      "prose"
+     ],
+     [
+      69,
+      97,
+      "prose"
+     ],
+     [
+      98,
+      128,
+      "prose"
+     ],
+     [
+      129,
+      195,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How fast will that go with 1 500 kr extra a month?",
+    "spans": [
+     [
+      0,
+      50,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Extra per month = 1 500 kr\nCard A paid off in month 3\nCard B paid off in month 9",
+    "spans": [
+     [
+      0,
+      26,
+      "prose"
+     ],
+     [
+      27,
+      53,
+      "prose"
+     ],
+     [
+      54,
+      80,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-structured-travel-0",
+  "set": "heldout",
+  "subject": "travel",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "What should I pack for two weeks in Thailand?",
+    "spans": [
+     [
+      0,
+      45,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Documents: passport, visa printout, insurance card\nClothes: 2 trousers, 5 T-shirts, 1 rain jacket\nElectronics: phone, charger, plug adapter type C\nHealth: sunscreen, plasters, travel sickness tablets",
+    "spans": [
+     [
+      0,
+      50,
+      "prose"
+     ],
+     [
+      51,
+      97,
+      "prose"
+     ],
+     [
+      98,
+      146,
+      "prose"
+     ],
+     [
+      147,
+      199,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What are the baggage limits?",
+    "spans": [
+     [
+      0,
+      28,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Carry-on limit 8 kg\nChecked bag 23 kg\nLiquids under 100 ml in a 1 l bag",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      20,
+      37,
+      "prose"
+     ],
+     [
+      38,
+      71,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heldout-structured-home-0",
+  "set": "heldout",
+  "subject": "home",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How much paint do I need for the bedroom?",
+    "spans": [
+     [
+      0,
+      41,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Paint for the bedroom\nWalls: 2 x (3.5 + 4) x 2.5 m = 37.5 m²\nMinus the door and window: 4 m²\nPaint needed: 33.5 m² ÷ 10 m² per litre x 2 coats ≈ 7 l",
+    "spans": [
+     [
+      0,
+      21,
+      "prose"
+     ],
+     [
+      22,
+      60,
+      "prose"
+     ],
+     [
+      61,
+      92,
+      "prose"
+     ],
+     [
+      93,
+      148,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What else should I buy?",
+    "spans": [
+     [
+      0,
+      23,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Buy: 2 x 5 l tins\n1 roller, 1 tray, 2 brushes\nMasking tape and a drop cloth",
+    "spans": [
+     [
+      0,
+      17,
+      "prose"
+     ],
+     [
+      18,
+      45,
+      "prose"
+     ],
+     [
+      46,
+      75,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-commands-garden-0",
+  "set": "final",
+  "subject": "garden",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I keep a garden journal with planting plans and photos of the greenhouse in one folder. How do I back it up to my external drive and keep a compressed copy?",
+    "spans": [
+     [
+      0,
+      156,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A short rsync command copies the folder to the external drive and only sends what has changed:\n\n```bash\nrsync -av --delete ~/garden-journal/ /Volumes/Backup/garden-journal/\ndu -sh ~/garden-journal /Volumes/Backup/garden-journal\ntar -czf garden-journal-$(date +%Y%m%d).tar.gz -C ~ garden-journal\n```\n\nThe trailing slash on the source copies the folder's contents rather than the folder itself, and `--delete` removes files from the backup that you deleted on the laptop.",
+    "spans": [
+     [
+      0,
+      94,
+      "prose"
+     ],
+     [
+      96,
+      103,
+      "command"
+     ],
+     [
+      104,
+      172,
+      "command"
+     ],
+     [
+      173,
+      227,
+      "command"
+     ],
+     [
+      228,
+      294,
+      "command"
+     ],
+     [
+      295,
+      298,
+      "command"
+     ],
+     [
+      300,
+      469,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Here is the end of the output:\n\nsent 1,204,551 bytes  received 3,118 bytes  805,112.67 bytes/sec\ntotal size is 2,431,889,410  speedup is 2,013.69\nrsync: [sender] send_files failed to open \"/Users/me/garden-journal/.DS_Store\": Permission denied (13)\nrsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338)",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ],
+     [
+      32,
+      96,
+      "output"
+     ],
+     [
+      97,
+      145,
+      "output"
+     ],
+     [
+      146,
+      248,
+      "log"
+     ],
+     [
+      249,
+      347,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Only a hidden Finder file failed, which is harmless. Exclude those files and run it again:\n\n```console\n$ rsync -av --delete --exclude '.DS_Store' ~/garden-journal/ /Volumes/Backup/garden-journal/\nsending incremental file list\nsent 2,118 bytes  received 41 bytes  4,318.00 bytes/sec\ntotal size is 2,431,889,410  speedup is 1,126,396.20\n```\n\nRun it again after each big planting day, so the greenhouse records and seed lists are never more than a week out of date.",
+    "spans": [
+     [
+      0,
+      90,
+      "prose"
+     ],
+     [
+      92,
+      102,
+      "command"
+     ],
+     [
+      103,
+      195,
+      "command"
+     ],
+     [
+      196,
+      225,
+      "output"
+     ],
+     [
+      226,
+      281,
+      "output"
+     ],
+     [
+      282,
+      334,
+      "output"
+     ],
+     [
+      335,
+      338,
+      "command"
+     ],
+     [
+      340,
+      462,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-commands-food-0",
+  "set": "final",
+  "subject": "food",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "All my family recipes, scanned from my grandmother's cards, live in one folder. How do I back them up to an external drive and make an archive I can send to my sister?",
+    "spans": [
+     [
+      0,
+      167,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A short rsync command copies the folder to the external drive and only sends what has changed:\n\n```bash\nrsync -av --delete ~/family-recipes/ /Volumes/Backup/family-recipes/\ndu -sh ~/family-recipes /Volumes/Backup/family-recipes\ntar -czf family-recipes-$(date +%Y%m%d).tar.gz -C ~ family-recipes\n```\n\nThe trailing slash on the source copies the folder's contents rather than the folder itself, and `--delete` removes files from the backup that you deleted on the laptop.",
+    "spans": [
+     [
+      0,
+      94,
+      "prose"
+     ],
+     [
+      96,
+      103,
+      "command"
+     ],
+     [
+      104,
+      172,
+      "command"
+     ],
+     [
+      173,
+      227,
+      "command"
+     ],
+     [
+      228,
+      294,
+      "command"
+     ],
+     [
+      295,
+      298,
+      "command"
+     ],
+     [
+      300,
+      469,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Here is the end of the output:\n\nsent 1,204,551 bytes  received 3,118 bytes  805,112.67 bytes/sec\ntotal size is 2,431,889,410  speedup is 2,013.69\nrsync: [sender] send_files failed to open \"/Users/me/family-recipes/.DS_Store\": Permission denied (13)\nrsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338)",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ],
+     [
+      32,
+      96,
+      "output"
+     ],
+     [
+      97,
+      145,
+      "output"
+     ],
+     [
+      146,
+      248,
+      "log"
+     ],
+     [
+      249,
+      347,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Only a hidden Finder file failed, which is harmless. Exclude those files and run it again:\n\n```console\n$ rsync -av --delete --exclude '.DS_Store' ~/family-recipes/ /Volumes/Backup/family-recipes/\nsending incremental file list\nsent 2,118 bytes  received 41 bytes  4,318.00 bytes/sec\ntotal size is 2,431,889,410  speedup is 1,126,396.20\n```\n\nSend your sister the archive; the scans of the cardamom buns and the fish soup are safest when more than one person has a copy.",
+    "spans": [
+     [
+      0,
+      90,
+      "prose"
+     ],
+     [
+      92,
+      102,
+      "command"
+     ],
+     [
+      103,
+      195,
+      "command"
+     ],
+     [
+      196,
+      225,
+      "output"
+     ],
+     [
+      226,
+      281,
+      "output"
+     ],
+     [
+      282,
+      334,
+      "output"
+     ],
+     [
+      335,
+      338,
+      "command"
+     ],
+     [
+      340,
+      467,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-commands-fitness-0",
+  "set": "final",
+  "subject": "fitness",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My training logs and race results from the last five years are in one folder. What's a simple way to back them up to an external drive and keep a zipped copy?",
+    "spans": [
+     [
+      0,
+      158,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A short rsync command copies the folder to the external drive and only sends what has changed:\n\n```bash\nrsync -av --delete ~/training-logs/ /Volumes/Backup/training-logs/\ndu -sh ~/training-logs /Volumes/Backup/training-logs\ntar -czf training-logs-$(date +%Y%m%d).tar.gz -C ~ training-logs\n```\n\nThe trailing slash on the source copies the folder's contents rather than the folder itself, and `--delete` removes files from the backup that you deleted on the laptop.",
+    "spans": [
+     [
+      0,
+      94,
+      "prose"
+     ],
+     [
+      96,
+      103,
+      "command"
+     ],
+     [
+      104,
+      170,
+      "command"
+     ],
+     [
+      171,
+      223,
+      "command"
+     ],
+     [
+      224,
+      288,
+      "command"
+     ],
+     [
+      289,
+      292,
+      "command"
+     ],
+     [
+      294,
+      463,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Here is the end of the output:\n\nsent 1,204,551 bytes  received 3,118 bytes  805,112.67 bytes/sec\ntotal size is 2,431,889,410  speedup is 2,013.69\nrsync: [sender] send_files failed to open \"/Users/me/training-logs/.DS_Store\": Permission denied (13)\nrsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338)",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ],
+     [
+      32,
+      96,
+      "output"
+     ],
+     [
+      97,
+      145,
+      "output"
+     ],
+     [
+      146,
+      247,
+      "log"
+     ],
+     [
+      248,
+      346,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Only a hidden Finder file failed, which is harmless. Exclude those files and run it again:\n\n```console\n$ rsync -av --delete --exclude '.DS_Store' ~/training-logs/ /Volumes/Backup/training-logs/\nsending incremental file list\nsent 2,118 bytes  received 41 bytes  4,318.00 bytes/sec\ntotal size is 2,431,889,410  speedup is 1,126,396.20\n```\n\nKeep the archive with your race results, so the marathon splits and the strength programme survive even if the laptop dies before next season.",
+    "spans": [
+     [
+      0,
+      90,
+      "prose"
+     ],
+     [
+      92,
+      102,
+      "command"
+     ],
+     [
+      103,
+      193,
+      "command"
+     ],
+     [
+      194,
+      223,
+      "output"
+     ],
+     [
+      224,
+      279,
+      "output"
+     ],
+     [
+      280,
+      332,
+      "output"
+     ],
+     [
+      333,
+      336,
+      "command"
+     ],
+     [
+      338,
+      480,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-commands-money-0",
+  "set": "final",
+  "subject": "money",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I scan tax returns, pay slips and loan documents into one folder. How do I back it up to my external disk and keep a compressed copy for safekeeping?",
+    "spans": [
+     [
+      0,
+      149,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A short rsync command copies the folder to the external drive and only sends what has changed:\n\n```bash\nrsync -av --delete ~/tax-documents/ /Volumes/Backup/tax-documents/\ndu -sh ~/tax-documents /Volumes/Backup/tax-documents\ntar -czf tax-documents-$(date +%Y%m%d).tar.gz -C ~ tax-documents\n```\n\nThe trailing slash on the source copies the folder's contents rather than the folder itself, and `--delete` removes files from the backup that you deleted on the laptop.",
+    "spans": [
+     [
+      0,
+      94,
+      "prose"
+     ],
+     [
+      96,
+      103,
+      "command"
+     ],
+     [
+      104,
+      170,
+      "command"
+     ],
+     [
+      171,
+      223,
+      "command"
+     ],
+     [
+      224,
+      288,
+      "command"
+     ],
+     [
+      289,
+      292,
+      "command"
+     ],
+     [
+      294,
+      463,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Here is the end of the output:\n\nsent 1,204,551 bytes  received 3,118 bytes  805,112.67 bytes/sec\ntotal size is 2,431,889,410  speedup is 2,013.69\nrsync: [sender] send_files failed to open \"/Users/me/tax-documents/.DS_Store\": Permission denied (13)\nrsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338)",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ],
+     [
+      32,
+      96,
+      "output"
+     ],
+     [
+      97,
+      145,
+      "output"
+     ],
+     [
+      146,
+      247,
+      "log"
+     ],
+     [
+      248,
+      346,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Only a hidden Finder file failed, which is harmless. Exclude those files and run it again:\n\n```console\n$ rsync -av --delete --exclude '.DS_Store' ~/tax-documents/ /Volumes/Backup/tax-documents/\nsending incremental file list\nsent 2,118 bytes  received 41 bytes  4,318.00 bytes/sec\ntotal size is 2,431,889,410  speedup is 1,126,396.20\n```\n\nKeep the compressed copy somewhere other than at home, because tax returns and loan papers can be needed years later.",
+    "spans": [
+     [
+      0,
+      90,
+      "prose"
+     ],
+     [
+      92,
+      102,
+      "command"
+     ],
+     [
+      103,
+      193,
+      "command"
+     ],
+     [
+      194,
+      223,
+      "output"
+     ],
+     [
+      224,
+      279,
+      "output"
+     ],
+     [
+      280,
+      332,
+      "output"
+     ],
+     [
+      333,
+      336,
+      "command"
+     ],
+     [
+      338,
+      455,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-commands-travel-0",
+  "set": "final",
+  "subject": "travel",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My travel folder has passport scans, visas and booking confirmations for next month's trip to Peru. How do I back it up and keep a compressed copy?",
+    "spans": [
+     [
+      0,
+      147,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A short rsync command copies the folder to the external drive and only sends what has changed:\n\n```bash\nrsync -av --delete ~/peru-trip/ /Volumes/Backup/peru-trip/\ndu -sh ~/peru-trip /Volumes/Backup/peru-trip\ntar -czf peru-trip-$(date +%Y%m%d).tar.gz -C ~ peru-trip\n```\n\nThe trailing slash on the source copies the folder's contents rather than the folder itself, and `--delete` removes files from the backup that you deleted on the laptop.",
+    "spans": [
+     [
+      0,
+      94,
+      "prose"
+     ],
+     [
+      96,
+      103,
+      "command"
+     ],
+     [
+      104,
+      162,
+      "command"
+     ],
+     [
+      163,
+      207,
+      "command"
+     ],
+     [
+      208,
+      264,
+      "command"
+     ],
+     [
+      265,
+      268,
+      "command"
+     ],
+     [
+      270,
+      439,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Here is the end of the output:\n\nsent 1,204,551 bytes  received 3,118 bytes  805,112.67 bytes/sec\ntotal size is 2,431,889,410  speedup is 2,013.69\nrsync: [sender] send_files failed to open \"/Users/me/peru-trip/.DS_Store\": Permission denied (13)\nrsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338)",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ],
+     [
+      32,
+      96,
+      "output"
+     ],
+     [
+      97,
+      145,
+      "output"
+     ],
+     [
+      146,
+      243,
+      "log"
+     ],
+     [
+      244,
+      342,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Only a hidden Finder file failed, which is harmless. Exclude those files and run it again:\n\n```console\n$ rsync -av --delete --exclude '.DS_Store' ~/peru-trip/ /Volumes/Backup/peru-trip/\nsending incremental file list\nsent 2,118 bytes  received 41 bytes  4,318.00 bytes/sec\ntotal size is 2,431,889,410  speedup is 1,126,396.20\n```\n\nAlso email yourself the archive, so the passport scan and the hotel confirmations can be reached from Lima if your bag is stolen.",
+    "spans": [
+     [
+      0,
+      90,
+      "prose"
+     ],
+     [
+      92,
+      102,
+      "command"
+     ],
+     [
+      103,
+      185,
+      "command"
+     ],
+     [
+      186,
+      215,
+      "output"
+     ],
+     [
+      216,
+      271,
+      "output"
+     ],
+     [
+      272,
+      324,
+      "output"
+     ],
+     [
+      325,
+      328,
+      "command"
+     ],
+     [
+      330,
+      459,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-commands-home-0",
+  "set": "final",
+  "subject": "home",
+  "scenario": "commands",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "We keep the appliance manuals, warranties and the boiler service records in one folder. How do I back it up to an external drive?",
+    "spans": [
+     [
+      0,
+      129,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A short rsync command copies the folder to the external drive and only sends what has changed:\n\n```bash\nrsync -av --delete ~/house-papers/ /Volumes/Backup/house-papers/\ndu -sh ~/house-papers /Volumes/Backup/house-papers\ntar -czf house-papers-$(date +%Y%m%d).tar.gz -C ~ house-papers\n```\n\nThe trailing slash on the source copies the folder's contents rather than the folder itself, and `--delete` removes files from the backup that you deleted on the laptop.",
+    "spans": [
+     [
+      0,
+      94,
+      "prose"
+     ],
+     [
+      96,
+      103,
+      "command"
+     ],
+     [
+      104,
+      168,
+      "command"
+     ],
+     [
+      169,
+      219,
+      "command"
+     ],
+     [
+      220,
+      282,
+      "command"
+     ],
+     [
+      283,
+      286,
+      "command"
+     ],
+     [
+      288,
+      457,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Here is the end of the output:\n\nsent 1,204,551 bytes  received 3,118 bytes  805,112.67 bytes/sec\ntotal size is 2,431,889,410  speedup is 2,013.69\nrsync: [sender] send_files failed to open \"/Users/me/house-papers/.DS_Store\": Permission denied (13)\nrsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338)",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ],
+     [
+      32,
+      96,
+      "output"
+     ],
+     [
+      97,
+      145,
+      "output"
+     ],
+     [
+      146,
+      246,
+      "log"
+     ],
+     [
+      247,
+      345,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Only a hidden Finder file failed, which is harmless. Exclude those files and run it again:\n\n```console\n$ rsync -av --delete --exclude '.DS_Store' ~/house-papers/ /Volumes/Backup/house-papers/\nsending incremental file list\nsent 2,118 bytes  received 41 bytes  4,318.00 bytes/sec\ntotal size is 2,431,889,410  speedup is 1,126,396.20\n```\n\nUpdate the backup whenever the boiler is serviced or a warranty changes, so the records are complete if an appliance breaks.",
+    "spans": [
+     [
+      0,
+      90,
+      "prose"
+     ],
+     [
+      92,
+      102,
+      "command"
+     ],
+     [
+      103,
+      191,
+      "command"
+     ],
+     [
+      192,
+      221,
+      "output"
+     ],
+     [
+      222,
+      277,
+      "output"
+     ],
+     [
+      278,
+      330,
+      "output"
+     ],
+     [
+      331,
+      334,
+      "command"
+     ],
+     [
+      336,
+      460,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-codecentric-code-0",
+  "set": "final",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My Java service throws a NullPointerException when a customer has no address. How do I handle optional fields cleanly?",
+    "spans": [
+     [
+      0,
+      118,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Return an Optional from the getter and decide at the call site what an absent value means:\n\n```java\npublic Optional<Address> getAddress() {\n    return Optional.ofNullable(address);\n}\n\nString city = customer.getAddress()\n    .map(Address::getCity)\n    .orElse(\"unknown\");\n```",
+    "spans": [
+     [
+      0,
+      90,
+      "prose"
+     ],
+     [
+      92,
+      99,
+      "code"
+     ],
+     [
+      100,
+      139,
+      "code"
+     ],
+     [
+      144,
+      180,
+      "code"
+     ],
+     [
+      181,
+      182,
+      "code"
+     ],
+     [
+      184,
+      219,
+      "code"
+     ],
+     [
+      224,
+      246,
+      "code"
+     ],
+     [
+      251,
+      270,
+      "code"
+     ],
+     [
+      271,
+      274,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is the stack trace from production:\n\nException in thread \"main\" java.lang.NullPointerException: Cannot invoke \"Address.getCity()\" because the return value of \"Customer.getAddress()\" is null\n\tat com.shop.Invoice.render(Invoice.java:42)\n\tat com.shop.Main.main(Main.java:15)",
+    "spans": [
+     [
+      0,
+      40,
+      "prose"
+     ],
+     [
+      42,
+      194,
+      "log"
+     ],
+     [
+      196,
+      239,
+      "log"
+     ],
+     [
+      241,
+      276,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The invoice code still calls the old getter directly. Replace the direct call with the Optional version:\n\n```java\nString city = customer.getAddress().map(Address::getCity).orElse(\"\");\n```",
+    "spans": [
+     [
+      0,
+      104,
+      "prose"
+     ],
+     [
+      106,
+      113,
+      "code"
+     ],
+     [
+      114,
+      183,
+      "code"
+     ],
+     [
+      184,
+      187,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-codecentric-code-1",
+  "set": "final",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "A query that filters orders by customer and date has become slow now that the table has ten million rows. Which index should I add?",
+    "spans": [
+     [
+      0,
+      131,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Add a composite index with the equality column first and the range column second:\n\n```sql\nCREATE INDEX orders_customer_created ON orders (customer_id, created_at);\nEXPLAIN ANALYZE\nSELECT * FROM orders WHERE customer_id = 4821 AND created_at >= DATE '2026-01-01';\n```",
+    "spans": [
+     [
+      0,
+      81,
+      "prose"
+     ],
+     [
+      83,
+      89,
+      "code"
+     ],
+     [
+      90,
+      163,
+      "code"
+     ],
+     [
+      164,
+      179,
+      "code"
+     ],
+     [
+      180,
+      262,
+      "code"
+     ],
+     [
+      263,
+      266,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Before the index, the plan looked like this:\n\nSeq Scan on orders  (cost=0.00..254312.00 rows=41 width=64) (actual time=0.031..1893.412 rows=37 loops=1)\n  Filter: ((customer_id = 4821) AND (created_at >= '2026-01-01'::date))\n  Rows Removed by Filter: 9999963\nExecution Time: 1893.502 ms",
+    "spans": [
+     [
+      0,
+      44,
+      "prose"
+     ],
+     [
+      46,
+      151,
+      "output"
+     ],
+     [
+      154,
+      223,
+      "output"
+     ],
+     [
+      226,
+      257,
+      "output"
+     ],
+     [
+      258,
+      285,
+      "output"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The sequential scan read every row. With the index, Postgres can jump straight to that customer's recent orders. Update the statistics afterwards:\n\n```sql\nANALYZE orders;\n```",
+    "spans": [
+     [
+      0,
+      146,
+      "prose"
+     ],
+     [
+      148,
+      154,
+      "code"
+     ],
+     [
+      155,
+      170,
+      "code"
+     ],
+     [
+      171,
+      174,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-codecentric-code-2",
+  "set": "final",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How do I read a 5 GB log file line by line in Node.js without running out of memory?",
+    "spans": [
+     [
+      0,
+      84,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Stream the file and read it with readline, so only one chunk is in memory at a time:\n\n```js\nimport { createReadStream } from \"node:fs\";\nimport { createInterface } from \"node:readline\";\n\nconst lines = createInterface({ input: createReadStream(\"app.log\") });\nlet errors = 0;\nfor await (const line of lines) if (line.includes(\"ERROR\")) errors++;\nconsole.log(errors);\n```",
+    "spans": [
+     [
+      0,
+      84,
+      "prose"
+     ],
+     [
+      86,
+      91,
+      "code"
+     ],
+     [
+      92,
+      135,
+      "code"
+     ],
+     [
+      136,
+      184,
+      "code"
+     ],
+     [
+      186,
+      256,
+      "code"
+     ],
+     [
+      257,
+      272,
+      "code"
+     ],
+     [
+      273,
+      342,
+      "code"
+     ],
+     [
+      343,
+      363,
+      "code"
+     ],
+     [
+      364,
+      367,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "My version with readFile died with:\n\n<--- Last few GCs --->\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\n 1: 0xb7a940 node::Abort() [node]",
+    "spans": [
+     [
+      0,
+      35,
+      "prose"
+     ],
+     [
+      37,
+      59,
+      "log"
+     ],
+     [
+      60,
+      141,
+      "log"
+     ],
+     [
+      143,
+      175,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "readFile loads the whole file into one string, which needs several times its size in memory. The stream version keeps memory flat. If you need the matching lines, write them out as you go:\n\n```js\nconst out = createWriteStream(\"errors.log\");\nfor await (const line of lines) if (line.includes(\"ERROR\")) out.write(line + \"\\n\");\n```",
+    "spans": [
+     [
+      0,
+      188,
+      "prose"
+     ],
+     [
+      190,
+      195,
+      "code"
+     ],
+     [
+      196,
+      240,
+      "code"
+     ],
+     [
+      241,
+      324,
+      "code"
+     ],
+     [
+      325,
+      328,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-codecentric-code-3",
+  "set": "final",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My C program crashes with a segmentation fault when I copy a string into a struct. What's wrong with my pointer?",
+    "spans": [
+     [
+      0,
+      112,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The struct holds a pointer that was never given any memory. Allocate it, or use a fixed-size array:\n\n```c\nstruct person {\n    char name[64];\n};\n\nstruct person p;\nstrncpy(p.name, input, sizeof p.name - 1);\np.name[sizeof p.name - 1] = '\\0';\n```",
+    "spans": [
+     [
+      0,
+      99,
+      "prose"
+     ],
+     [
+      101,
+      105,
+      "code"
+     ],
+     [
+      106,
+      121,
+      "code"
+     ],
+     [
+      126,
+      140,
+      "code"
+     ],
+     [
+      141,
+      143,
+      "code"
+     ],
+     [
+      145,
+      161,
+      "code"
+     ],
+     [
+      162,
+      204,
+      "code"
+     ],
+     [
+      205,
+      238,
+      "code"
+     ],
+     [
+      239,
+      242,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "gdb shows this:\n\nProgram received signal SIGSEGV, Segmentation fault.\n0x00007ffff7e4a6f5 in __strcpy_avx2 () from /lib/x86_64-linux-gnu/libc.so.6\n#1  0x0000555555555189 in main () at copy.c:11",
+    "spans": [
+     [
+      0,
+      15,
+      "prose"
+     ],
+     [
+      17,
+      69,
+      "log"
+     ],
+     [
+      70,
+      145,
+      "log"
+     ],
+     [
+      146,
+      192,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "strcpy wrote through the uninitialised pointer. With the array version the memory is part of the struct. If the name can be any length, allocate it:\n\n```c\np.name = malloc(strlen(input) + 1);\nif (p.name) strcpy(p.name, input);\n```",
+    "spans": [
+     [
+      0,
+      148,
+      "prose"
+     ],
+     [
+      150,
+      154,
+      "code"
+     ],
+     [
+      155,
+      190,
+      "code"
+     ],
+     [
+      191,
+      225,
+      "code"
+     ],
+     [
+      226,
+      229,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-codecentric-code-4",
+  "set": "final",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I installed requests with pip, but my script still says there's no module named requests. Why?",
+    "spans": [
+     [
+      0,
+      94,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The script probably runs with a different Python than the one pip installed into. Use a virtual environment and the same interpreter for both:\n\n```bash\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install requests\npython app.py\n```",
+    "spans": [
+     [
+      0,
+      142,
+      "prose"
+     ],
+     [
+      144,
+      151,
+      "command"
+     ],
+     [
+      152,
+      173,
+      "command"
+     ],
+     [
+      174,
+      199,
+      "command"
+     ],
+     [
+      200,
+      230,
+      "command"
+     ],
+     [
+      231,
+      244,
+      "command"
+     ],
+     [
+      245,
+      248,
+      "command"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Before that, running the script gave:\n\nTraceback (most recent call last):\n  File \"/home/me/app.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+    "spans": [
+     [
+      0,
+      37,
+      "prose"
+     ],
+     [
+      39,
+      73,
+      "log"
+     ],
+     [
+      76,
+      119,
+      "log"
+     ],
+     [
+      124,
+      139,
+      "log"
+     ],
+     [
+      140,
+      187,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "`python -m pip` installs into exactly the interpreter you name, so the module is where the script looks. In your editor, select the interpreter inside the .venv folder too:\n\n```python\nimport sys\nprint(sys.executable)\n```",
+    "spans": [
+     [
+      0,
+      172,
+      "prose"
+     ],
+     [
+      174,
+      183,
+      "code"
+     ],
+     [
+      184,
+      194,
+      "code"
+     ],
+     [
+      195,
+      216,
+      "code"
+     ],
+     [
+      217,
+      220,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-codecentric-code-5",
+  "set": "final",
+  "subject": "code",
+  "scenario": "codecentric",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My Kubernetes pod keeps restarting with CrashLoopBackOff. How do I find out why?",
+    "spans": [
+     [
+      0,
+      80,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Look at the pod's events and at the logs of the previous, crashed container:\n\n```bash\nkubectl get pods\nkubectl describe pod api-7d9c8b5f4-x2k8p\nkubectl logs api-7d9c8b5f4-x2k8p --previous\n```",
+    "spans": [
+     [
+      0,
+      76,
+      "prose"
+     ],
+     [
+      78,
+      85,
+      "command"
+     ],
+     [
+      86,
+      102,
+      "command"
+     ],
+     [
+      103,
+      143,
+      "command"
+     ],
+     [
+      144,
+      187,
+      "command"
+     ],
+     [
+      188,
+      191,
+      "command"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "This is what it shows:\n\n2026-03-02T07:15:01Z ERROR config: missing required environment variable REDIS_HOST\n2026-03-02T07:15:01Z INFO shutting down",
+    "spans": [
+     [
+      0,
+      22,
+      "prose"
+     ],
+     [
+      24,
+      107,
+      "log"
+     ],
+     [
+      108,
+      147,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The container exits at start-up because a required setting is missing. Add it to the deployment and apply it again:\n\n```yaml\nenv:\n  - name: REDIS_HOST\n    value: redis.default.svc.cluster.local\n```",
+    "spans": [
+     [
+      0,
+      115,
+      "prose"
+     ],
+     [
+      117,
+      124,
+      "code"
+     ],
+     [
+      125,
+      129,
+      "code"
+     ],
+     [
+      132,
+      150,
+      "code"
+     ],
+     [
+      155,
+      193,
+      "code"
+     ],
+     [
+      194,
+      197,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-structured-garden-0",
+  "set": "final",
+  "subject": "garden",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How do I get the compost ratio right?",
+    "spans": [
+     [
+      0,
+      37,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Composting ratio\n- 2–3 parts brown: dry leaves, cardboard, straw\n- 1 part green: grass cuttings, vegetable scraps\n- Turn every 2 weeks\n- Ready in 3–6 months, when it smells like soil",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      17,
+      64,
+      "prose"
+     ],
+     [
+      65,
+      113,
+      "prose"
+     ],
+     [
+      114,
+      134,
+      "prose"
+     ],
+     [
+      135,
+      182,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What if it smells bad?",
+    "spans": [
+     [
+      0,
+      22,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Too wet and smelly → add brown material\nToo dry and slow → add water and greens",
+    "spans": [
+     [
+      0,
+      39,
+      "prose"
+     ],
+     [
+      40,
+      79,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-structured-food-0",
+  "set": "final",
+  "subject": "food",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you give me a simple bread dough for one loaf?",
+    "spans": [
+     [
+      0,
+      50,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Bread dough, 1 loaf\n500 g strong flour\n350 g water (70 %)\n10 g salt\n3 g dry yeast\nRise: 2 h at room temperature, then overnight in the fridge",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      20,
+      38,
+      "prose"
+     ],
+     [
+      39,
+      57,
+      "prose"
+     ],
+     [
+      58,
+      67,
+      "prose"
+     ],
+     [
+      68,
+      81,
+      "prose"
+     ],
+     [
+      82,
+      141,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How do I bake it?",
+    "spans": [
+     [
+      0,
+      17,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Oven 250 °C with a pot inside\n20 min with the lid on\n20 min with the lid off",
+    "spans": [
+     [
+      0,
+      29,
+      "prose"
+     ],
+     [
+      30,
+      52,
+      "prose"
+     ],
+     [
+      53,
+      76,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-structured-fitness-0",
+  "set": "final",
+  "subject": "fitness",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you give me a short mobility routine for stiff hips?",
+    "spans": [
+     [
+      0,
+      56,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Mobility routine, 15 min\n1. Cat–cow – 10 reps\n2. Hip flexor stretch – 45 s each side\n3. Thoracic rotations – 8 each side\n4. Deep squat hold – 3 x 30 s",
+    "spans": [
+     [
+      0,
+      24,
+      "prose"
+     ],
+     [
+      25,
+      45,
+      "prose"
+     ],
+     [
+      46,
+      84,
+      "prose"
+     ],
+     [
+      85,
+      120,
+      "prose"
+     ],
+     [
+      121,
+      150,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "When should I do it?",
+    "spans": [
+     [
+      0,
+      20,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "After work on weekdays\nOn running days, after the run",
+    "spans": [
+     [
+      0,
+      22,
+      "prose"
+     ],
+     [
+      23,
+      53,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-structured-money-0",
+  "set": "final",
+  "subject": "money",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "How much goes into my pension this year?",
+    "spans": [
+     [
+      0,
+      40,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Pension contributions this year\nEmployer: 5 % of 620 000 = 31 000 kr\nOwn savings: 1 000 kr x 12 = 12 000 kr\nTotal: 43 000 kr",
+    "spans": [
+     [
+      0,
+      31,
+      "prose"
+     ],
+     [
+      32,
+      68,
+      "prose"
+     ],
+     [
+      69,
+      107,
+      "prose"
+     ],
+     [
+      108,
+      124,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What do the fund fees cost me?",
+    "spans": [
+     [
+      0,
+      30,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Index fund fee 0.2 % = 86 kr a year\nActive fund fee 1.5 % = 645 kr a year",
+    "spans": [
+     [
+      0,
+      35,
+      "prose"
+     ],
+     [
+      36,
+      73,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-structured-travel-0",
+  "set": "final",
+  "subject": "travel",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you plan an eight-day drive around Iceland's ring road?",
+    "spans": [
+     [
+      0,
+      59,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Iceland ring road, 8 days\nDay 1: Reykjavík → Vík (190 km)\nDay 2: Vík → Höfn (270 km)\nDay 4: Höfn → Egilsstaðir (250 km)\nDay 6: Akureyri, whale watching\nDay 8: back to Reykjavík (390 km)",
+    "spans": [
+     [
+      0,
+      25,
+      "prose"
+     ],
+     [
+      26,
+      57,
+      "prose"
+     ],
+     [
+      58,
+      84,
+      "prose"
+     ],
+     [
+      85,
+      119,
+      "prose"
+     ],
+     [
+      120,
+      151,
+      "prose"
+     ],
+     [
+      152,
+      185,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How much fuel will I need?",
+    "spans": [
+     [
+      0,
+      26,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Fuel: about 7 l per 100 km\nPetrol stations can be 100 km apart in the east.",
+    "spans": [
+     [
+      0,
+      26,
+      "prose"
+     ],
+     [
+      27,
+      75,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-structured-home-0",
+  "set": "final",
+  "subject": "home",
+  "scenario": "structured",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Can you make a checklist for moving house?",
+    "spans": [
+     [
+      0,
+      42,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Moving checklist\n8 weeks before: book the movers\n4 weeks before: change your address, cancel the internet\n1 week before: defrost the freezer, pack the kitchen\nMoving day: read the meters, photograph the empty rooms",
+    "spans": [
+     [
+      0,
+      16,
+      "prose"
+     ],
+     [
+      17,
+      48,
+      "prose"
+     ],
+     [
+      49,
+      105,
+      "prose"
+     ],
+     [
+      106,
+      158,
+      "prose"
+     ],
+     [
+      159,
+      214,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "How many boxes will I need?",
+    "spans": [
+     [
+      0,
+      27,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Boxes: about 10 per room\nTape: 1 roll per 15 boxes",
+    "spans": [
+     [
+      0,
+      24,
+      "prose"
+     ],
+     [
+      25,
+      50,
+      "prose"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-technical-garden-0",
+  "set": "final",
+  "subject": "garden",
+  "scenario": "technical",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Our irrigation controller saves a CSV of how many litres each bed got per day. What's the average per bed, so I can see whether the raised beds are getting too much?",
+    "spans": [
+     [
+      0,
+      165,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Raised beds drain faster than ground beds, so they usually need more water in hot weeks, but the average shows whether one bed gets far more than the rest.\nHere is a short awk script that does it:\n\n```awk\n# column 3 is litres\nBEGIN { FS = \",\" }\nNR > 1 && $3 != \"\" { total += $3; n++ }\nEND { printf \"rows=%d mean=%.2f\\n\", n, total / n }\n```\n\nRun it with `awk -f mean.awk irrigation.csv`.",
+    "spans": [
+     [
+      0,
+      155,
+      "prose"
+     ],
+     [
+      156,
+      196,
+      "prose"
+     ],
+     [
+      198,
+      204,
+      "code"
+     ],
+     [
+      205,
+      225,
+      "code"
+     ],
+     [
+      226,
+      244,
+      "code"
+     ],
+     [
+      245,
+      284,
+      "code"
+     ],
+     [
+      285,
+      335,
+      "code"
+     ],
+     [
+      336,
+      339,
+      "code"
+     ],
+     [
+      341,
+      386,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It fails with this:\n\nawk: cmd. line:3: fatal: division by zero attempted\nawk: warning: command line argument `irrigation.csv' is a directory: skipped",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      72,
+      "log"
+     ],
+     [
+      73,
+      149,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The file name pointed at a folder, so no rows were read and n stayed at zero. Point it at the CSV file and guard the division:\n\n```awk\nEND { if (n) printf \"rows=%d mean=%.2f\\n\", n, total / n; else print \"no rows\" }\n```",
+    "spans": [
+     [
+      0,
+      126,
+      "prose"
+     ],
+     [
+      128,
+      134,
+      "code"
+     ],
+     [
+      135,
+      214,
+      "code"
+     ],
+     [
+      215,
+      218,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Can I also see the last week of watering for the greenhouse tomatoes?",
+    "spans": [
+     [
+      0,
+      69,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Tomatoes in a greenhouse want deep, regular watering; uneven amounts from day to day are a common cause of split fruit and blossom end rot.\n\n```python\nfrom pathlib import Path\nimport csv\n\nrows = list(csv.DictReader(Path(\"irrigation.csv\").open()))\nfor r in sorted(rows, key=lambda r: r[\"date\"])[-7:]:\n    print(r[\"date\"], r[\"litres\"])\n```",
+    "spans": [
+     [
+      0,
+      139,
+      "prose"
+     ],
+     [
+      141,
+      150,
+      "code"
+     ],
+     [
+      151,
+      175,
+      "code"
+     ],
+     [
+      176,
+      186,
+      "code"
+     ],
+     [
+      188,
+      246,
+      "code"
+     ],
+     [
+      247,
+      299,
+      "code"
+     ],
+     [
+      304,
+      333,
+      "code"
+     ],
+     [
+      334,
+      337,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-technical-food-0",
+  "set": "final",
+  "subject": "food",
+  "scenario": "technical",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I track the cost of every dinner I cook in a CSV. What's my average cost per meal, so I can plan a cheaper week of family dinners?",
+    "spans": [
+     [
+      0,
+      130,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Dinners built on lentils, beans, eggs and seasonal vegetables usually cost well under the average, so they are the easiest place to save.\nHere is a short awk script that does it:\n\n```awk\n# column 3 is cost\nBEGIN { FS = \",\" }\nNR > 1 && $3 != \"\" { total += $3; n++ }\nEND { printf \"rows=%d mean=%.2f\\n\", n, total / n }\n```\n\nRun it with `awk -f mean.awk dinners.csv`.",
+    "spans": [
+     [
+      0,
+      137,
+      "prose"
+     ],
+     [
+      138,
+      178,
+      "prose"
+     ],
+     [
+      180,
+      186,
+      "code"
+     ],
+     [
+      187,
+      205,
+      "code"
+     ],
+     [
+      206,
+      224,
+      "code"
+     ],
+     [
+      225,
+      264,
+      "code"
+     ],
+     [
+      265,
+      315,
+      "code"
+     ],
+     [
+      316,
+      319,
+      "code"
+     ],
+     [
+      321,
+      363,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It fails with this:\n\nawk: cmd. line:3: fatal: division by zero attempted\nawk: warning: command line argument `dinners.csv' is a directory: skipped",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      72,
+      "log"
+     ],
+     [
+      73,
+      146,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The file name pointed at a folder, so no rows were read and n stayed at zero. Point it at the CSV file and guard the division:\n\n```awk\nEND { if (n) printf \"rows=%d mean=%.2f\\n\", n, total / n; else print \"no rows\" }\n```",
+    "spans": [
+     [
+      0,
+      126,
+      "prose"
+     ],
+     [
+      128,
+      134,
+      "code"
+     ],
+     [
+      135,
+      214,
+      "code"
+     ],
+     [
+      215,
+      218,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "And can I see the last seven dinners and what they cost?",
+    "spans": [
+     [
+      0,
+      56,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The last week of dinners often shows that one takeaway or a cut of beef doubled the cost of an otherwise cheap week.\n\n```python\nfrom pathlib import Path\nimport csv\n\nrows = list(csv.DictReader(Path(\"dinners.csv\").open()))\nfor r in sorted(rows, key=lambda r: r[\"date\"])[-7:]:\n    print(r[\"date\"], r[\"cost\"])\n```",
+    "spans": [
+     [
+      0,
+      116,
+      "prose"
+     ],
+     [
+      118,
+      127,
+      "code"
+     ],
+     [
+      128,
+      152,
+      "code"
+     ],
+     [
+      153,
+      163,
+      "code"
+     ],
+     [
+      165,
+      220,
+      "code"
+     ],
+     [
+      221,
+      273,
+      "code"
+     ],
+     [
+      278,
+      305,
+      "code"
+     ],
+     [
+      306,
+      309,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-technical-fitness-0",
+  "set": "final",
+  "subject": "fitness",
+  "scenario": "technical",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "My rowing machine exports every session as a row in a CSV. What's my average split per 500 metres this season?",
+    "spans": [
+     [
+      0,
+      110,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A steady improvement in the average split over a season usually comes from regular long, easy sessions rather than from hard intervals alone.\nHere is a short awk script that does it:\n\n```awk\n# column 3 is split_seconds\nBEGIN { FS = \",\" }\nNR > 1 && $3 != \"\" { total += $3; n++ }\nEND { printf \"rows=%d mean=%.2f\\n\", n, total / n }\n```\n\nRun it with `awk -f mean.awk rowing.csv`.",
+    "spans": [
+     [
+      0,
+      141,
+      "prose"
+     ],
+     [
+      142,
+      182,
+      "prose"
+     ],
+     [
+      184,
+      190,
+      "code"
+     ],
+     [
+      191,
+      218,
+      "code"
+     ],
+     [
+      219,
+      237,
+      "code"
+     ],
+     [
+      238,
+      277,
+      "code"
+     ],
+     [
+      278,
+      328,
+      "code"
+     ],
+     [
+      329,
+      332,
+      "code"
+     ],
+     [
+      334,
+      375,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It fails with this:\n\nawk: cmd. line:3: fatal: division by zero attempted\nawk: warning: command line argument `rowing.csv' is a directory: skipped",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      72,
+      "log"
+     ],
+     [
+      73,
+      145,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The file name pointed at a folder, so no rows were read and n stayed at zero. Point it at the CSV file and guard the division:\n\n```awk\nEND { if (n) printf \"rows=%d mean=%.2f\\n\", n, total / n; else print \"no rows\" }\n```",
+    "spans": [
+     [
+      0,
+      126,
+      "prose"
+     ],
+     [
+      128,
+      134,
+      "code"
+     ],
+     [
+      135,
+      214,
+      "code"
+     ],
+     [
+      215,
+      218,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Can I list my last seven sessions to see whether the intervals are getting faster?",
+    "spans": [
+     [
+      0,
+      82,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "If the interval splits stall for two weeks, add a rest day; rowing fitness improves during recovery, not during the session itself.\n\n```python\nfrom pathlib import Path\nimport csv\n\nrows = list(csv.DictReader(Path(\"rowing.csv\").open()))\nfor r in sorted(rows, key=lambda r: r[\"date\"])[-7:]:\n    print(r[\"date\"], r[\"split_seconds\"])\n```",
+    "spans": [
+     [
+      0,
+      131,
+      "prose"
+     ],
+     [
+      133,
+      142,
+      "code"
+     ],
+     [
+      143,
+      167,
+      "code"
+     ],
+     [
+      168,
+      178,
+      "code"
+     ],
+     [
+      180,
+      234,
+      "code"
+     ],
+     [
+      235,
+      287,
+      "code"
+     ],
+     [
+      292,
+      328,
+      "code"
+     ],
+     [
+      329,
+      332,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-technical-money-0",
+  "set": "final",
+  "subject": "money",
+  "scenario": "technical",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I export my credit card statement as a CSV every month. What's the average amount I spend per transaction on eating out?",
+    "spans": [
+     [
+      0,
+      120,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Eating out tends to be the most flexible part of a budget, so knowing the average bill helps you set a realistic monthly limit.\nHere is a short awk script that does it:\n\n```awk\n# column 3 is amount_nok\nBEGIN { FS = \",\" }\nNR > 1 && $3 != \"\" { total += $3; n++ }\nEND { printf \"rows=%d mean=%.2f\\n\", n, total / n }\n```\n\nRun it with `awk -f mean.awk card.csv`.",
+    "spans": [
+     [
+      0,
+      127,
+      "prose"
+     ],
+     [
+      128,
+      168,
+      "prose"
+     ],
+     [
+      170,
+      176,
+      "code"
+     ],
+     [
+      177,
+      201,
+      "code"
+     ],
+     [
+      202,
+      220,
+      "code"
+     ],
+     [
+      221,
+      260,
+      "code"
+     ],
+     [
+      261,
+      311,
+      "code"
+     ],
+     [
+      312,
+      315,
+      "code"
+     ],
+     [
+      317,
+      356,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It fails with this:\n\nawk: cmd. line:3: fatal: division by zero attempted\nawk: warning: command line argument `card.csv' is a directory: skipped",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      72,
+      "log"
+     ],
+     [
+      73,
+      143,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The file name pointed at a folder, so no rows were read and n stayed at zero. Point it at the CSV file and guard the division:\n\n```awk\nEND { if (n) printf \"rows=%d mean=%.2f\\n\", n, total / n; else print \"no rows\" }\n```",
+    "spans": [
+     [
+      0,
+      126,
+      "prose"
+     ],
+     [
+      128,
+      134,
+      "code"
+     ],
+     [
+      135,
+      214,
+      "code"
+     ],
+     [
+      215,
+      218,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Can I see the last seven restaurant payments too?",
+    "spans": [
+     [
+      0,
+      49,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A short list of recent payments makes it easy to see whether the overspending comes from a few big dinners or from many small coffees.\n\n```python\nfrom pathlib import Path\nimport csv\n\nrows = list(csv.DictReader(Path(\"card.csv\").open()))\nfor r in sorted(rows, key=lambda r: r[\"date\"])[-7:]:\n    print(r[\"date\"], r[\"amount_nok\"])\n```",
+    "spans": [
+     [
+      0,
+      134,
+      "prose"
+     ],
+     [
+      136,
+      145,
+      "code"
+     ],
+     [
+      146,
+      170,
+      "code"
+     ],
+     [
+      171,
+      181,
+      "code"
+     ],
+     [
+      183,
+      235,
+      "code"
+     ],
+     [
+      236,
+      288,
+      "code"
+     ],
+     [
+      293,
+      326,
+      "code"
+     ],
+     [
+      327,
+      330,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-technical-travel-0",
+  "set": "final",
+  "subject": "travel",
+  "scenario": "technical",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "I saved the price of every hostel we stayed in during our trip through South America in a CSV. What did we pay per night on average?",
+    "spans": [
+     [
+      0,
+      132,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Hostels in Bolivia and Peru were much cheaper than in Chile and Argentina, so the average hides big differences between the countries.\nHere is a short awk script that does it:\n\n```awk\n# column 3 is price_usd\nBEGIN { FS = \",\" }\nNR > 1 && $3 != \"\" { total += $3; n++ }\nEND { printf \"rows=%d mean=%.2f\\n\", n, total / n }\n```\n\nRun it with `awk -f mean.awk hostels.csv`.",
+    "spans": [
+     [
+      0,
+      134,
+      "prose"
+     ],
+     [
+      135,
+      175,
+      "prose"
+     ],
+     [
+      177,
+      183,
+      "code"
+     ],
+     [
+      184,
+      207,
+      "code"
+     ],
+     [
+      208,
+      226,
+      "code"
+     ],
+     [
+      227,
+      266,
+      "code"
+     ],
+     [
+      267,
+      317,
+      "code"
+     ],
+     [
+      318,
+      321,
+      "code"
+     ],
+     [
+      323,
+      365,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It fails with this:\n\nawk: cmd. line:3: fatal: division by zero attempted\nawk: warning: command line argument `hostels.csv' is a directory: skipped",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      72,
+      "log"
+     ],
+     [
+      73,
+      146,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The file name pointed at a folder, so no rows were read and n stayed at zero. Point it at the CSV file and guard the division:\n\n```awk\nEND { if (n) printf \"rows=%d mean=%.2f\\n\", n, total / n; else print \"no rows\" }\n```",
+    "spans": [
+     [
+      0,
+      126,
+      "prose"
+     ],
+     [
+      128,
+      134,
+      "code"
+     ],
+     [
+      135,
+      214,
+      "code"
+     ],
+     [
+      215,
+      218,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "And can I see the last seven nights, from the end of the trip in Patagonia?",
+    "spans": [
+     [
+      0,
+      75,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Patagonia is one of the most expensive parts of the continent, so the last week of a trip there often costs more than the first two.\n\n```python\nfrom pathlib import Path\nimport csv\n\nrows = list(csv.DictReader(Path(\"hostels.csv\").open()))\nfor r in sorted(rows, key=lambda r: r[\"date\"])[-7:]:\n    print(r[\"date\"], r[\"price_usd\"])\n```",
+    "spans": [
+     [
+      0,
+      132,
+      "prose"
+     ],
+     [
+      134,
+      143,
+      "code"
+     ],
+     [
+      144,
+      168,
+      "code"
+     ],
+     [
+      169,
+      179,
+      "code"
+     ],
+     [
+      181,
+      236,
+      "code"
+     ],
+     [
+      237,
+      289,
+      "code"
+     ],
+     [
+      294,
+      326,
+      "code"
+     ],
+     [
+      327,
+      330,
+      "code"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "final-technical-home-0",
+  "set": "final",
+  "subject": "home",
+  "scenario": "technical",
+  "lang": "en",
+  "title": null,
+  "messages": [
+   {
+    "role": "user",
+    "text": "Our heat pump logs the indoor temperature every hour into a CSV. What's the average temperature in the living room this winter?",
+    "spans": [
+     [
+      0,
+      127,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "Most people are comfortable at around twenty to twenty-one degrees in the living room, and each degree lower saves a noticeable share of the heating bill.\nHere is a short awk script that does it:\n\n```awk\n# column 3 is indoor_c\nBEGIN { FS = \",\" }\nNR > 1 && $3 != \"\" { total += $3; n++ }\nEND { printf \"rows=%d mean=%.2f\\n\", n, total / n }\n```\n\nRun it with `awk -f mean.awk heatpump.csv`.",
+    "spans": [
+     [
+      0,
+      154,
+      "prose"
+     ],
+     [
+      155,
+      195,
+      "prose"
+     ],
+     [
+      197,
+      203,
+      "code"
+     ],
+     [
+      204,
+      226,
+      "code"
+     ],
+     [
+      227,
+      245,
+      "code"
+     ],
+     [
+      246,
+      285,
+      "code"
+     ],
+     [
+      286,
+      336,
+      "code"
+     ],
+     [
+      337,
+      340,
+      "code"
+     ],
+     [
+      342,
+      385,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "It fails with this:\n\nawk: cmd. line:3: fatal: division by zero attempted\nawk: warning: command line argument `heatpump.csv' is a directory: skipped",
+    "spans": [
+     [
+      0,
+      19,
+      "prose"
+     ],
+     [
+      21,
+      72,
+      "log"
+     ],
+     [
+      73,
+      147,
+      "log"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "The file name pointed at a folder, so no rows were read and n stayed at zero. Point it at the CSV file and guard the division:\n\n```awk\nEND { if (n) printf \"rows=%d mean=%.2f\\n\", n, total / n; else print \"no rows\" }\n```",
+    "spans": [
+     [
+      0,
+      126,
+      "prose"
+     ],
+     [
+      128,
+      134,
+      "code"
+     ],
+     [
+      135,
+      214,
+      "code"
+     ],
+     [
+      215,
+      218,
+      "code"
+     ]
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Can I see the last seven readings to check that the night setback works?",
+    "spans": [
+     [
+      0,
+      72,
+      "prose"
+     ]
+    ]
+   },
+   {
+    "role": "assistant",
+    "text": "A night setback of two or three degrees saves energy without making the house slow to warm up in the morning.\n\n```python\nfrom pathlib import Path\nimport csv\n\nrows = list(csv.DictReader(Path(\"heatpump.csv\").open()))\nfor r in sorted(rows, key=lambda r: r[\"date\"])[-7:]:\n    print(r[\"date\"], r[\"indoor_c\"])\n```",
+    "spans": [
+     [
+      0,
+      109,
+      "prose"
+     ],
+     [
+      111,
+      120,
+      "code"
+     ],
+     [
+      121,
+      145,
+      "code"
+     ],
+     [
+      146,
+      156,
+      "code"
+     ],
+     [
+      158,
+      214,
+      "code"
+     ],
+     [
+      215,
+      267,
+      "code"
+     ],
+     [
+      272,
+      303,
+      "code"
+     ],
+     [
+      304,
+      307,
+      "code"
+     ]
+    ]
+   }
+  ]
+ }
+]

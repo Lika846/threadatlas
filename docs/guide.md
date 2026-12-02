@@ -16,12 +16,12 @@ state, with one main action at a time:
 3. **Index for meaning.** If the local model isn't installed (or its files don't match), the
    home page and the Import page say so and show the one command, `npm run model:fetch`, with
    a copy button.
-4. **Explore:** the map, search and all conversations.
+4. **Explore:** the map, the graph, search and all conversations.
 
 It also serves returning users:
 - **Partly indexed:** continue indexing; what is ready can already be explored.
 - **A new import waiting:** indexing comes back as the next step.
-- **Everything indexed:** the map is the main action.
+- **Everything indexed:** the map is the main action, with **Open the graph** beside it.
 
 After an import, the Import page links straight to indexing.
 
@@ -188,38 +188,71 @@ sent anywhere, nothing is stored, and no model runs.
   - With reduced motion, the view changes without animation.
 - **Phones and 200% zoom:** the list comes first. Selecting shows that theme's or topic's
   conversations, and **Map** shows the map. Everything works without JavaScript except the map.
+- **Group by: Sections or Whole conversations.** At the top of the map:
+  - **Sections** (the default, `/map`; ADR 0003): each conversation is cut into topical
+    sections where its subject changes, and the sections are grouped. A long conversation that
+    moves between subjects can then be found through several themes:
+    - a theme lists the conversations **mainly about** it, then those that **also touch on** it,
+      each with a link to its main theme;
+    - **Also in** links lead to a conversation's other themes;
+    - **Go to the part on this theme** opens the conversation at the start of that part (the
+      whole conversation is on the page; its title opens it from the top);
+    - a theme that conversations only touch on is listed too;
+    - **Related themes** (and, on the map, dashed lines from the selected theme) show the few
+      themes that share the most conversations with it.
+  - **Whole conversations** (`/map?method=conversations`): each conversation is one unit and is
+    listed under one theme.
+
+  The choice is kept in every link on the map, so it stays while you select themes and topics,
+  and Back and reload restore it; the **Map** link at the top of every page opens the default.
 - **How groups are made:**
   - **Language factored out:** each message's language is detected (English, Norwegian and
     Russian are recognised; other text counts as "other"). Each language's average vector is
     subtracted from that language's passages, so conversations on one subject in different
     languages can meet. Without it, groups split by language first.
-  - **One tree, cut twice:** the most similar conversations are joined first (average-linkage
-    hierarchical clustering).
+  - **Sections:** a conversation is cut at turn boundaries where the similarity of the passages
+    before and after dips; a focused conversation stays whole.
+  - **One tree, cut twice:** the most similar sections (or conversations) are joined first
+    (average-linkage hierarchical clustering).
     - **Topics:** the joining stops at the smallest distance between 0.65 and 0.85 that leaves at
-      most 15% of conversations on their own.
-    - **Themes:** a coarser cut of the same tree, the finest that leaves at most 15 themes, so
-      every topic is inside one theme. With 15 topics or fewer, themes and topics are the same.
+      most 15% of them on their own.
+    - **Themes:** a coarser cut of the same tree, at most 15 themes, so every topic is inside one
+      theme. When grouping sections, only splits that leave at least 2.5% of the sections on
+      each side count towards the 15 (the adaptive cut), so small pieces don't use up themes.
     - **Other:** conversations close to no other.
     - Titles are not used for grouping.
-  - **Names:**
-    - A theme takes the nearest of about 30 broad subject names ("Food and cooking"), matched by
-      the local model, each name used once.
+  - **Main theme and touching on (sections):** a conversation's main theme holds most of its
+    passages. It also touches on a theme when one of its sections falls there, or when enough of
+    its passages are individually close to that theme (chunk votes).
+  - **Names** (both groupings):
+    - A theme takes the nearest of about 30 broad subject names ("Food and cooking") when it fits
+      clearly, matched by the local model; two themes can share a broad name. A more specific
+      name is added ("Pets and animals: Cats") only when most of the theme agrees with it.
+    - A theme whose two parts clearly fit different subjects is named **Mixed: X · Y**.
+    - When no name fits clearly, the theme is named by its title words or a typical title.
+      Such a name can describe only part of the theme.
     - A topic shows the titles of its two most typical conversations.
-    - Without the precomputed name vectors, a theme is named by its title words (filler words
-      removed in English, Norwegian and Russian).
-  - **Chosen on synthetic sets** (`docs/spikes/mindmap/v3/`).
-- **Speed:** the grouping is prepared in the background when indexing finishes, kept in memory
-  until the semantic index, a title or the grouping settings change, and its slowest part (the
-  tree) runs in a worker thread, so the rest of the app stays responsive. Measured with 3,000
-  synthetic conversations on the development Mac:
-  - **First map right after indexing:** about 3 s, while other pages answer within 62 ms.
-  - **After restarting the server:** about 6 s the first time, with other pages held for up
-    to 1.5 s while the vectors and message languages are read.
-  - **Every later visit:** about 30 ms.
+  - **Chosen on synthetic sets** (`docs/spikes/mindmap/v3/`, `docs/spikes/d2-sections/`,
+    `docs/spikes/d3d-hierarchy/`, `docs/spikes/d3c-associations/`,
+    `docs/spikes/d4.1d1-naming/`), then compared in one person's exploratory use of a real
+    archive (`docs/evaluation.md`).
+- **Speed:** the grouping is prepared in a worker thread, in the background when indexing
+  finishes (the section map; the whole-conversation map too once you have used it), and kept
+  in memory until the semantic index, a title or the grouping settings change, so the rest of
+  the app stays responsive. Measured on the development Mac with 2,953 long synthetic
+  conversations (7,103 sections):
+  - **Grouping by sections:** about 36 s to prepare; other requests answered within a few
+    milliseconds meanwhile.
+  - **Grouping whole conversations:** about 12 s.
+  - **Every later visit:** a few milliseconds to tens of milliseconds.
   - While the grouping is being prepared, the map page shows **Preparing the map…**.
-- **k-means baseline:** **Compare with the k-means baseline** (`/map?method=kmeans`) shows the
-  earlier one-level grouping (about √n groups, at most 12, without the language correction), for
-  comparison.
+- **k-means baseline:** on the whole-conversation map, **Compare with the k-means baseline**
+  (`/map?method=kmeans`) shows the earlier one-level grouping (about √n groups, at most 12,
+  without the language correction), for comparison.
+- **When sections can't be grouped:** above 8,000 sections, or if their grouping can't be
+  computed, the map groups whole conversations instead and says why on every page until it can
+  (a failed attempt is retried after a few minutes or once the index changes). **Sections**
+  stays selected, so the map returns to it on its own.
 - **The groups are a rough guide, not categories.** They can mix subjects and can change after
   you import or index more conversations. Conversations that aren't indexed yet are listed under
   **Not grouped yet**; index them on the Import page.
@@ -284,6 +317,101 @@ the semantic index; nothing is stored, sent anywhere or run through a model.
 - **Speed:** the vectors are prepared once per index state (the same pass as the experimental
   topics, including reading the message text for language detection) and kept in memory; each
   page then takes a few milliseconds.
+
+## Graph (the semantic landscape)
+
+**Graph**, in the main navigation, shows every indexed conversation on one landscape: nearby
+dots are usually about similar things, colours are the map's themes, and lines appear for the
+conversation you point at or select. It is prepared in the background from the semantic index;
+nothing is sent anywhere or run through a model.
+
+- **Reading it:** only the **lines** are measured relationships: each is a related-conversations
+  link (cosine similarity of at least 0.35, among a conversation's five closest). **Position is
+  approximate**: a 2-d picture of a many-dimensional space, so about half of a dot's nearest
+  dots are not among its related conversations, gaps between groups are not distances, and a
+  conversation on several subjects sits between them. Similarity is a reason to look, never a
+  stated, causal or dependent relationship.
+- **Moving around:** drag to pan, scroll or pinch to zoom, or use **+**, **−** and the fit
+  button. With the landscape focused: arrow keys pan, **+**/**−** zoom, **0** fits everything
+  and **Escape** clears the selection. Titles appear as you zoom in; theme names float over the
+  areas where a theme's conversations are densest at the overview (a label, not a border:
+  themes overlap and spread). Nothing you do moves a dot.
+- **Finding a conversation:** type part of a title in **Find a conversation by title**; choosing
+  one selects it and frames it with the conversations linked to it. (Searching the text is the
+  Search page's job.) **Show in the graph** on a conversation page and in the map's selected
+  conversation opens the landscape with that conversation selected.
+- **A selected conversation:** the panel shows its links, most similar first, with the score
+  and where each link comes from (in this conversation's related list, in the other's, or in
+  both); **Why?** finds one passage from each side that explains it (computed only then), each
+  linked to its message. It also shows the theme the conversation is mainly about and the
+  themes it touches on, each with a link to its part, and the links **Open conversation**,
+  **Explore connections** (the focus mode below) and **Show on the map**. A conversation
+  without links says so: its position alone is not a relationship.
+- **Themes:** the eight largest themes have their own colour; the others share one grey, and
+  conversations without a theme are a lighter grey. Names never rely on colour alone: the
+  region labels, the panel and the list carry them. Tick themes in the panel to show only their
+  conversations (those that touch on a ticked theme are drawn a little smaller); **Colour by
+  theme** switches the colours off. Positions don't change.
+- **The list:** **List** shows the same conversations as text, with their theme and number of
+  links, 50 at a time, filtered by the title search and the ticked themes. It is the accessible
+  equivalent of the drawing, and what the page shows when the browser has no WebGL.
+- **Waiting and limits:** the first visit after indexing or a restart prepares the landscape in
+  the background (about 15 seconds at 3,000 conversations and a minute at 10,000 on the
+  development machine) and the page says what it is doing; afterwards it opens in under a
+  second until the index changes. If the index changes while the page is open, it says so and offers to
+  reload. Above 15,000 conversations there is no landscape yet. Themes appear once the map has
+  been prepared (the page says so meanwhile, and adds them when they are ready). The layout
+  isn't kept across imports yet: each index change gives a new (deterministic) picture.
+- **The address** keeps the selected conversation and the list view (`/graph?conversation=…`),
+  never a title.
+
+## Connections (knowledge graph)
+
+**Explore connections** (the landscape's **focus mode**), under a conversation's related conversations, opens its connections:
+the conversation, the conversations similar to it in meaning, and the themes they belong to,
+as a list and, on wide screens, a drawing beside it. The map stays the place for an overview;
+connections follow links from one conversation across themes, languages and topics.
+
+- **Expand** a conversation to add the conversations similar to *it*, which may not be similar
+  to the one you started from. **Collapse** removes what an expansion added; **Make this the
+  focus** starts again from that conversation. At most six conversations can be expanded at
+  once, and the graph stays under about 40 nodes; beyond that, make a conversation the focus to
+  explore from there.
+- **Why connected:** each link shows its score and, for most links, one passage from each
+  conversation that explains it, linked to its message (as in Related conversations). "Similar
+  in meaning" is computed, not stated: it is a reason to look, never a claim that two
+  conversations are about the same thing.
+- **Themes:** each conversation shows the theme it is mainly about; the focus and expanded
+  conversations also show the themes they touch on, with a link to the part on each. A link
+  between conversations mainly about different themes is marked (and drawn thicker). **Hide
+  themes** removes them from the drawing and the list. Each theme links to the map with the
+  conversation selected.
+- **The drawing:** dashed lines are similarity, with the score; dotted lines are theme
+  membership (thicker for the main theme). Solid lines are kept for stated relationships, which
+  ThreadAtlas doesn't have yet. Every node is a link to its entry in the list, where the
+  passages and actions are; positions don't move when you expand another conversation.
+- **Map and conversation:** **Show on the map** (on the conversation page and in the graph)
+  opens the map with the conversation selected: its main theme is shown, the conversation is
+  marked in the list, and **Explore connections** leads back to the graph. Map rows have no
+  extra controls; **Clear** removes the selection.
+- **Back to the landscape:** **Show in the landscape** opens the Graph page with the focus
+  conversation selected, where it was.
+- **Everything is in the address:** Back, reload and bookmarks restore the graph, including what
+  is expanded. Only conversation ids appear in it, never titles.
+- **Phones and 200% zoom:** the list comes first, with the drawing one tap away. The list works
+  with a keyboard, a screen reader and without JavaScript.
+- **Themes not shown yet:** themes come from the map, and the graph never prepares the map
+  itself. Just after indexing or a restart, the graph shows similar conversations at once and
+  says themes are still being prepared (or that opening the map prepares them).
+- **Speed:** the first time a conversation's connections are worked out in an index state,
+  checking its passages for boilerplate takes time: on a large synthetic archive of long
+  conversations (about 3,000), usually under a second and up to a few seconds per conversation
+  expanded, and about 10 seconds for the first request after indexing or a restart. This runs
+  in the background, so the rest of the app stays responsive: after 2 seconds the page shows
+  **Finding connections…** and updates itself when they're ready (without JavaScript, use
+  **Check again**). Afterwards everything is remembered until the index changes, and the same
+  graph takes milliseconds. Related conversations on the conversation page work the same way.
+  Nothing is stored.
 
 ## Deleting your data
 

@@ -17,11 +17,11 @@ web searches. No model or package files were downloaded, and no project data was
 
 | Item | Value | Consequence |
 | --- | --- | --- |
-| CPU | Intel Core i9-8950HK, 6 cores / 12 threads, 2.9 GHz | CPU inference only; no Apple Silicon (Metal) acceleration |
+| CPU | Intel x64 laptop CPU, 6 cores / 12 threads | CPU inference only; no Apple Silicon (Metal) acceleration |
 | Vector instructions | AVX2, FMA, F16C; **no AVX-512 / VNNI** | Use generic int8 models, not `*_avx512_vnni` variants |
 | Memory | 32 GB | Every shortlisted model fits comfortably |
-| OS / Node | macOS 15.4.1; Node 24.22.2, **x64** | Native packages need a `darwin-x64` binary |
-| Free disk | 140 GB of 932 GB (85 % used) | Downloads (≤ ~4 GB worst case) are not a constraint |
+| OS / Node | macOS 15; Node 24.22.2, **x64** | Native packages need a `darwin-x64` binary |
+| Free disk | Over 100 GB | Downloads (≤ ~4 GB worst case) are not a constraint |
 
 **Key finding: Intel Mac support is shrinking.** `onnxruntime-node` ships a macOS Intel
 (darwin/x64) binary up to **1.23.2**; 1.24.1 and later (1.30.0, 1.31.1 checked) bundle only

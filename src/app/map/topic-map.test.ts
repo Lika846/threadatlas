@@ -50,3 +50,22 @@ describe("viewportFor", () => {
     expect(viewportFor(layout(data([theme("a")])).nodes, 0, 0, { minZoom: 0.6, maxZoom: 1, padding: 0 })).toBeNull();
   });
 });
+
+describe("layout: related themes on the section map (D4.1c)", () => {
+  const related = (t: MapTheme): MapTheme => ({ ...t, related: true });
+
+  it("draws dashed lines from the selected theme to its related themes only", () => {
+    const { edges } = layout(data([theme("a", true), related(theme("b")), theme("c"), related(theme("d"))]));
+    const rel = edges.filter((e) => e.id.startsWith("e:rel:"));
+    expect(rel.map((e) => [e.source, e.target, e.sourceHandle, e.targetHandle])).toEqual([
+      ["theme:a", "theme:b", "rel-s", "rel-t"],
+      ["theme:a", "theme:d", "rel-s", "rel-t"],
+    ]);
+    expect(rel.every((e) => e.focusable === false && String(e.style?.strokeDasharray).length > 0)).toBe(true);
+  });
+
+  it("no lines without a selection, and none on the conversation map", () => {
+    expect(layout(data([related(theme("a")), related(theme("b"))])).edges.some((e) => e.id.startsWith("e:rel:"))).toBe(false);
+    expect(layout(data([theme("a", true), theme("b")])).edges.some((e) => e.id.startsWith("e:rel:"))).toBe(false);
+  });
+});

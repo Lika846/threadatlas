@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Atlas } from "@/lib/semantic/topics/atlas";
-import { atlasHref, topicName, type AtlasParams, type Selection } from "@/lib/semantic/topics/atlas-view";
+import { atlasHref, baseOf, themeCount, topicName, type AtlasParams, type Selection } from "@/lib/semantic/topics/atlas-view";
 
 /**
  * The atlas as an outline of links (phase 2): every theme, the selected theme's topics, and the
@@ -24,7 +24,7 @@ function Item({ href, current, label, count, title }: { href: string; current: b
 }
 
 export function AtlasOutline({ atlas, params, selection }: { atlas: Pick<Atlas, "method" | "themes" | "other" | "ungrouped">; params: AtlasParams; selection: Selection }) {
-  const base = { method: params.method, view: params.view };
+  const base = baseOf(params);
   const selectedTheme = selection.kind === "theme" || selection.kind === "topic" || selection.kind === "loose" ? selection.theme.id : null;
   return (
     <nav aria-label="Themes" data-testid="atlas-outline">
@@ -34,7 +34,7 @@ export function AtlasOutline({ atlas, params, selection }: { atlas: Pick<Atlas, 
       <ol className="mt-1 space-y-0.5">
         {atlas.themes.map((t) => (
           <li key={t.id}>
-            <Item href={atlasHref({ ...base, theme: t.id })} current={selection.kind === "theme" && selectedTheme === t.id} label={t.name} count={t.typical.length} />
+            <Item href={atlasHref({ ...base, theme: t.id })} current={selection.kind === "theme" && selectedTheme === t.id} label={t.name} count={themeCount(t)} />
             {selectedTheme === t.id && t.topics.length > 0 && (
               <ol aria-label={`Topics in ${t.name}`} className="mt-0.5 mb-2 ml-3 space-y-0.5 border-l border-neutral-200 pl-2 dark:border-neutral-800">
                 {t.topics.map((p) => (

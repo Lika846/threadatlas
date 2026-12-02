@@ -1,0 +1,239 @@
+{
+ "dev": {
+  "alone": {
+   "chunks": 120,
+   "typeAcc": 0.6833333333333333,
+   "macroF1": 0.5771926805483851,
+   "f1": [
+    0.7919463087248322,
+    0.8888888888888888,
+    0.5384615384615384,
+    0,
+    0.6666666666666666
+   ],
+   "binary": 0.7416666666666667,
+   "mae": 0.21266500303406285,
+   "nonProseRecall": 0.7029864171051445,
+   "proseKept": 0.8514238497723987
+  },
+  "context": {
+   "chunks": 120,
+   "typeAcc": 0.9,
+   "macroF1": 0.7120576966418751,
+   "f1": [
+    0.9281045751633987,
+    0.9655172413793104,
+    1,
+    0,
+    0.6666666666666666
+   ],
+   "binary": 0.9083333333333333,
+   "mae": 0.06852928430713819,
+   "nonProseRecall": 0.8412779979726777,
+   "proseKept": 1
+  },
+  "chunking": {
+   "production": 120,
+   "aware": 150,
+   "mixedProduction": 20,
+   "mixedAware": 0,
+   "proseMixProduction": 20,
+   "proseMixAware": 0
+  },
+  "charConfusion": {
+   "prose": {
+    "prose": 8593,
+    "code": 0,
+    "command": 0,
+    "output": 0,
+    "log": 0
+   },
+   "code": {
+    "prose": 0,
+    "code": 1381,
+    "command": 0,
+    "output": 0,
+    "log": 0
+   },
+   "command": {
+    "prose": 0,
+    "code": 0,
+    "command": 1778,
+    "output": 0,
+    "log": 0
+   },
+   "output": {
+    "prose": 873,
+    "code": 0,
+    "command": 0,
+    "output": 126,
+    "log": 0
+   },
+   "log": {
+    "prose": 178,
+    "code": 128,
+    "command": 0,
+    "output": 0,
+    "log": 417
+   }
+  }
+ },
+ "heldout": {
+  "alone": {
+   "chunks": 111,
+   "typeAcc": 0.6846846846846847,
+   "macroF1": 0.5085725677830941,
+   "f1": [
+    0.7424242424242424,
+    0.8333333333333334,
+    0.8421052631578947,
+    0,
+    0.125
+   ],
+   "binary": 0.6936936936936937,
+   "mae": 0.284211878648781,
+   "nonProseRecall": 0.5640646362658276,
+   "proseKept": 0.8213406893077791
+  },
+  "context": {
+   "chunks": 111,
+   "typeAcc": 0.8738738738738738,
+   "macroF1": 0.7479166666666667,
+   "f1": [
+    0.9037037037037037,
+    0.9629629629629629,
+    1,
+    null,
+    0.125
+   ],
+   "binary": 0.8828828828828829,
+   "mae": 0.10016387269389168,
+   "nonProseRecall": 0.7558584663265946,
+   "proseKept": 1
+  },
+  "chunking": {
+   "production": 111,
+   "aware": 132,
+   "mixedProduction": 33,
+   "mixedAware": 12,
+   "proseMixProduction": 21,
+   "proseMixAware": 0
+  },
+  "charConfusion": {
+   "prose": {
+    "prose": 7562,
+    "code": 0,
+    "command": 0,
+    "output": 0,
+    "log": 0
+   },
+   "code": {
+    "prose": 0,
+    "code": 1011,
+    "command": 0,
+    "output": 0,
+    "log": 0
+   },
+   "command": {
+    "prose": 0,
+    "code": 0,
+    "command": 1760,
+    "output": 0,
+    "log": 0
+   },
+   "output": {
+    "prose": 332,
+    "code": 0,
+    "command": 0,
+    "output": 247,
+    "log": 0
+   },
+   "log": {
+    "prose": 1171,
+    "code": 90,
+    "command": 0,
+    "output": 0,
+    "log": 112
+   }
+  }
+ },
+ "final": {
+  "alone": {
+   "chunks": 198,
+   "typeAcc": 0.6868686868686869,
+   "macroF1": 0.5290405693210742,
+   "f1": [
+    0.7565217391304347,
+    0.8709677419354839,
+    0.8695652173913043,
+    0,
+    0.14814814814814814
+   ],
+   "binary": 0.7171717171717171,
+   "mae": 0.2562564833418451,
+   "nonProseRecall": 0.6514725974888401,
+   "proseKept": 0.8350238145571758
+  },
+  "context": {
+   "chunks": 198,
+   "typeAcc": 0.8484848484848485,
+   "macroF1": 0.71608053116299,
+   "f1": [
+    0.896551724137931,
+    1,
+    0.8695652173913043,
+    0.6,
+    0.21428571428571427
+   ],
+   "binary": 0.8787878787878788,
+   "mae": 0.10425979533511054,
+   "nonProseRecall": 0.7903489278023004,
+   "proseKept": 1
+  },
+  "chunking": {
+   "production": 198,
+   "aware": 233,
+   "mixedProduction": 49,
+   "mixedAware": 12,
+   "proseMixProduction": 36,
+   "proseMixAware": 0
+  },
+  "charConfusion": {
+   "prose": {
+    "prose": 12176,
+    "code": 0,
+    "command": 0,
+    "output": 0,
+    "log": 0
+   },
+   "code": {
+    "prose": 0,
+    "code": 3634,
+    "command": 0,
+    "output": 0,
+    "log": 0
+   },
+   "command": {
+    "prose": 0,
+    "code": 0,
+    "command": 1954,
+    "output": 0,
+    "log": 0
+   },
+   "output": {
+    "prose": 904,
+    "code": 0,
+    "command": 0,
+    "output": 816,
+    "log": 0
+   },
+   "log": {
+    "prose": 1726,
+    "code": 15,
+    "command": 588,
+    "output": 0,
+    "log": 405
+   }
+  }
+ }
+}

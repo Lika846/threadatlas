@@ -16,16 +16,19 @@
  *   without passages. (Synthetic data: 68 of 2,550 chosen passages were boilerplate without
  *   the near-copy check; every boilerplate passage, and no other, has near-copies.)
  *
- * Computed on request from cached vectors (milliseconds); nothing is stored. Passages are
- * read from their messages by the stored offsets, only from messages the conversation page
- * shows (on the path, not hidden or structural), and returned as plain text.
+ * **Where it runs (G1c.1).** The computation (`related-compute.ts`) runs in the related
+ * conversations' worker thread (`related-host.ts`), which keeps the index state's archive-wide
+ * results; this module only asks for them and builds the passages' links. Nothing is stored.
+ * Passages are read from their messages by the stored offsets, only from messages the
+ * conversation page shows (on the path, not hidden or structural), and returned as plain text.
  */
-import type { DbClient } from "../../db/client";
 import { linkFor, searchLinkHref } from "../../search/link";
-import { chunkVector, correctChunk, correctedVectors, hasNearCopies, type CorrectedVectors } from "../conversation-vectors.ts";
-import { CODE_INDEX_CONFIG } from "../index/config.ts";
-import { currentVectors, type VectorCache } from "../search/vector-cache.ts";
-import { BOILERPLATE_CONVERSATIONS, BOILERPLATE_SIMILARITY, evidencePassage, nearestConversations, PASSAGE_CHARS, RELATED_FLOOR } from "./similarity.ts";
+import type { DbClient } from "../../db/client";
+import { computeRelated, type ComputedPassage, type ComputedResult, type SemanticSnapshot } from "./related-compute.ts";
+import { relatedBatch, RelatedUnavailableError } from "./related-host.ts";
+
+export { currentSnapshot, type SemanticSnapshot } from "./related-compute.ts";
+export { RelatedUnavailableError } from "./related-host.ts";
 
 export type RelatedPassage = { text: string; messageNumber: number; href: string };
 export type RelatedConversation = {
@@ -43,91 +46,33 @@ export type RelatedResult =
   /** The index exists, but this conversation isn't in it (not indexed yet, or no text). */
   | { status: "not-indexed" };
 
-const VISIBLE = (a: string) => `${a}."pathIndex" IS NOT NULL AND ${a}."isStructural" = 0 AND ${a}."isHidden" = 0`;
-/** Each passage's message text and its position among the displayed messages (as search by meaning). */
-const passageSql = (n: number) => `
-WITH target(cid, node) AS (VALUES ${Array.from({ length: n }, () => "(?, ?)").join(", ")})
-SELECT t.cid AS cid, t.node AS node, m."contentText" AS text,
-  (SELECT COUNT(*) FROM "Message" x WHERE x."conversationId" = t.cid AND x."pathIndex" <= m."pathIndex" AND ${VISIBLE("x")}) AS messageNumber
-FROM target t JOIN "Message" m ON m."conversationId" = t.cid AND m."sourceNodeId" = t.node AND ${VISIBLE("m")}`;
+/** A computed passage with its link (the conversation page's own message link). */
+export const linked = (p: ComputedPassage): RelatedPassage => ({ text: p.text, messageNumber: p.messageNumber, href: searchLinkHref(linkFor(p.conversationId, p.messageNumber)) });
 
-const KEY_SEP = "\u0000";
-
-function shorten(text: string, start: number, end: number): string | null {
-  if (!(start < end && end <= text.length)) return null;
-  let passage = text.slice(start, end).replace(/\s+/g, " ").trim();
-  if (passage === "") return null;
-  let cut = false;
-  if (passage.length > PASSAGE_CHARS) {
-    passage = passage.slice(0, PASSAGE_CHARS - 1).replace(/\s+\S*$/, "");
-    cut = true;
-  }
-  return `${start > 0 ? "… " : ""}${passage}${cut || end < text.length ? " …" : ""}`;
+/** A computed result with the passages' links (the conversation page's own message links). */
+export function withLinks(r: ComputedResult): Exclude<RelatedResult, { status: "no-index" }> {
+  if (r.status !== "ok") return r;
+  return { status: "ok", related: r.related.map((x) => ({ ...x, evidence: x.evidence ? { focus: linked(x.evidence.focus), other: linked(x.evidence.other) } : null })) };
 }
 
-/** The chosen chunk of each side for every link; null when a side has no informative passage. */
-function chooseEvidence(cache: VectorCache, cv: CorrectedVectors, focus: number, others: readonly number[]): Map<number, [number, number] | null> {
-  const corrected = (conversation: number) =>
-    cv.chunks[conversation]!.filter((c) => c.used).map((c) => ({ index: c.index, v: correctChunk(chunkVector(cache, c.index), cv.means.get(cv.chunkLang[c.index]!)!) }));
-  const boilerplate = (chunks: readonly { index: number }[]) => (i: number) =>
-    hasNearCopies(cache, cv, chunks[i]!.index, BOILERPLATE_SIMILARITY, BOILERPLATE_CONVERSATIONS, RELATED_FLOOR);
-  const focusChunks = corrected(focus);
-  const out = new Map<number, [number, number] | null>();
-  for (const o of others) {
-    const otherChunks = corrected(o);
-    const a = evidencePassage(focusChunks.map((c) => c.v), cv.vectors[focus]!, cv.vectors[o]!, boilerplate(focusChunks));
-    const b = evidencePassage(otherChunks.map((c) => c.v), cv.vectors[o]!, cv.vectors[focus]!, boilerplate(otherChunks));
-    out.set(o, a && b ? [focusChunks[a.index]!.index, otherChunks[b.index]!.index] : null);
-  }
-  return out;
-}
-
-/** Related conversations of one conversation. */
+/**
+ * Related conversations of one conversation, computed in the related conversations' worker.
+ * Rejects with `RelatedUnavailableError` when that fails (callers show "couldn't be loaded").
+ */
 export async function findRelated(db: DbClient, conversationId: string): Promise<RelatedResult> {
-  const v = await currentVectors(db, { embeddingVersion: CODE_INDEX_CONFIG.embeddingVersion, chunkerVersion: CODE_INDEX_CONFIG.chunkerVersion });
-  if (!v.ok) return { status: "no-index" };
-  const cv = await correctedVectors(db, v.cache);
-  const focus = cv.position.get(conversationId);
-  if (focus === undefined) return { status: "not-indexed" };
-  const near = nearestConversations(cv.centred, focus);
-  if (near.length === 0) return { status: "ok", related: [] };
-
-  const evidence = chooseEvidence(v.cache, cv, focus, near.map((x) => x.index));
-  const cache = v.cache;
-  const chunkKeys = [...evidence.values()].flatMap((p) => (p ? p : [])).map((i) => ({ cid: cache.conversationIds[cache.conversation[i]!]!, node: cache.sourceNodeIds[i]!, i }));
-  const messages = new Map<string, { text: string; messageNumber: number }>();
-  if (chunkKeys.length > 0) {
-    const rows = await db.$queryRawUnsafe<{ cid: string; node: string; text: string; messageNumber: number | bigint }[]>(
-      passageSql(chunkKeys.length),
-      ...chunkKeys.flatMap((k) => [k.cid, k.node]),
-    );
-    for (const r of rows) messages.set(r.cid + KEY_SEP + r.node, { text: r.text, messageNumber: Number(r.messageNumber) });
+  // Once more if the index changed while asking: the answer always comes from one state.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const b = await relatedBatch(db, [conversationId]);
+    if (b.status === "no-index") return { status: "no-index" };
+    if (b.status === "ok") return withLinks(b.results.get(conversationId)!);
   }
-  const passage = (i: number): RelatedPassage | null => {
-    const cid = cache.conversationIds[cache.conversation[i]!]!;
-    const m = messages.get(cid + KEY_SEP + cache.sourceNodeIds[i]!);
-    if (!m || m.messageNumber < 1) return null; // not shown on the conversation page
-    const text = shorten(m.text, cache.starts[i]!, cache.ends[i]!);
-    return text === null ? null : { text, messageNumber: m.messageNumber, href: searchLinkHref(linkFor(cid, m.messageNumber)) };
-  };
+  throw new RelatedUnavailableError("index-changed");
+}
 
-  const ids = near.map((x) => cv.ids[x.index]!);
-  const rows = await db.conversation.findMany({ where: { id: { in: ids } }, select: { id: true, title: true, updatedAtSec: true } });
-  const byId = new Map(rows.map((r) => [r.id, r]));
-  const related: RelatedConversation[] = [];
-  for (const x of near) {
-    const c = byId.get(cv.ids[x.index]!);
-    if (!c) continue; // deleted since the vectors were loaded
-    const pair = evidence.get(x.index) ?? null;
-    const focusPassage = pair ? passage(pair[0]) : null;
-    const otherPassage = pair ? passage(pair[1]) : null;
-    related.push({
-      id: c.id,
-      title: c.title,
-      updatedAtSec: c.updatedAtSec,
-      similarity: x.similarity,
-      evidence: focusPassage && otherPassage ? { focus: focusPassage, other: otherPassage } : null,
-    });
-  }
-  return { status: "ok", related };
+/**
+ * The same, computed on the calling thread in a given snapshot (tests and measurements compare
+ * the worker's answers with it; the app always uses `findRelated` or `relatedBatch`).
+ */
+export async function relatedIn(db: DbClient, snapshot: SemanticSnapshot, conversationId: string): Promise<Exclude<RelatedResult, { status: "no-index" }>> {
+  return withLinks(await computeRelated(db, snapshot, conversationId));
 }

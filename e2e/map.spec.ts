@@ -5,7 +5,8 @@ import { attachPrivacyGuards } from "./support/guards";
  * The map (phase 2): the outline of themes and topics, the map and the selected conversations,
  * on the shared production server after the semantic project has indexed it (fake,
  * deterministic vectors) and imported one conversation late, which is therefore not grouped yet.
- * Synthetic data only.
+ * `/map` is the section map, the default since D4.1e; whole conversations are the alternative
+ * (`?method=conversations`). Synthetic data only.
  */
 
 test.describe.configure({ mode: "serial" });
@@ -21,7 +22,8 @@ test("outline, map and panel show the same themes; selecting one is in the URL; 
   const guards = attachPrivacyGuards(page, baseURL);
   await page.goto("/map");
   await expect(page.getByRole("heading", { level: 1, name: "Map" })).toBeVisible();
-  await expect(page.getByText(/indexed\s+yet, so (it isn't|they aren't) on the map/)).toBeVisible(); // the late import
+  // The section map (the default) may be prepared now, after the late import; "Preparing the map…" shows meanwhile.
+  await expect(page.getByText(/indexed\s+yet, so (it isn't|they aren't) on the map/)).toBeVisible({ timeout: 60_000 }); // the late import
   await expect(mapThemes(page).first()).toBeVisible();
   const n = await outlineThemes(page).count();
   expect(n).toBeGreaterThan(1);
@@ -45,10 +47,17 @@ test("outline, map and panel show the same themes; selecting one is in the URL; 
 
 test("Back and reload restore the selected theme and topic", async ({ page }) => {
   await page.goto("/map");
-  await outlineThemes(page).first().click();
-  await expect(page).toHaveURL(/theme=/);
+  await expect(outlineThemes(page).first()).toBeVisible({ timeout: 60_000 });
+  // The first theme with topics (on the section map, a theme can have none: D4.1e's default).
   const topic = page.getByTestId("topic-map").locator(".react-flow__node-topic a").first();
-  test.skip((await topic.count()) === 0, "the first theme has no topics in this data");
+  const hrefs = await outlineThemes(page).evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  for (const href of hrefs) {
+    await page.goto(href);
+    await expect(page.getByTestId("topic-map").locator(".react-flow__node-theme a").first()).toBeVisible();
+    if ((await topic.count()) > 0) break;
+  }
+  await expect(page).toHaveURL(/theme=/);
+  expect(await topic.count()).toBeGreaterThan(0);
   await topic.click();
   await expect(page).toHaveURL(/theme=th-[^&]+&topic=th-[^&]+\.tp-/);
   const url = page.url();
@@ -137,9 +146,39 @@ test("the map follows the dark theme", async ({ page }) => {
   await expect(flow).toHaveClass(/\blight\b/);
 });
 
-test("Other and Not grouped yet are in the outline; the k-means baseline is one click away", async ({ page, baseURL }) => {
+test("sections are the default (D4.1e); whole conversations are one switch away, kept through navigation, and lead back", async ({ page, baseURL }) => {
   const guards = attachPrivacyGuards(page, baseURL);
   await page.goto("/map");
+  await expect(page.getByText(/Grouped by sections/)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("atlas-fallback")).toHaveCount(0);
+  const grouping = page.getByRole("navigation", { name: "Grouping" });
+  await expect(grouping.getByRole("link", { name: "Sections" })).toHaveAttribute("aria-current", "page");
+  await grouping.getByRole("link", { name: "Whole conversations" }).click();
+  await expect(page).toHaveURL(/\/map\?method=conversations$/);
+  await expect(page.getByText(/Grouped by whole conversations: each conversation is listed under one theme/)).toBeVisible({ timeout: 60_000 });
+  await expect(grouping.getByRole("link", { name: "Whole conversations" })).toHaveAttribute("aria-current", "page");
+  const themes = outlineThemes(page);
+  expect(await themes.count()).toBeGreaterThan(1);
+  await themes.first().click();
+  await expect(page).toHaveURL(/\/map\?method=conversations&theme=th-[0-9a-z-]+$/);
+  const url = page.url();
+  // Into a conversation and back: the grouping is still whole conversations.
+  await page.getByTestId("atlas-panel").locator("ol[aria-label=Conversations] a").first().click();
+  await expect(page).toHaveURL(/\/conversations\//);
+  await page.goBack();
+  await expect(page).toHaveURL(url);
+  await expect(grouping.getByRole("link", { name: "Whole conversations" })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("navigation", { name: "Map breadcrumb" }).getByRole("link", { name: "All themes" }).click();
+  await expect(page).toHaveURL(/\/map\?method=conversations$/);
+  await grouping.getByRole("link", { name: "Sections" }).click();
+  await expect(page).toHaveURL(/\/map$/);
+  await expect(page.getByText(/Grouped by sections/)).toBeVisible({ timeout: 60_000 });
+  await guards.assertClean();
+});
+
+test("Other and Not grouped yet are in the outline; the k-means baseline is one click away", async ({ page, baseURL }) => {
+  const guards = attachPrivacyGuards(page, baseURL);
+  await page.goto("/map?method=conversations");
   await page.getByTestId("atlas-outline").getByRole("link", { name: /^Not grouped yet/ }).click();
   await expect(page).toHaveURL(/theme=ungrouped/);
   await expect(page.locator("#atlas-panel-title")).toHaveText("Not grouped yet");
@@ -153,7 +192,7 @@ test("Other and Not grouped yet are in the outline; the k-means baseline is one 
   await km.first().click();
   await expect(page).toHaveURL(/method=kmeans&theme=km-/);
   await expect(page.getByTestId("atlas-panel").locator("ol[aria-label=Conversations] a").first()).toBeVisible();
-  await page.getByRole("link", { name: "Back to themes and topics" }).click();
-  await expect(page).toHaveURL(/\/map$/);
+  await page.getByRole("link", { name: "Back to whole conversations" }).click();
+  await expect(page).toHaveURL(/\/map\?method=conversations$/);
   await guards.assertClean();
 });

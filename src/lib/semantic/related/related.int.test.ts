@@ -13,6 +13,7 @@ import { createTestDb, type TestDb } from "../../../../tests/helpers/test-db";
 import { dropCorrectedVectors } from "../conversation-vectors";
 import { dropVectorCache } from "../search/vector-cache";
 import { findRelated, type RelatedResult } from "./related";
+import { dropRelatedHost } from "./related-host";
 
 let dbs: TestDb[] = [];
 const db = () => {
@@ -25,6 +26,7 @@ beforeEach(() => {
   dropCorrectedVectors();
 });
 afterEach(async () => {
+  await dropRelatedHost();
   for (const t of dbs) await t.cleanup();
   dbs = [];
 });

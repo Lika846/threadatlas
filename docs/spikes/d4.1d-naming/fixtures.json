@@ -1,0 +1,261 @@
+{
+  "about": "D4.1d naming audit: hand-written synthetic conversations in fixed clusters. Written for this evaluation, not from any archive. 'accepted' lists the broad vocabulary names that fit each cluster, fixed before any run; an empty list means no vocabulary name fits.",
+  "clusters": {
+    "health": { "probe": "coherent domain-specific cluster (clinical care)", "accepted": ["Health and wellbeing"] },
+    "ml": { "probe": "coherent computing cluster (machine learning)", "accepted": ["Programming and software", "Computers, phones and gadgets"] },
+    "writing": { "probe": "heterogeneous: writing help across unrelated subjects", "accepted": ["Writing and creativity"] },
+    "bread": { "probe": "multilingual: one subject in English, Norwegian and Russian", "accepted": ["Food and cooking"] },
+    "radio": { "probe": "no vocabulary name fits (amateur radio)", "accepted": [] },
+    "fitness": { "probe": "competitor for health names", "accepted": ["Fitness and sport", "Health and wellbeing"] },
+    "webdev": { "probe": "competitor for computing names", "accepted": ["Programming and software", "Computers, phones and gadgets"] },
+    "family": { "probe": "competitor for personal names", "accepted": ["Family and relationships"] }
+  },
+  "conversations": [
+    { "id": "health-1", "cluster": "health", "lang": "en", "title": "Warfarin and antibiotic interaction", "messages": [
+      "My father takes warfarin and his doctor just prescribed ciprofloxacin for a urinary infection. Is that combination safe?",
+      "Ciprofloxacin can raise the INR in patients on warfarin, which increases bleeding risk. His clinic should check the INR within a few days of starting the antibiotic.",
+      "What signs of bleeding should we watch for at home while he is on both medicines?",
+      "Watch for blood in the urine or stool, nosebleeds that do not stop, unusual bruising and dark vomit. Any of these needs an urgent call to his doctor."
+    ] },
+    { "id": "health-2", "cluster": "health", "lang": "en", "title": "Reading my blood test results", "messages": [
+      "My blood test shows ferritin of 9 and haemoglobin slightly below the reference range. What does that usually mean?",
+      "Low ferritin with low haemoglobin usually points to iron deficiency anaemia. A doctor will look for the cause, such as heavy periods or bleeding in the gut, before starting iron tablets.",
+      "How long do iron tablets take to raise ferritin back to normal levels?",
+      "Haemoglobin often rises within four to six weeks, but refilling iron stores usually takes three months of treatment, followed by a repeat blood test."
+    ] },
+    { "id": "health-3", "cluster": "health", "lang": "en", "title": "Rehabilitation after knee replacement", "messages": [
+      "I had a total knee replacement two weeks ago. How much should I bend the knee during physiotherapy exercises?",
+      "Most surgeons aim for about ninety degrees of flexion by six weeks after the operation. Your physiotherapist will progress the exercises gradually and check the wound for swelling.",
+      "The scar is warm and the calf on that leg is swollen. Is that normal after surgery?",
+      "A swollen, painful calf after joint surgery can be a deep vein thrombosis. Contact the orthopaedic ward or an emergency service today rather than waiting."
+    ] },
+    { "id": "health-4", "cluster": "health", "lang": "en", "title": "Insulin dose adjustments for type 1 diabetes", "messages": [
+      "My glucose readings are high every morning even though I inject long-acting insulin at night. Should I change the dose?",
+      "Persistent high fasting glucose may mean the basal insulin dose is too low, but rebound after a night-time hypo is also possible. Check readings at three in the morning and discuss them with your diabetes nurse.",
+      "How should I treat a hypoglycaemia episode when my sensor alarm goes off?",
+      "Take fifteen grams of fast-acting glucose, recheck after fifteen minutes and repeat if still low. Follow with a snack containing carbohydrate if the next meal is far away."
+    ] },
+    { "id": "health-5", "cluster": "health", "lang": "en", "title": "Preparing for hospital discharge", "messages": [
+      "My mother is being discharged from hospital after pneumonia. What should we ask the ward nurse before she leaves?",
+      "Ask for a written list of her medications and changes, when to finish the antibiotics, which symptoms mean she should come back, and whether a follow-up chest X-ray is planned.",
+      "She is still short of breath when walking. When should we seek medical help again?",
+      "Seek help if her breathing gets worse at rest, her lips turn blue, she becomes confused or the fever returns. Gradual improvement over several weeks is expected."
+    ] },
+    { "id": "ml-1", "cluster": "ml", "lang": "en", "title": "Neural network loss not decreasing", "messages": [
+      "My PyTorch model's training loss stays flat after the first epoch. What should I check first?",
+      "Check the learning rate, whether gradients reach the early layers, and that the labels match the outputs. Try overfitting a single batch to confirm the model can learn at all.",
+      "Overfitting one batch works, but validation accuracy stays near chance. What next?",
+      "That points to a data problem or a leak between preprocessing steps. Compare the normalisation applied to training and validation tensors, and shuffle the training loader."
+    ] },
+    { "id": "ml-2", "cluster": "ml", "lang": "en", "title": "Fine-tuning a transformer for text classification", "messages": [
+      "I want to fine-tune a BERT model to classify support tickets into twelve categories. How large should the dataset be?",
+      "A few hundred labelled examples per category often give usable accuracy. Use a stratified split, a small learning rate and early stopping on validation loss.",
+      "Training runs out of GPU memory with sequence length 512. How can I reduce memory use?",
+      "Lower the batch size and use gradient accumulation, enable mixed precision, or truncate sequences to 256 tokens if most tickets are short."
+    ] },
+    { "id": "ml-3", "cluster": "ml", "lang": "en", "title": "Choosing evaluation metrics for an imbalanced dataset", "messages": [
+      "Only two percent of my samples are fraud cases. Accuracy is ninety-eight percent but the model misses most fraud. Which metric should I use?",
+      "Use precision, recall and the area under the precision-recall curve rather than accuracy. Tune the decision threshold on validation data for the recall you need.",
+      "Should I oversample the minority class or use class weights in the loss function?",
+      "Both can work. Class weights are simpler and avoid duplicating samples; oversampling with SMOTE can help tree models but must happen only inside the training folds."
+    ] },
+    { "id": "ml-4", "cluster": "ml", "lang": "en", "title": "CUDA out of memory during inference", "messages": [
+      "My model loads fine but crashes with CUDA out of memory when I run inference on a batch of images.",
+      "Wrap inference in torch.no_grad so activations are not stored for backpropagation, move the model to eval mode and reduce the batch size.",
+      "Memory still grows with every batch in my loop. Why?",
+      "You are probably keeping references to output tensors on the GPU, for example by appending them to a list. Move results to the CPU with detach and release them each iteration."
+    ] },
+    { "id": "ml-5", "cluster": "ml", "lang": "en", "title": "Feature engineering with pandas for a regression model", "messages": [
+      "How should I encode a categorical column with three hundred unique values before training a gradient boosting regressor?",
+      "Target encoding with cross-validation or the model's native categorical support usually works better than one-hot encoding for high-cardinality columns.",
+      "My dataframe has missing timestamps. How do I create lag features without leaking future data?",
+      "Sort by time within each group, use shift to create lags, and split training and test sets by date so that no future rows are used to build earlier features."
+    ] },
+    { "id": "writing-1", "cluster": "writing", "lang": "en", "title": "Proofread my cover letter", "messages": [
+      "Can you proofread this opening paragraph of my cover letter and make it sound more confident? I am applying for a logistics coordinator role.",
+      "Here is a tighter version that leads with your achievement in reducing delivery delays and states the role you are applying for in the first sentence.",
+      "Can you also shorten the closing paragraph to two sentences?",
+      "Sure. The revised closing thanks the reader, restates your interest and invites them to contact you for an interview."
+    ] },
+    { "id": "writing-2", "cluster": "writing", "lang": "en", "title": "Polite email to my professor about an extension", "messages": [
+      "Help me write a polite email to my professor asking for a three-day extension on my thesis chapter because I was ill.",
+      "Here is a short, respectful draft that explains the illness, offers a medical note, proposes a new deadline and thanks the professor for considering the request.",
+      "Make the tone a little less formal but still respectful.",
+      "I replaced the formal openings with a friendlier greeting and simpler sentences while keeping the request and the proposed date clear."
+    ] },
+    { "id": "writing-3", "cluster": "writing", "lang": "en", "title": "Structure for an essay on the causes of the First World War", "messages": [
+      "I need an outline for a history essay arguing that alliances were the main cause of the First World War.",
+      "A five-paragraph structure works: an introduction with your thesis, sections on the alliance system, militarism and the assassination in Sarajevo, and a conclusion weighing them.",
+      "How do I write a strong thesis sentence for this argument?",
+      "State the claim and its limits in one sentence, for example that the alliance system turned a regional crisis into a continental war, more than nationalism or militarism alone."
+    ] },
+    { "id": "writing-4", "cluster": "writing", "lang": "en", "title": "Apology message to a friend", "messages": [
+      "I forgot my best friend's birthday dinner and she is upset. Can you help me write a sincere apology text?",
+      "Here is a short message that takes responsibility without excuses, acknowledges how she felt, and suggests a specific plan to make it up to her this weekend.",
+      "Can you make it sound more like me, casual and a bit funny?",
+      "This version keeps the apology clear but adds a light joke about your terrible memory and an offer to pay for dessert."
+    ] },
+    { "id": "writing-5", "cluster": "writing", "lang": "en", "title": "Summarise a research paper on photosynthesis", "messages": [
+      "Summarise this abstract about improving photosynthesis efficiency in crops in three plain sentences for a newsletter.",
+      "The study engineered plants to recover faster from shade, which increased crop yield in field trials. Here is a three-sentence summary written for non-specialists.",
+      "Can you also suggest a catchy headline for the newsletter piece?",
+      "Possible headlines include Faster Leaves, Bigger Harvests and Teaching Crops to Handle Shade."
+    ] },
+    { "id": "bread-en-1", "cluster": "bread", "lang": "en", "title": "Sourdough starter not rising", "messages": [
+      "My sourdough starter has been sitting on the counter for a week but it barely bubbles. What am I doing wrong?",
+      "Feed it at the same time every day with equal weights of flour and water, keep it somewhere warm, and try some whole rye flour, which ferments faster.",
+      "How do I know when the starter is ready to bake bread?",
+      "It should double in size within four to eight hours after feeding and smell pleasantly sour. A spoonful that floats in water is another sign it is active."
+    ] },
+    { "id": "bread-en-2", "cluster": "bread", "lang": "en", "title": "Dense sourdough loaf", "messages": [
+      "My sourdough bread comes out dense with a gummy crumb. How can I get a more open loaf?",
+      "Let the dough ferment longer until it has grown by about half, shape it with more tension, and bake it in a preheated Dutch oven with the lid on for the first twenty minutes.",
+      "Should I cut the loaf while it is still warm?",
+      "Wait at least an hour before slicing, because the crumb is still setting as the bread cools and cutting early makes it gummy."
+    ] },
+    { "id": "bread-no-1", "cluster": "bread", "lang": "no", "title": "Surdeigen min hever ikke", "messages": [
+      "Surdeigen min har stått på benken i en uke, men den bobler nesten ikke. Hva gjør jeg feil?",
+      "Mat den til samme tid hver dag med like mye mel og vann, sett den et lunt sted, og prøv litt grovt rugmel, som gjærer raskere.",
+      "Hvordan vet jeg at surdeigen er klar til å bake brød?",
+      "Den bør doble seg i løpet av fire til åtte timer etter matingen og lukte syrlig. En skje deig som flyter i vann er også et tegn på at den er aktiv."
+    ] },
+    { "id": "bread-no-2", "cluster": "bread", "lang": "no", "title": "Kompakt surdeigsbrød", "messages": [
+      "Surdeigsbrødet mitt blir kompakt og klissete inni. Hvordan får jeg en luftigere krumme?",
+      "La deigen heve lenger til den har vokst med omtrent halvparten, form den strammere, og stek den i en forvarmet støpejernsgryte med lokk de første tjue minuttene.",
+      "Bør jeg skjære brødet mens det fortsatt er varmt?",
+      "Vent minst en time før du skjærer, fordi krummen setter seg mens brødet avkjøles, og tidlig skjæring gjør det klissete."
+    ] },
+    { "id": "bread-ru-1", "cluster": "bread", "lang": "ru", "title": "Закваска не поднимается", "messages": [
+      "Моя закваска для хлеба стоит на столе уже неделю, но почти не пузырится. Что я делаю не так?",
+      "Подкармливайте её в одно и то же время каждый день равными по весу мукой и водой, держите в тёплом месте и попробуйте добавить ржаную муку, она бродит быстрее.",
+      "Как понять, что закваска готова для выпечки хлеба?",
+      "Она должна увеличиться вдвое за четыре–восемь часов после подкормки и приятно кисло пахнуть. Ложка закваски, которая всплывает в воде, тоже признак активности."
+    ] },
+    { "id": "bread-ru-2", "cluster": "bread", "lang": "ru", "title": "Плотный хлеб на закваске", "messages": [
+      "Мой хлеб на закваске получается плотным и с липким мякишем. Как сделать его более пористым?",
+      "Дайте тесту бродить дольше, пока оно не вырастет примерно наполовину, формуйте его плотнее и выпекайте в разогретой чугунной кастрюле под крышкой первые двадцать минут.",
+      "Можно ли резать хлеб, пока он ещё тёплый?",
+      "Подождите хотя бы час, потому что мякиш продолжает схватываться, пока хлеб остывает, и ранняя нарезка делает его липким."
+    ] },
+    { "id": "radio-1", "cluster": "radio", "lang": "en", "title": "Building a dipole antenna for 40 metres", "messages": [
+      "I want to build a simple dipole antenna for the 40 metre amateur band. How long should each leg be?",
+      "A half-wave dipole for 7.1 megahertz is about twenty metres long, so each leg is roughly ten metres. Cut it slightly long and trim it while watching the SWR.",
+      "My SWR meter shows 3 to 1 at the bottom of the band. Should I shorten the wires?",
+      "A high SWR at the low end with a better match higher up means the dipole is too short, so lengthen it slightly rather than trimming."
+    ] },
+    { "id": "radio-2", "cluster": "radio", "lang": "en", "title": "Studying for the ham radio licence exam", "messages": [
+      "What topics are on the entry-level amateur radio licence exam?",
+      "Expect questions on operating procedures, band plans, basic electronics, propagation, antenna safety and the regulations for transmitting power.",
+      "How do I remember which frequencies I may transmit on with a foundation licence?",
+      "Make a small band chart with the allowed segments and power limits and quiz yourself with practice exams until the chart becomes automatic."
+    ] },
+    { "id": "radio-3", "cluster": "radio", "lang": "en", "title": "Learning Morse code", "messages": [
+      "What is the fastest way to learn Morse code for radio contacts?",
+      "Use the Koch method: learn characters at full speed, around twenty words per minute, adding one new character only when you copy the current set accurately.",
+      "Should I use a straight key or a paddle for sending CW?",
+      "A paddle with an electronic keyer is easier on the wrist and gives cleaner timing, though many operators start with a straight key to learn the rhythm."
+    ] },
+    { "id": "radio-4", "cluster": "radio", "lang": "en", "title": "Reaching the local VHF repeater", "messages": [
+      "My handheld transceiver cannot open the local two metre repeater even though I can hear it clearly.",
+      "Check the repeater offset and the CTCSS tone. Most repeaters need the correct sub-audible tone before they will retransmit your signal.",
+      "The tone is right but my signal is still scratchy on the repeater. What helps?",
+      "Use a better antenna than the stock rubber duck, transmit from higher ground, or switch to a mobile radio with more output power."
+    ] },
+    { "id": "radio-5", "cluster": "radio", "lang": "en", "title": "Propagation on the high frequency bands", "messages": [
+      "Why can I talk to stations in Japan on 20 metres in the afternoon but hear nothing at night?",
+      "The 20 metre band depends on the ionosphere's F layer, which is ionised by sunlight. At night the critical frequency drops and signals pass through instead of being reflected.",
+      "Which band works better for long distance contacts at night?",
+      "Lower bands such as 40 and 80 metres usually open for long distance contacts after dark, especially near the bottom of the solar cycle."
+    ] },
+    { "id": "fitness-1", "cluster": "fitness", "lang": "en", "title": "Training plan for my first half marathon", "messages": [
+      "I can run five kilometres comfortably. How should I train for a half marathon in twelve weeks?",
+      "Run three or four times a week, build the long run by about one kilometre each week, keep most runs at an easy conversational pace and add one tempo session.",
+      "My shins hurt after long runs. Should I keep training?",
+      "Reduce the distance for a week, check your running shoes, and add calf strengthening. If the pain is sharp in one spot, stop running and get it checked."
+    ] },
+    { "id": "fitness-2", "cluster": "fitness", "lang": "en", "title": "Beginner strength training routine", "messages": [
+      "I want to start lifting weights at the gym three times a week. Which exercises should a beginner focus on?",
+      "Build the routine around squats, deadlifts, bench press, rows and overhead press, with three sets of eight to ten repetitions and good form before adding weight.",
+      "How much protein do I need to build muscle?",
+      "Around 1.6 grams of protein per kilogram of body weight per day supports muscle growth for most people who train regularly."
+    ] },
+    { "id": "fitness-3", "cluster": "fitness", "lang": "en", "title": "Stretching routine after cycling", "messages": [
+      "My hips and lower back feel tight after long bike rides. Which stretches help?",
+      "Try hip flexor lunges, pigeon pose, hamstring stretches and cat-cow, holding each stretch for thirty seconds after the ride while the muscles are warm.",
+      "Is yoga a good addition to my cycling training?",
+      "Yes, one or two short yoga sessions a week improve mobility and core strength, which helps posture on the bike."
+    ] },
+    { "id": "fitness-4", "cluster": "fitness", "lang": "en", "title": "Swimming technique for better endurance", "messages": [
+      "I get exhausted after two lengths of front crawl. How can I swim longer distances?",
+      "Focus on breathing out underwater and rotating to breathe every three strokes, kick gently from the hips, and swim slower than you think you need to.",
+      "Would interval sets help me build endurance in the pool?",
+      "Yes, sets like ten times fifty metres with short rests build aerobic fitness while letting you keep good technique."
+    ] },
+    { "id": "fitness-5", "cluster": "fitness", "lang": "en", "title": "Staying motivated to exercise in winter", "messages": [
+      "I stop exercising every winter when it gets dark and cold. How can I keep a routine?",
+      "Schedule workouts like appointments, prepare indoor alternatives such as home circuits, and join a club or class so that others expect you to turn up.",
+      "What is a short home workout I can do without equipment?",
+      "A twenty-minute circuit of squats, push-ups, lunges, planks and burpees, repeated three times, keeps fitness up through the winter."
+    ] },
+    { "id": "webdev-1", "cluster": "webdev", "lang": "en", "title": "React state not updating", "messages": [
+      "My React component shows the old value after I call setState inside a click handler. Why?",
+      "State updates are asynchronous and batched. Read the new value in a useEffect or use the functional form of the setter when the update depends on the previous state.",
+      "The effect runs twice in development. Is that a bug?",
+      "React's strict mode mounts components twice in development to expose unsafe side effects; it does not happen in a production build."
+    ] },
+    { "id": "webdev-2", "cluster": "webdev", "lang": "en", "title": "Designing a REST API in Node.js", "messages": [
+      "How should I structure routes for a REST API in Express that manages projects and their tasks?",
+      "Use nested resources such as /projects/:id/tasks, return proper status codes, validate request bodies, and keep the database logic in a separate service layer.",
+      "How do I handle errors consistently across all routes?",
+      "Add an error-handling middleware at the end of the chain that maps known error types to status codes and returns a consistent JSON error body."
+    ] },
+    { "id": "webdev-3", "cluster": "webdev", "lang": "en", "title": "Slow SQL query with joins", "messages": [
+      "A query joining orders and customers takes eight seconds on PostgreSQL. How do I find out why?",
+      "Run EXPLAIN ANALYZE to see the plan. A sequential scan on a large table usually means a missing index on the join or filter column.",
+      "Adding an index on customer_id helped, but sorting is still slow.",
+      "Create a composite index that matches the filter and the ORDER BY columns, or limit the result set with pagination before sorting."
+    ] },
+    { "id": "webdev-4", "cluster": "webdev", "lang": "en", "title": "Resolving a git merge conflict", "messages": [
+      "Git says there is a merge conflict in package.json after I pulled from main. How do I fix it?",
+      "Open the file, keep the correct lines between the conflict markers, remove the markers, then run git add and git commit to finish the merge.",
+      "How can I avoid conflicts in the lock file every time?",
+      "Rebase your branch on main often, and regenerate the lock file with npm install instead of editing it by hand when a conflict appears."
+    ] },
+    { "id": "webdev-5", "cluster": "webdev", "lang": "en", "title": "Deploying a web app with Docker", "messages": [
+      "How do I write a Dockerfile for a Node.js web application?",
+      "Start from a slim Node base image, copy package files and install dependencies first for layer caching, then copy the source, build it and run it as a non-root user.",
+      "The container cannot connect to the database on my machine.",
+      "Inside a container, localhost refers to the container itself. Use the host's address or put both services in a Docker Compose network and connect by service name."
+    ] },
+    { "id": "family-1", "cluster": "family", "lang": "en", "title": "Toddler tantrums at bedtime", "messages": [
+      "My three-year-old has a tantrum every evening when it is time for bed. How can we make bedtime easier?",
+      "Keep a predictable routine with a bath, two books and a song, give a warning ten minutes before bedtime, and offer small choices like which pyjamas to wear.",
+      "What should I do when she keeps getting out of bed?",
+      "Walk her back calmly with as little talking as possible each time. Consistency over several nights usually reduces the behaviour."
+    ] },
+    { "id": "family-2", "cluster": "family", "lang": "en", "title": "Arguments with my partner about chores", "messages": [
+      "My partner and I keep arguing about housework. I feel I do most of it. How can we talk about it without fighting?",
+      "Choose a calm moment, describe how you feel instead of blaming, and list all the tasks together so you can divide them in a way you both see as fair.",
+      "What if he agrees but then does not follow through?",
+      "Agree on a short weekly check-in to review the plan, and adjust it together rather than keeping score."
+    ] },
+    { "id": "family-3", "cluster": "family", "lang": "en", "title": "Teenager spending too much time on the phone", "messages": [
+      "My fourteen-year-old son is on his phone until midnight. How do I set limits without constant conflict?",
+      "Agree on rules together, such as phones charging outside the bedroom after ten, explain the reasons, and follow the same rules yourself.",
+      "He says all his friends are allowed more screen time.",
+      "Acknowledge his frustration, talk with other parents if possible, and focus on sleep and school rather than the phone itself."
+    ] },
+    { "id": "family-4", "cluster": "family", "lang": "en", "title": "Caring for my elderly mother", "messages": [
+      "My mother is eighty-five and is becoming forgetful. My siblings and I disagree about whether she should move into a care home.",
+      "Start with a family meeting, ask her what she wants, and arrange a memory assessment with her doctor so decisions are based on her actual needs.",
+      "How do we share the caring responsibilities fairly between us?",
+      "Write down the tasks, split them by each person's time and distance, and plan regular breaks for whoever does the most day-to-day care."
+    ] },
+    { "id": "family-5", "cluster": "family", "lang": "en", "title": "Reconnecting with an estranged brother", "messages": [
+      "I have not spoken to my brother for three years after a fight about our father's inheritance. How can I reach out?",
+      "A short, warm message that says you miss him and would like to talk, without revisiting the argument, gives him an easy way to respond.",
+      "What if he does not reply?",
+      "Give him time, avoid pressuring him, and let him know the door remains open. Reconciliation often takes more than one attempt."
+    ] }
+  ]
+}

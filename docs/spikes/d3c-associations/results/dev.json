@@ -1,0 +1,3383 @@
+{
+ "set": "dev",
+ "grid": false,
+ "shape": {
+  "conversations": 271,
+  "sections": 345,
+  "themes": 12
+ },
+ "settings": [
+  {
+   "key": "d2",
+   "method": "d2",
+   "param": 0
+  },
+  {
+   "key": "section",
+   "method": "section",
+   "param": 0.02
+  },
+  {
+   "key": "chunks",
+   "method": "chunks",
+   "param": 0.2
+  },
+  {
+   "key": "roles",
+   "method": "roles",
+   "param": 0.05
+  },
+  {
+   "key": "content",
+   "method": "content",
+   "param": 0
+  }
+ ],
+ "summaries": {
+  "d2": {
+   "bySlice": {
+    "v2 focused": {
+     "n": 486,
+     "primary": 0.8596,
+     "precision": 0.8617,
+     "recall": 0.8596,
+     "f1": 0.8607,
+     "falseSecondary": 0,
+     "subjects": 0.9979,
+     "themes": 0.9979,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.1646,
+     "uncovered": 0.1646,
+     "unassociated": 0.0021
+    },
+    "composite focused": {
+     "n": 65,
+     "primary": 0.8627,
+     "precision": 0.8627,
+     "recall": 0.8627,
+     "f1": 0.8627,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1.0462,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2154,
+     "uncovered": 0.2154,
+     "unassociated": 0
+    },
+    "focused": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "code-centric (D3b)": {
+     "n": 6,
+     "primary": 1,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0,
+     "uncovered": 0,
+     "unassociated": 0
+    },
+    "incidental": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": 0.1667,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "minor": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.75,
+     "recall": 0.4615,
+     "f1": 0.5714,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": 0.2308,
+     "incidentalHit": null,
+     "coverageFailures": 0.5556,
+     "uncovered": 0.4444,
+     "unassociated": 0
+    },
+    "composite digression": {
+     "n": 36,
+     "primary": 0.8571,
+     "precision": 0.78,
+     "recall": 0.7091,
+     "f1": 0.7429,
+     "falseSecondary": 0.2222,
+     "subjects": 1.5833,
+     "themes": 1.6389,
+     "allFound": 0.3684,
+     "minorFound": 0.5556,
+     "incidentalHit": null,
+     "coverageFailures": 0.4722,
+     "uncovered": 0.4722,
+     "unassociated": 0
+    },
+    "simultaneous": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.6667,
+     "recall": 0.3571,
+     "f1": 0.4651,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4444,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "technical (D3a)": {
+     "n": 18,
+     "primary": 1,
+     "precision": 1,
+     "recall": 0.6,
+     "f1": 0.75,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "v2 two themes": {
+     "n": 114,
+     "primary": 0.6514,
+     "precision": 0.6514,
+     "recall": 0.3859,
+     "f1": 0.4846,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.386,
+     "uncovered": 0.3421,
+     "unassociated": 0
+    },
+    "sequential": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.6667,
+     "recall": 0.4,
+     "f1": 0.5,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "composite sequential": {
+     "n": 54,
+     "primary": 0.7925,
+     "precision": 0.6964,
+     "recall": 0.8041,
+     "f1": 0.7464,
+     "falseSecondary": 0.4259,
+     "subjects": 2.0926,
+     "themes": 2.0926,
+     "allFound": 0.5676,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4815,
+     "uncovered": 0.4259,
+     "unassociated": 0
+    },
+    "absent + code": {
+     "n": 6,
+     "primary": 0.3333,
+     "precision": 0.3333,
+     "recall": 0.3333,
+     "f1": 0.3333,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    },
+    "absent only": {
+     "n": 6,
+     "primary": null,
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    }
+   },
+   "macroF1": 0.6694,
+   "macroP": 0.7426,
+   "macroR": 0.6275,
+   "primary": 0.8077,
+   "focused": {
+    "n": 575,
+    "primary": 0.8571,
+    "precision": 0.8589,
+    "recall": 0.8571,
+    "f1": 0.858,
+    "falseSecondary": 0,
+    "subjects": 0.9983,
+    "themes": 1.0035,
+    "allFound": null,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.1722,
+    "uncovered": 0.1722,
+    "unassociated": 0.0017
+   },
+   "simultaneous": {
+    "n": 150,
+    "primary": 0.6972,
+    "precision": 0.6972,
+    "recall": 0.4091,
+    "f1": 0.5156,
+    "falseSecondary": 0,
+    "subjects": 1,
+    "themes": 1,
+    "allFound": 0,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.3867,
+    "uncovered": 0.3333,
+    "unassociated": 0
+   },
+   "d3cSimultaneous": 0,
+   "designedSimultaneous": 0,
+   "incidental": 0.1667,
+   "minor": 0.45,
+   "d3cMinor": 0.2308,
+   "shortSequential": 0,
+   "existingSequential": 0.5676,
+   "absentOnlyFalse": 0,
+   "absentCodeFound": 0.3333,
+   "ms": 533.3752
+  },
+  "section": {
+   "bySlice": {
+    "v2 focused": {
+     "n": 486,
+     "primary": 0.8596,
+     "precision": 0.8445,
+     "recall": 0.8695,
+     "f1": 0.8568,
+     "falseSecondary": 0.0185,
+     "subjects": 1.0247,
+     "themes": 1.0247,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.1646,
+     "uncovered": 0.1646,
+     "unassociated": 0.0021
+    },
+    "composite focused": {
+     "n": 65,
+     "primary": 0.8627,
+     "precision": 0.8627,
+     "recall": 0.8627,
+     "f1": 0.8627,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1.0462,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2154,
+     "uncovered": 0.2154,
+     "unassociated": 0
+    },
+    "focused": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "code-centric (D3b)": {
+     "n": 6,
+     "primary": 1,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0,
+     "uncovered": 0,
+     "unassociated": 0
+    },
+    "incidental": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": 0.1667,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "minor": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.75,
+     "recall": 0.4615,
+     "f1": 0.5714,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": 0.2308,
+     "incidentalHit": null,
+     "coverageFailures": 0.5556,
+     "uncovered": 0.4444,
+     "unassociated": 0
+    },
+    "composite digression": {
+     "n": 36,
+     "primary": 0.8571,
+     "precision": 0.7736,
+     "recall": 0.7455,
+     "f1": 0.7593,
+     "falseSecondary": 0.25,
+     "subjects": 1.6667,
+     "themes": 1.75,
+     "allFound": 0.4737,
+     "minorFound": 0.6296,
+     "incidentalHit": null,
+     "coverageFailures": 0.4722,
+     "uncovered": 0.4722,
+     "unassociated": 0
+    },
+    "simultaneous": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.75,
+     "recall": 0.5357,
+     "f1": 0.625,
+     "falseSecondary": 0,
+     "subjects": 1.2778,
+     "themes": 1.2778,
+     "allFound": 0.2308,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4444,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "technical (D3a)": {
+     "n": 18,
+     "primary": 1,
+     "precision": 1,
+     "recall": 0.6333,
+     "f1": 0.7755,
+     "falseSecondary": 0,
+     "subjects": 1.0556,
+     "themes": 1.0556,
+     "allFound": 0.0833,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "v2 two themes": {
+     "n": 114,
+     "primary": 0.6514,
+     "precision": 0.65,
+     "recall": 0.4239,
+     "f1": 0.5132,
+     "falseSecondary": 0.0351,
+     "subjects": 1.0965,
+     "themes": 1.0965,
+     "allFound": 0.0133,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.386,
+     "uncovered": 0.3421,
+     "unassociated": 0
+    },
+    "sequential": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.619,
+     "recall": 0.4333,
+     "f1": 0.5098,
+     "falseSecondary": 0.1111,
+     "subjects": 1.1667,
+     "themes": 1.1667,
+     "allFound": 0.0833,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "composite sequential": {
+     "n": 54,
+     "primary": 0.7925,
+     "precision": 0.6897,
+     "recall": 0.8247,
+     "f1": 0.7512,
+     "falseSecondary": 0.463,
+     "subjects": 2.1667,
+     "themes": 2.1667,
+     "allFound": 0.5946,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4815,
+     "uncovered": 0.4259,
+     "unassociated": 0
+    },
+    "absent + code": {
+     "n": 6,
+     "primary": 0.3333,
+     "precision": 0.25,
+     "recall": 0.3333,
+     "f1": 0.2857,
+     "falseSecondary": 0.3333,
+     "subjects": 1.3333,
+     "themes": 1.3333,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    },
+    "absent only": {
+     "n": 6,
+     "primary": null,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "falseSecondary": 0.1667,
+     "subjects": 1.1667,
+     "themes": 1.1667,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    }
+   },
+   "macroF1": 0.6842,
+   "macroP": 0.7365,
+   "macroR": 0.6545,
+   "primary": 0.8077,
+   "focused": {
+    "n": 575,
+    "primary": 0.8571,
+    "precision": 0.8443,
+    "recall": 0.8655,
+    "f1": 0.8548,
+    "falseSecondary": 0.0157,
+    "subjects": 1.0209,
+    "themes": 1.0261,
+    "allFound": null,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.1722,
+    "uncovered": 0.1722,
+    "unassociated": 0.0017
+   },
+   "simultaneous": {
+    "n": 150,
+    "primary": 0.6972,
+    "precision": 0.7044,
+    "recall": 0.4628,
+    "f1": 0.5586,
+    "falseSecondary": 0.0267,
+    "subjects": 1.1133,
+    "themes": 1.1133,
+    "allFound": 0.05,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.3867,
+    "uncovered": 0.3333,
+    "unassociated": 0
+   },
+   "d3cSimultaneous": 0.2308,
+   "designedSimultaneous": 0.16,
+   "incidental": 0.1667,
+   "minor": 0.5,
+   "d3cMinor": 0.2308,
+   "shortSequential": 0.0833,
+   "existingSequential": 0.5946,
+   "absentOnlyFalse": 0.1667,
+   "absentCodeFound": 0.3333,
+   "ms": 3.6094
+  },
+  "chunks": {
+   "bySlice": {
+    "v2 focused": {
+     "n": 486,
+     "primary": 0.8596,
+     "precision": 0.8148,
+     "recall": 0.867,
+     "f1": 0.8401,
+     "falseSecondary": 0.0494,
+     "subjects": 1.0535,
+     "themes": 1.0556,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.1646,
+     "uncovered": 0.1646,
+     "unassociated": 0.0021
+    },
+    "composite focused": {
+     "n": 65,
+     "primary": 0.8627,
+     "precision": 0.8627,
+     "recall": 0.8627,
+     "f1": 0.8627,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1.0769,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2154,
+     "uncovered": 0.2154,
+     "unassociated": 0
+    },
+    "focused": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6,
+     "recall": 0.6923,
+     "f1": 0.6429,
+     "falseSecondary": 0.1111,
+     "subjects": 1.1111,
+     "themes": 1.1111,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "code-centric (D3b)": {
+     "n": 6,
+     "primary": 1,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0,
+     "uncovered": 0,
+     "unassociated": 0
+    },
+    "incidental": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.5625,
+     "recall": 0.6923,
+     "f1": 0.6207,
+     "falseSecondary": 0.1667,
+     "subjects": 1.1667,
+     "themes": 1.1667,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": 0.2222,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "minor": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6818,
+     "recall": 0.5769,
+     "f1": 0.625,
+     "falseSecondary": 0.1667,
+     "subjects": 1.3333,
+     "themes": 1.3333,
+     "allFound": 0,
+     "minorFound": 0.4615,
+     "incidentalHit": null,
+     "coverageFailures": 0.5556,
+     "uncovered": 0.4444,
+     "unassociated": 0
+    },
+    "composite digression": {
+     "n": 36,
+     "primary": 0.8571,
+     "precision": 0.78,
+     "recall": 0.7091,
+     "f1": 0.7429,
+     "falseSecondary": 0.2222,
+     "subjects": 1.5833,
+     "themes": 1.6667,
+     "allFound": 0.3684,
+     "minorFound": 0.5556,
+     "incidentalHit": null,
+     "coverageFailures": 0.4722,
+     "uncovered": 0.4722,
+     "unassociated": 0
+    },
+    "simultaneous": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.7308,
+     "recall": 0.6786,
+     "f1": 0.7037,
+     "falseSecondary": 0.1111,
+     "subjects": 1.6111,
+     "themes": 1.6111,
+     "allFound": 0.5385,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4444,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "technical (D3a)": {
+     "n": 18,
+     "primary": 1,
+     "precision": 1,
+     "recall": 0.7667,
+     "f1": 0.8679,
+     "falseSecondary": 0,
+     "subjects": 1.2778,
+     "themes": 1.2778,
+     "allFound": 0.4167,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "v2 two themes": {
+     "n": 114,
+     "primary": 0.6514,
+     "precision": 0.6107,
+     "recall": 0.4348,
+     "f1": 0.5079,
+     "falseSecondary": 0.1053,
+     "subjects": 1.193,
+     "themes": 1.193,
+     "allFound": 0.0133,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.386,
+     "uncovered": 0.3421,
+     "unassociated": 0
+    },
+    "sequential": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.625,
+     "recall": 0.6667,
+     "f1": 0.6452,
+     "falseSecondary": 0.3333,
+     "subjects": 1.7778,
+     "themes": 1.7778,
+     "allFound": 0.6667,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "composite sequential": {
+     "n": 54,
+     "primary": 0.7925,
+     "precision": 0.7018,
+     "recall": 0.8247,
+     "f1": 0.7583,
+     "falseSecondary": 0.4259,
+     "subjects": 2.1296,
+     "themes": 2.1667,
+     "allFound": 0.6216,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4815,
+     "uncovered": 0.4259,
+     "unassociated": 0
+    },
+    "absent + code": {
+     "n": 6,
+     "primary": 0.3333,
+     "precision": 0.4545,
+     "recall": 0.8333,
+     "f1": 0.5882,
+     "falseSecondary": 0.3333,
+     "subjects": 1.8333,
+     "themes": 1.8333,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    },
+    "absent only": {
+     "n": 6,
+     "primary": null,
+     "precision": 0,
+     "recall": null,
+     "f1": null,
+     "falseSecondary": 0.5,
+     "subjects": 1.5,
+     "themes": 1.5,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    }
+   },
+   "macroF1": 0.7235,
+   "macroP": 0.725,
+   "macroR": 0.7389,
+   "primary": 0.8077,
+   "focused": {
+    "n": 575,
+    "primary": 0.8571,
+    "precision": 0.8155,
+    "recall": 0.8634,
+    "f1": 0.8388,
+    "falseSecondary": 0.0452,
+    "subjects": 1.0487,
+    "themes": 1.0591,
+    "allFound": null,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.1722,
+    "uncovered": 0.1722,
+    "unassociated": 0.0017
+   },
+   "simultaneous": {
+    "n": 150,
+    "primary": 0.6972,
+    "precision": 0.6778,
+    "recall": 0.5041,
+    "f1": 0.5782,
+    "falseSecondary": 0.0933,
+    "subjects": 1.2533,
+    "themes": 1.2533,
+    "allFound": 0.13,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.3867,
+    "uncovered": 0.3333,
+    "unassociated": 0
+   },
+   "d3cSimultaneous": 0.5385,
+   "designedSimultaneous": 0.48,
+   "incidental": 0.2222,
+   "minor": 0.525,
+   "d3cMinor": 0.4615,
+   "shortSequential": 0.6667,
+   "existingSequential": 0.6216,
+   "absentOnlyFalse": 0.5,
+   "absentCodeFound": 0.8333,
+   "ms": 42.2248
+  },
+  "roles": {
+   "bySlice": {
+    "v2 focused": {
+     "n": 486,
+     "primary": 0.8596,
+     "precision": 0.843,
+     "recall": 0.8596,
+     "f1": 0.8512,
+     "falseSecondary": 0.0185,
+     "subjects": 1.0165,
+     "themes": 1.0165,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.1646,
+     "uncovered": 0.1646,
+     "unassociated": 0.0021
+    },
+    "composite focused": {
+     "n": 65,
+     "primary": 0.8627,
+     "precision": 0.8302,
+     "recall": 0.8627,
+     "f1": 0.8462,
+     "falseSecondary": 0.0308,
+     "subjects": 1.0308,
+     "themes": 1.0769,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2154,
+     "uncovered": 0.2154,
+     "unassociated": 0
+    },
+    "focused": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "code-centric (D3b)": {
+     "n": 6,
+     "primary": 1,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0,
+     "uncovered": 0,
+     "unassociated": 0
+    },
+    "incidental": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": 0.1667,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "minor": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.75,
+     "recall": 0.4615,
+     "f1": 0.5714,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": 0.2308,
+     "incidentalHit": null,
+     "coverageFailures": 0.5556,
+     "uncovered": 0.4444,
+     "unassociated": 0
+    },
+    "composite digression": {
+     "n": 36,
+     "primary": 0.8571,
+     "precision": 0.7736,
+     "recall": 0.7455,
+     "f1": 0.7593,
+     "falseSecondary": 0.25,
+     "subjects": 1.6667,
+     "themes": 1.75,
+     "allFound": 0.4737,
+     "minorFound": 0.6296,
+     "incidentalHit": null,
+     "coverageFailures": 0.4722,
+     "uncovered": 0.4722,
+     "unassociated": 0
+    },
+    "simultaneous": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.75,
+     "recall": 0.5357,
+     "f1": 0.625,
+     "falseSecondary": 0,
+     "subjects": 1.2778,
+     "themes": 1.2778,
+     "allFound": 0.2308,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4444,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "technical (D3a)": {
+     "n": 18,
+     "primary": 1,
+     "precision": 0.8333,
+     "recall": 0.8333,
+     "f1": 0.8333,
+     "falseSecondary": 0.2778,
+     "subjects": 1.6667,
+     "themes": 1.6667,
+     "allFound": 0.5833,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "v2 two themes": {
+     "n": 114,
+     "primary": 0.6514,
+     "precision": 0.6198,
+     "recall": 0.4076,
+     "f1": 0.4918,
+     "falseSecondary": 0.0702,
+     "subjects": 1.1053,
+     "themes": 1.1053,
+     "allFound": 0.0133,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.386,
+     "uncovered": 0.3421,
+     "unassociated": 0
+    },
+    "sequential": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.7083,
+     "recall": 0.5667,
+     "f1": 0.6296,
+     "falseSecondary": 0.0556,
+     "subjects": 1.3333,
+     "themes": 1.3333,
+     "allFound": 0.4167,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "composite sequential": {
+     "n": 54,
+     "primary": 0.7925,
+     "precision": 0.6639,
+     "recall": 0.8351,
+     "f1": 0.7397,
+     "falseSecondary": 0.4815,
+     "subjects": 2.2778,
+     "themes": 2.2963,
+     "allFound": 0.5946,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4815,
+     "uncovered": 0.4259,
+     "unassociated": 0
+    },
+    "absent + code": {
+     "n": 6,
+     "primary": 0.3333,
+     "precision": 0.25,
+     "recall": 0.3333,
+     "f1": 0.2857,
+     "falseSecondary": 0.3333,
+     "subjects": 1.3333,
+     "themes": 1.3333,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    },
+    "absent only": {
+     "n": 6,
+     "primary": null,
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    }
+   },
+   "macroF1": 0.6937,
+   "macroP": 0.7236,
+   "macroR": 0.6789,
+   "primary": 0.8077,
+   "focused": {
+    "n": 575,
+    "primary": 0.8571,
+    "precision": 0.8395,
+    "recall": 0.8571,
+    "f1": 0.8482,
+    "falseSecondary": 0.0191,
+    "subjects": 1.0174,
+    "themes": 1.0226,
+    "allFound": null,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.1722,
+    "uncovered": 0.1722,
+    "unassociated": 0.0017
+   },
+   "simultaneous": {
+    "n": 150,
+    "primary": 0.6972,
+    "precision": 0.6725,
+    "recall": 0.4752,
+    "f1": 0.5569,
+    "falseSecondary": 0.0867,
+    "subjects": 1.1933,
+    "themes": 1.1933,
+    "allFound": 0.11,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.3867,
+    "uncovered": 0.3333,
+    "unassociated": 0
+   },
+   "d3cSimultaneous": 0.2308,
+   "designedSimultaneous": 0.4,
+   "incidental": 0.1667,
+   "minor": 0.5,
+   "d3cMinor": 0.2308,
+   "shortSequential": 0.4167,
+   "existingSequential": 0.5946,
+   "absentOnlyFalse": 0,
+   "absentCodeFound": 0.3333,
+   "ms": 10.3077
+  },
+  "content": {
+   "bySlice": {
+    "v2 focused": {
+     "n": 486,
+     "primary": 0.8596,
+     "precision": 0.8438,
+     "recall": 0.8645,
+     "f1": 0.854,
+     "falseSecondary": 0.0185,
+     "subjects": 1.0206,
+     "themes": 1.0206,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.1646,
+     "uncovered": 0.1646,
+     "unassociated": 0.0021
+    },
+    "composite focused": {
+     "n": 65,
+     "primary": 0.8627,
+     "precision": 0.8462,
+     "recall": 0.8627,
+     "f1": 0.8544,
+     "falseSecondary": 0.0154,
+     "subjects": 1.0154,
+     "themes": 1.0615,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2154,
+     "uncovered": 0.2154,
+     "unassociated": 0
+    },
+    "focused": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "code-centric (D3b)": {
+     "n": 6,
+     "primary": 1,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0,
+     "uncovered": 0,
+     "unassociated": 0
+    },
+    "incidental": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.6923,
+     "recall": 0.6923,
+     "f1": 0.6923,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": 0.1667,
+     "coverageFailures": 0.2778,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "minor": {
+     "n": 18,
+     "primary": 0.6923,
+     "precision": 0.75,
+     "recall": 0.4615,
+     "f1": 0.5714,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": 0,
+     "minorFound": 0.2308,
+     "incidentalHit": null,
+     "coverageFailures": 0.5556,
+     "uncovered": 0.4444,
+     "unassociated": 0
+    },
+    "composite digression": {
+     "n": 36,
+     "primary": 0.8571,
+     "precision": 0.7593,
+     "recall": 0.7455,
+     "f1": 0.7523,
+     "falseSecondary": 0.2778,
+     "subjects": 1.6944,
+     "themes": 1.7778,
+     "allFound": 0.4737,
+     "minorFound": 0.6296,
+     "incidentalHit": null,
+     "coverageFailures": 0.4722,
+     "uncovered": 0.4722,
+     "unassociated": 0
+    },
+    "simultaneous": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.75,
+     "recall": 0.5357,
+     "f1": 0.625,
+     "falseSecondary": 0,
+     "subjects": 1.2778,
+     "themes": 1.2778,
+     "allFound": 0.2308,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4444,
+     "uncovered": 0.2778,
+     "unassociated": 0
+    },
+    "technical (D3a)": {
+     "n": 18,
+     "primary": 1,
+     "precision": 0.871,
+     "recall": 0.9,
+     "f1": 0.8852,
+     "falseSecondary": 0.2222,
+     "subjects": 1.7222,
+     "themes": 1.7222,
+     "allFound": 0.75,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "v2 two themes": {
+     "n": 114,
+     "primary": 0.6514,
+     "precision": 0.6417,
+     "recall": 0.4185,
+     "f1": 0.5066,
+     "falseSecondary": 0.0439,
+     "subjects": 1.0965,
+     "themes": 1.0965,
+     "allFound": 0.0133,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.386,
+     "uncovered": 0.3421,
+     "unassociated": 0
+    },
+    "sequential": {
+     "n": 18,
+     "primary": 0.6667,
+     "precision": 0.619,
+     "recall": 0.4333,
+     "f1": 0.5098,
+     "falseSecondary": 0.1111,
+     "subjects": 1.1667,
+     "themes": 1.1667,
+     "allFound": 0.0833,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.3333,
+     "uncovered": 0.3333,
+     "unassociated": 0
+    },
+    "composite sequential": {
+     "n": 54,
+     "primary": 0.7925,
+     "precision": 0.6864,
+     "recall": 0.8351,
+     "f1": 0.7535,
+     "falseSecondary": 0.4815,
+     "subjects": 2.2037,
+     "themes": 2.2407,
+     "allFound": 0.6216,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 0.4815,
+     "uncovered": 0.4259,
+     "unassociated": 0
+    },
+    "absent + code": {
+     "n": 6,
+     "primary": 0.3333,
+     "precision": 0.3333,
+     "recall": 0.5,
+     "f1": 0.4,
+     "falseSecondary": 0.3333,
+     "subjects": 1.5,
+     "themes": 1.5,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    },
+    "absent only": {
+     "n": 6,
+     "primary": null,
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "falseSecondary": 0,
+     "subjects": 1,
+     "themes": 1,
+     "allFound": null,
+     "minorFound": null,
+     "incidentalHit": null,
+     "coverageFailures": 1,
+     "uncovered": 1,
+     "unassociated": 0
+    }
+   },
+   "macroF1": 0.6998,
+   "macroP": 0.7296,
+   "macroR": 0.6878,
+   "primary": 0.8077,
+   "focused": {
+    "n": 575,
+    "primary": 0.8571,
+    "precision": 0.8419,
+    "recall": 0.8613,
+    "f1": 0.8515,
+    "falseSecondary": 0.0174,
+    "subjects": 1.0191,
+    "themes": 1.0243,
+    "allFound": null,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.1722,
+    "uncovered": 0.1722,
+    "unassociated": 0.0017
+   },
+   "simultaneous": {
+    "n": 150,
+    "primary": 0.6972,
+    "precision": 0.6959,
+    "recall": 0.4917,
+    "f1": 0.5763,
+    "falseSecondary": 0.06,
+    "subjects": 1.1933,
+    "themes": 1.1933,
+    "allFound": 0.13,
+    "minorFound": null,
+    "incidentalHit": null,
+    "coverageFailures": 0.3867,
+    "uncovered": 0.3333,
+    "unassociated": 0
+   },
+   "d3cSimultaneous": 0.2308,
+   "designedSimultaneous": 0.48,
+   "incidental": 0.1667,
+   "minor": 0.5,
+   "d3cMinor": 0.2308,
+   "shortSequential": 0.0833,
+   "existingSequential": 0.6216,
+   "absentOnlyFalse": 0,
+   "absentCodeFound": 0.5,
+   "ms": 8.9913
+  }
+ },
+ "scenarioLabels": [
+  {
+   "id": "d3c-dev-focused-0",
+   "slice": "focused",
+   "truth": [
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-focused-1",
+   "slice": "focused",
+   "truth": [
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-focused-2",
+   "slice": "focused",
+   "truth": [
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-focused-3",
+   "slice": "focused",
+   "truth": [
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money + family",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-focused-4",
+   "slice": "focused",
+   "truth": [
+    "travel"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-focused-5",
+   "slice": "focused",
+   "truth": [
+    "home"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-0",
+   "slice": "minor",
+   "truth": [
+    "garden",
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-1",
+   "slice": "minor",
+   "truth": [
+    "food",
+    "fitness"
+   ],
+   "covered": [
+    "food",
+    "fitness"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + health",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-2",
+   "slice": "minor",
+   "truth": [
+    "fitness",
+    "money"
+   ],
+   "covered": [
+    "fitness",
+    "money"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health + money",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-minor-3",
+   "slice": "minor",
+   "truth": [
+    "money",
+    "travel"
+   ],
+   "covered": [
+    "money",
+    "travel"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-minor-4",
+   "slice": "minor",
+   "truth": [
+    "travel",
+    "home"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-minor-5",
+   "slice": "minor",
+   "truth": [
+    "home",
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-sequential-0",
+   "slice": "sequential",
+   "truth": [
+    "garden",
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "food",
+   "section": "food + health",
+   "chunks": "food + health",
+   "roles": "food",
+   "content": "food + health"
+  },
+  {
+   "id": "d3c-dev-sequential-1",
+   "slice": "sequential",
+   "truth": [
+    "food",
+    "money"
+   ],
+   "covered": [
+    "food",
+    "money"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + money",
+   "roles": "food + money",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-sequential-2",
+   "slice": "sequential",
+   "truth": [
+    "fitness",
+    "travel"
+   ],
+   "covered": [
+    "fitness",
+    "travel"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-sequential-3",
+   "slice": "sequential",
+   "truth": [
+    "money",
+    "home"
+   ],
+   "covered": [
+    "money",
+    "home"
+   ],
+   "d2": "home",
+   "section": "home + money",
+   "chunks": "home + money",
+   "roles": "home + money",
+   "content": "home + money"
+  },
+  {
+   "id": "d3c-dev-sequential-4",
+   "slice": "sequential",
+   "truth": [
+    "travel",
+    "garden"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel + food",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-sequential-5",
+   "slice": "sequential",
+   "truth": [
+    "home",
+    "food"
+   ],
+   "covered": [
+    "home",
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + home",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-0",
+   "slice": "incidental",
+   "truth": [
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-1",
+   "slice": "incidental",
+   "truth": [
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-2",
+   "slice": "incidental",
+   "truth": [
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-incidental-3",
+   "slice": "incidental",
+   "truth": [
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money + family",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-incidental-4",
+   "slice": "incidental",
+   "truth": [
+    "travel"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-incidental-5",
+   "slice": "incidental",
+   "truth": [
+    "home"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-simultaneous-0",
+   "slice": "simultaneous",
+   "truth": [
+    "fitness",
+    "code"
+   ],
+   "covered": [
+    "fitness",
+    "code"
+   ],
+   "d2": "fitness",
+   "section": "fitness",
+   "chunks": "fitness",
+   "roles": "fitness",
+   "content": "fitness"
+  },
+  {
+   "id": "d3c-dev-simultaneous-1",
+   "slice": "simultaneous",
+   "truth": [
+    "money",
+    "code"
+   ],
+   "covered": [
+    "money",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code + money",
+   "chunks": "code + money",
+   "roles": "code + money",
+   "content": "code + money"
+  },
+  {
+   "id": "d3c-dev-simultaneous-2",
+   "slice": "simultaneous",
+   "truth": [
+    "garden",
+    "tech"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-simultaneous-3",
+   "slice": "simultaneous",
+   "truth": [
+    "food",
+    "fitness"
+   ],
+   "covered": [
+    "food",
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-simultaneous-4",
+   "slice": "simultaneous",
+   "truth": [
+    "money",
+    "travel"
+   ],
+   "covered": [
+    "money",
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel + money",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-simultaneous-5",
+   "slice": "simultaneous",
+   "truth": [
+    "home",
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "food",
+   "section": "food + money",
+   "chunks": "food + money",
+   "roles": "food + money",
+   "content": "food + money"
+  },
+  {
+   "id": "d3c-dev-absent-0",
+   "slice": "absent only",
+   "truth": [
+    "astronomy"
+   ],
+   "covered": [],
+   "d2": "oneoff:entanglement",
+   "section": "oneoff:entanglement",
+   "chunks": "oneoff:entanglement",
+   "roles": "oneoff:entanglement",
+   "content": "oneoff:entanglement"
+  },
+  {
+   "id": "d3c-dev-absent-1",
+   "slice": "absent only",
+   "truth": [
+    "beekeeping"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food + family",
+   "chunks": "food + family",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-absent-2",
+   "slice": "absent + code",
+   "truth": [
+    "astronomy",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "oneoff:entanglement",
+   "section": "oneoff:entanglement",
+   "chunks": "oneoff:entanglement + code",
+   "roles": "oneoff:entanglement",
+   "content": "oneoff:entanglement"
+  },
+  {
+   "id": "d3c-dev-absent-3",
+   "slice": "absent + code",
+   "truth": [
+    "beekeeping",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code + oneoff:entanglement",
+   "chunks": "code + oneoff:entanglement",
+   "roles": "code + oneoff:entanglement",
+   "content": "code + oneoff:entanglement"
+  },
+  {
+   "id": "dev-technical-garden-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "garden",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code + food",
+   "content": "code + food"
+  },
+  {
+   "id": "dev-technical-food-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "food",
+    "code"
+   ],
+   "covered": [
+    "food",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code + food",
+   "roles": "code + food",
+   "content": "code + food"
+  },
+  {
+   "id": "dev-technical-fitness-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "fitness",
+    "code"
+   ],
+   "covered": [
+    "fitness",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code + health",
+   "content": "code + health"
+  },
+  {
+   "id": "dev-technical-money-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "money",
+    "code"
+   ],
+   "covered": [
+    "money",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code + money",
+   "chunks": "code + money",
+   "roles": "code + money",
+   "content": "code + money"
+  },
+  {
+   "id": "dev-technical-travel-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "travel",
+    "code"
+   ],
+   "covered": [
+    "travel",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code + travel",
+   "content": "code + travel"
+  },
+  {
+   "id": "dev-technical-home-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "home",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code + food",
+   "content": "code"
+  },
+  {
+   "id": "dev-codecentric-code-1",
+   "slice": "code-centric (D3b)",
+   "truth": [
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "dev-codecentric-code-4",
+   "slice": "code-centric (D3b)",
+   "truth": [
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "d3c-dev-focused-0",
+   "slice": "focused",
+   "truth": [
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-focused-1",
+   "slice": "focused",
+   "truth": [
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-focused-2",
+   "slice": "focused",
+   "truth": [
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-focused-3",
+   "slice": "focused",
+   "truth": [
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money + home",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-focused-4",
+   "slice": "focused",
+   "truth": [
+    "travel"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-focused-5",
+   "slice": "focused",
+   "truth": [
+    "home"
+   ],
+   "covered": [
+    "home"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-0",
+   "slice": "minor",
+   "truth": [
+    "garden",
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-1",
+   "slice": "minor",
+   "truth": [
+    "food",
+    "fitness"
+   ],
+   "covered": [
+    "food",
+    "fitness"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + health",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-2",
+   "slice": "minor",
+   "truth": [
+    "fitness",
+    "money"
+   ],
+   "covered": [
+    "fitness",
+    "money"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health + money",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-minor-3",
+   "slice": "minor",
+   "truth": [
+    "money",
+    "travel"
+   ],
+   "covered": [
+    "money",
+    "travel"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-minor-4",
+   "slice": "minor",
+   "truth": [
+    "travel",
+    "home"
+   ],
+   "covered": [
+    "travel",
+    "home"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-minor-5",
+   "slice": "minor",
+   "truth": [
+    "home",
+    "garden"
+   ],
+   "covered": [
+    "home"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-sequential-0",
+   "slice": "sequential",
+   "truth": [
+    "garden",
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + health",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-sequential-1",
+   "slice": "sequential",
+   "truth": [
+    "food",
+    "money"
+   ],
+   "covered": [
+    "food",
+    "money"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + money",
+   "roles": "food + money",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-sequential-2",
+   "slice": "sequential",
+   "truth": [
+    "fitness",
+    "travel"
+   ],
+   "covered": [
+    "fitness",
+    "travel"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-sequential-3",
+   "slice": "sequential",
+   "truth": [
+    "money",
+    "home"
+   ],
+   "covered": [
+    "money",
+    "home"
+   ],
+   "d2": "home",
+   "section": "home",
+   "chunks": "home + money",
+   "roles": "home + money",
+   "content": "home"
+  },
+  {
+   "id": "d3c-dev-sequential-4",
+   "slice": "sequential",
+   "truth": [
+    "travel",
+    "garden"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel + food",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-sequential-5",
+   "slice": "sequential",
+   "truth": [
+    "home",
+    "food"
+   ],
+   "covered": [
+    "home",
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + home",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-0",
+   "slice": "incidental",
+   "truth": [
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-1",
+   "slice": "incidental",
+   "truth": [
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-2",
+   "slice": "incidental",
+   "truth": [
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-incidental-3",
+   "slice": "incidental",
+   "truth": [
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money + home",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-incidental-4",
+   "slice": "incidental",
+   "truth": [
+    "travel"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-incidental-5",
+   "slice": "incidental",
+   "truth": [
+    "home"
+   ],
+   "covered": [
+    "home"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-simultaneous-0",
+   "slice": "simultaneous",
+   "truth": [
+    "fitness",
+    "code"
+   ],
+   "covered": [
+    "fitness",
+    "code"
+   ],
+   "d2": "fitness",
+   "section": "fitness",
+   "chunks": "fitness",
+   "roles": "fitness",
+   "content": "fitness"
+  },
+  {
+   "id": "d3c-dev-simultaneous-1",
+   "slice": "simultaneous",
+   "truth": [
+    "money",
+    "code"
+   ],
+   "covered": [
+    "money",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code + money",
+   "chunks": "code + money",
+   "roles": "code + money",
+   "content": "code + money"
+  },
+  {
+   "id": "d3c-dev-simultaneous-2",
+   "slice": "simultaneous",
+   "truth": [
+    "garden",
+    "tech"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + oneoff:entanglement",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-simultaneous-3",
+   "slice": "simultaneous",
+   "truth": [
+    "food",
+    "fitness"
+   ],
+   "covered": [
+    "food",
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-simultaneous-4",
+   "slice": "simultaneous",
+   "truth": [
+    "money",
+    "travel"
+   ],
+   "covered": [
+    "money",
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel + money",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-simultaneous-5",
+   "slice": "simultaneous",
+   "truth": [
+    "home",
+    "money"
+   ],
+   "covered": [
+    "home",
+    "money"
+   ],
+   "d2": "home",
+   "section": "home",
+   "chunks": "home + money",
+   "roles": "home",
+   "content": "home"
+  },
+  {
+   "id": "d3c-dev-absent-0",
+   "slice": "absent only",
+   "truth": [
+    "astronomy"
+   ],
+   "covered": [],
+   "d2": "oneoff:gps",
+   "section": "oneoff:gps",
+   "chunks": "oneoff:gps",
+   "roles": "oneoff:gps",
+   "content": "oneoff:gps"
+  },
+  {
+   "id": "d3c-dev-absent-1",
+   "slice": "absent only",
+   "truth": [
+    "beekeeping"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + family",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-absent-2",
+   "slice": "absent + code",
+   "truth": [
+    "astronomy",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "oneoff:gps",
+   "section": "oneoff:gps",
+   "chunks": "oneoff:gps + code",
+   "roles": "oneoff:gps",
+   "content": "oneoff:gps + code"
+  },
+  {
+   "id": "d3c-dev-absent-3",
+   "slice": "absent + code",
+   "truth": [
+    "beekeeping",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code + oneoff:gps",
+   "chunks": "code + oneoff:gps",
+   "roles": "code + oneoff:gps",
+   "content": "code + oneoff:gps"
+  },
+  {
+   "id": "dev-technical-garden-0",
+   "slice": "technical (D3a)",
+   "truth": [
+    "garden",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code + food"
+  },
+  {
+   "id": "dev-technical-food-0",
+   "slice": "technical (D3a)",
+   "truth": [
+    "food",
+    "code"
+   ],
+   "covered": [
+    "food",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code + food"
+  },
+  {
+   "id": "dev-technical-fitness-0",
+   "slice": "technical (D3a)",
+   "truth": [
+    "fitness",
+    "code"
+   ],
+   "covered": [
+    "fitness",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "dev-technical-money-0",
+   "slice": "technical (D3a)",
+   "truth": [
+    "money",
+    "code"
+   ],
+   "covered": [
+    "money",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code + money",
+   "roles": "code + money",
+   "content": "code + money"
+  },
+  {
+   "id": "dev-technical-travel-0",
+   "slice": "technical (D3a)",
+   "truth": [
+    "travel",
+    "code"
+   ],
+   "covered": [
+    "travel",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code + travel"
+  },
+  {
+   "id": "dev-technical-home-0",
+   "slice": "technical (D3a)",
+   "truth": [
+    "home",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "dev-codecentric-code-2",
+   "slice": "code-centric (D3b)",
+   "truth": [
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "dev-codecentric-code-5",
+   "slice": "code-centric (D3b)",
+   "truth": [
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "d3c-dev-focused-0",
+   "slice": "focused",
+   "truth": [
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-focused-1",
+   "slice": "focused",
+   "truth": [
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-focused-2",
+   "slice": "focused",
+   "truth": [
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-focused-3",
+   "slice": "focused",
+   "truth": [
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-focused-4",
+   "slice": "focused",
+   "truth": [
+    "travel"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-focused-5",
+   "slice": "focused",
+   "truth": [
+    "home"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-0",
+   "slice": "minor",
+   "truth": [
+    "garden",
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-1",
+   "slice": "minor",
+   "truth": [
+    "food",
+    "fitness"
+   ],
+   "covered": [
+    "food",
+    "fitness"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + health",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-minor-2",
+   "slice": "minor",
+   "truth": [
+    "fitness",
+    "money"
+   ],
+   "covered": [
+    "fitness",
+    "money"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health + money",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-minor-3",
+   "slice": "minor",
+   "truth": [
+    "money",
+    "travel"
+   ],
+   "covered": [
+    "money",
+    "travel"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-minor-4",
+   "slice": "minor",
+   "truth": [
+    "travel",
+    "home"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-minor-5",
+   "slice": "minor",
+   "truth": [
+    "home",
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-sequential-0",
+   "slice": "sequential",
+   "truth": [
+    "garden",
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "food",
+   "section": "food + health",
+   "chunks": "food + health",
+   "roles": "food + health",
+   "content": "food + health"
+  },
+  {
+   "id": "d3c-dev-sequential-1",
+   "slice": "sequential",
+   "truth": [
+    "food",
+    "money"
+   ],
+   "covered": [
+    "food",
+    "money"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + money",
+   "roles": "food + money",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-sequential-2",
+   "slice": "sequential",
+   "truth": [
+    "fitness",
+    "travel"
+   ],
+   "covered": [
+    "fitness",
+    "travel"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-sequential-3",
+   "slice": "sequential",
+   "truth": [
+    "money",
+    "home"
+   ],
+   "covered": [
+    "money",
+    "home"
+   ],
+   "d2": "home",
+   "section": "home",
+   "chunks": "home + money",
+   "roles": "home",
+   "content": "home"
+  },
+  {
+   "id": "d3c-dev-sequential-4",
+   "slice": "sequential",
+   "truth": [
+    "travel",
+    "garden"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel + food",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-sequential-5",
+   "slice": "sequential",
+   "truth": [
+    "home",
+    "food"
+   ],
+   "covered": [
+    "home",
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-0",
+   "slice": "incidental",
+   "truth": [
+    "garden"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-1",
+   "slice": "incidental",
+   "truth": [
+    "food"
+   ],
+   "covered": [
+    "food"
+   ],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-incidental-2",
+   "slice": "incidental",
+   "truth": [
+    "fitness"
+   ],
+   "covered": [
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-incidental-3",
+   "slice": "incidental",
+   "truth": [
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "money",
+   "section": "money",
+   "chunks": "money + family",
+   "roles": "money",
+   "content": "money"
+  },
+  {
+   "id": "d3c-dev-incidental-4",
+   "slice": "incidental",
+   "truth": [
+    "travel"
+   ],
+   "covered": [
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-incidental-5",
+   "slice": "incidental",
+   "truth": [
+    "home"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-simultaneous-0",
+   "slice": "simultaneous",
+   "truth": [
+    "fitness",
+    "code"
+   ],
+   "covered": [
+    "fitness",
+    "code"
+   ],
+   "d2": "fitness",
+   "section": "fitness",
+   "chunks": "fitness",
+   "roles": "fitness",
+   "content": "fitness"
+  },
+  {
+   "id": "d3c-dev-simultaneous-1",
+   "slice": "simultaneous",
+   "truth": [
+    "money",
+    "code"
+   ],
+   "covered": [
+    "money",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code + money",
+   "chunks": "code + money",
+   "roles": "code + money",
+   "content": "code + money"
+  },
+  {
+   "id": "d3c-dev-simultaneous-2",
+   "slice": "simultaneous",
+   "truth": [
+    "garden",
+    "tech"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + code",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-simultaneous-3",
+   "slice": "simultaneous",
+   "truth": [
+    "food",
+    "fitness"
+   ],
+   "covered": [
+    "food",
+    "fitness"
+   ],
+   "d2": "health",
+   "section": "health",
+   "chunks": "health",
+   "roles": "health",
+   "content": "health"
+  },
+  {
+   "id": "d3c-dev-simultaneous-4",
+   "slice": "simultaneous",
+   "truth": [
+    "money",
+    "travel"
+   ],
+   "covered": [
+    "money",
+    "travel"
+   ],
+   "d2": "travel",
+   "section": "travel",
+   "chunks": "travel + money",
+   "roles": "travel",
+   "content": "travel"
+  },
+  {
+   "id": "d3c-dev-simultaneous-5",
+   "slice": "simultaneous",
+   "truth": [
+    "home",
+    "money"
+   ],
+   "covered": [
+    "money"
+   ],
+   "d2": "food",
+   "section": "food + money",
+   "chunks": "food + money",
+   "roles": "food + money",
+   "content": "food + money"
+  },
+  {
+   "id": "d3c-dev-absent-0",
+   "slice": "absent only",
+   "truth": [
+    "astronomy"
+   ],
+   "covered": [],
+   "d2": "oneoff:gps",
+   "section": "oneoff:gps",
+   "chunks": "oneoff:gps",
+   "roles": "oneoff:gps",
+   "content": "oneoff:gps"
+  },
+  {
+   "id": "d3c-dev-absent-1",
+   "slice": "absent only",
+   "truth": [
+    "beekeeping"
+   ],
+   "covered": [],
+   "d2": "food",
+   "section": "food",
+   "chunks": "food + family",
+   "roles": "food",
+   "content": "food"
+  },
+  {
+   "id": "d3c-dev-absent-2",
+   "slice": "absent + code",
+   "truth": [
+    "astronomy",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "oneoff:gps",
+   "section": "oneoff:gps",
+   "chunks": "oneoff:gps + code",
+   "roles": "oneoff:gps",
+   "content": "oneoff:gps"
+  },
+  {
+   "id": "d3c-dev-absent-3",
+   "slice": "absent + code",
+   "truth": [
+    "beekeeping",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "oneoff:gps",
+   "section": "oneoff:gps",
+   "chunks": "oneoff:gps",
+   "roles": "oneoff:gps",
+   "content": "oneoff:gps"
+  },
+  {
+   "id": "dev-technical-garden-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "garden",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code + food",
+   "content": "code + food"
+  },
+  {
+   "id": "dev-technical-food-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "food",
+    "code"
+   ],
+   "covered": [
+    "food",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code + food",
+   "roles": "code + food",
+   "content": "code + food"
+  },
+  {
+   "id": "dev-technical-fitness-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "fitness",
+    "code"
+   ],
+   "covered": [
+    "fitness",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "dev-technical-money-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "money",
+    "code"
+   ],
+   "covered": [
+    "money",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code + money",
+   "roles": "code + money",
+   "content": "code + money"
+  },
+  {
+   "id": "dev-technical-travel-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "travel",
+    "code"
+   ],
+   "covered": [
+    "travel",
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code + travel",
+   "content": "code + travel"
+  },
+  {
+   "id": "dev-technical-home-1",
+   "slice": "technical (D3a)",
+   "truth": [
+    "home",
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code + food",
+   "content": "code"
+  },
+  {
+   "id": "dev-codecentric-code-0",
+   "slice": "code-centric (D3b)",
+   "truth": [
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  },
+  {
+   "id": "dev-codecentric-code-3",
+   "slice": "code-centric (D3b)",
+   "truth": [
+    "code"
+   ],
+   "covered": [
+    "code"
+   ],
+   "d2": "code",
+   "section": "code",
+   "chunks": "code",
+   "roles": "code",
+   "content": "code"
+  }
+ ]
+}

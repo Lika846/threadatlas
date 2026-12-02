@@ -1,0 +1,392 @@
+{
+  "about": "D4.1d.1 independent naming evaluation. Synthetic, hand-written for this purpose. Accepted labels were fixed before the first run, after the improved rule and its thresholds were frozen (theme-labels.ts blob 6d894a7). `cluster`: the fixed-membership probe a conversation belongs to; `subject`: what it is about (default: its cluster), used to judge map themes; `parts`: a long conversation's consecutive subjects.",
+  "clusters": {
+    "veg-garden": { "probe": "coherent; shares its broad name with houseplants", "accepted": ["Gardening and plants"], "qualifiers": ["Vegetable garden"] },
+    "houseplants": { "probe": "coherent; shares its broad name with veg-garden", "accepted": ["Gardening and plants"], "qualifiers": ["Houseplants"] },
+    "dogs": { "probe": "coherent; shares its broad name with cats; one Norwegian conversation", "accepted": ["Pets and animals"], "qualifiers": ["Dogs"] },
+    "cats": { "probe": "coherent; shares its broad name with dogs; one Russian conversation", "accepted": ["Pets and animals"], "qualifiers": ["Cats"] },
+    "taxes": { "probe": "multilingual (English and Norwegian)", "accepted": ["Money and personal finance", "Paperwork, law and bureaucracy"], "qualifiers": ["Taxes"] },
+    "cycling": { "probe": "multilingual (English, Norwegian, Russian)", "accepted": ["Fitness and sport", "Cars and transport"], "qualifiers": ["Cycling and bikes"] },
+    "watch-repair": { "probe": "coherent specialised subject missing from the vocabulary", "accepted": [], "expect": "unmatched" },
+    "beekeeping": { "probe": "coherent specialised subject missing from the vocabulary", "accepted": [], "expect": "unmatched" },
+    "pests": { "probe": "a broad name fits (home), no specific name does", "accepted": ["Home and housing"], "noQualifier": true },
+    "appliances": { "probe": "a broad name fits (buying appliances), no specific name does", "accepted": ["Shopping and products", "Home and housing"], "noQualifier": true },
+    "mixed-two": { "probe": "heterogeneous: three cooking and three car conversations", "accepted": [], "expect": "mixed", "subjects": ["Food and cooking", "Cars and transport"] },
+    "mixed-many": { "probe": "heterogeneous: five unrelated single conversations", "accepted": [], "expect": "mixed", "subjects": ["Events and celebrations", "Writing and creativity", "Family and relationships", "Health and wellbeing", "Fitness and sport", "Paperwork, law and bureaucracy", "Programming and software", "Work and career"] },
+    "cooking": { "probe": "subject of mixed-two conversations", "accepted": ["Food and cooking"], "qualifiers": ["Dinner recipes and meal planning"] },
+    "cars": { "probe": "subject of mixed-two conversations", "accepted": ["Cars and transport"], "qualifiers": ["Cars and driving"] },
+    "toast": { "probe": "subject of a mixed-many conversation", "accepted": ["Events and celebrations", "Writing and creativity", "Family and relationships"], "qualifiers": ["Speeches and toasts", "Weddings"] },
+    "knee": { "probe": "subject of a mixed-many conversation", "accepted": ["Health and wellbeing", "Fitness and sport"], "qualifiers": ["Pain and injuries", "Running and races"] },
+    "visa": { "probe": "subject of a mixed-many conversation", "accepted": ["Paperwork, law and bureaucracy"], "qualifiers": ["Residence permits and visas"] },
+    "python": { "probe": "subject of a mixed-many conversation", "accepted": ["Programming and software"], "qualifiers": ["Python and data analysis"] },
+    "salary": { "probe": "subject of a mixed-many conversation", "accepted": ["Work and career"], "qualifiers": ["Salary negotiation", "Job applications and CVs"] }
+  },
+  "conversations": [
+    { "id": "vg-1", "cluster": "veg-garden", "lang": "en", "title": "Tomato leaves turning yellow", "messages": [
+      "The lower leaves on my tomato plants are turning yellow with brown spots, starting from the bottom of the plant. What is causing it?",
+      "That pattern often points to early blight, a fungal disease. Remove the affected leaves, water at the base rather than over the foliage, and mulch to stop soil splashing up.",
+      "Should I spray something, or will removing leaves be enough this late in the season?",
+      "Removing leaves and improving airflow is usually enough late in the season. Next year rotate the bed and choose resistant varieties."] },
+    { "id": "vg-2", "cluster": "veg-garden", "lang": "en", "title": "When to plant garlic", "messages": [
+      "When should I plant garlic cloves in a cold climate, and how deep do they go?",
+      "Plant in autumn, a few weeks before the ground freezes, about five centimetres deep with the pointed end up and fifteen centimetres apart.",
+      "Do I need to cover the garlic bed over winter?",
+      "A layer of straw mulch protects the cloves from freeze and thaw cycles. Pull it back in spring when the shoots appear."] },
+    { "id": "vg-3", "cluster": "veg-garden", "lang": "en", "title": "Raised bed for carrots and onions", "messages": [
+      "I am building a raised bed for carrots, onions and lettuce. What soil mix should I fill it with?",
+      "Use a mix of topsoil and compost, roughly two to one, and keep it free of stones so the carrots grow straight.",
+      "Can carrots and onions share the same bed?",
+      "Yes, they are good companions; the onion smell can confuse carrot flies. Sow them in alternating rows."] },
+    { "id": "vg-4", "cluster": "veg-garden", "lang": "en", "title": "Courgettes not setting fruit", "messages": [
+      "My courgette plants have lots of flowers but the small fruits shrivel and rot before they grow. Why does this happen?",
+      "That is usually poor pollination. When few bees visit, the female flowers are not fertilised.",
+      "Can I pollinate the courgette flowers by hand?",
+      "Yes. In the morning, pick a male flower, remove its petals and brush the pollen onto the centre of the female flowers."] },
+
+    { "id": "hp-1", "cluster": "houseplants", "lang": "en", "title": "Monstera leaves without splits", "messages": [
+      "My monstera's new leaves come out small and without any splits. Is the plant unhappy?",
+      "Usually it needs more light. Move it closer to a bright window, out of direct midday sun, and give it a moss pole to climb.",
+      "How often should I water it indoors?",
+      "Water when the top few centimetres of the potting mix are dry, roughly once a week in summer and less in winter."] },
+    { "id": "hp-2", "cluster": "houseplants", "lang": "en", "title": "Fungus gnats in my potted plants", "messages": [
+      "Tiny black flies keep coming out of the soil of my indoor pots. How do I get rid of them?",
+      "Those are fungus gnats, which breed in damp potting mix. Let the top layer dry out between waterings and use yellow sticky traps.",
+      "Will the gnats harm my plants?",
+      "The larvae can damage seedling roots, but mature houseplants usually tolerate them once the soil is kept drier."] },
+    { "id": "hp-3", "cluster": "houseplants", "lang": "en", "title": "Repotting a root-bound peace lily", "messages": [
+      "Roots are coming out of the drainage holes of my peace lily. Should I repot it now?",
+      "Yes, move it to a pot only a few centimetres wider, loosen the root ball gently and use fresh indoor potting mix.",
+      "It drooped badly after repotting. Did I kill it?",
+      "Drooping after repotting is common transplant shock. Keep it out of direct sun and water normally; it should recover within a week."] },
+    { "id": "hp-4", "cluster": "houseplants", "lang": "en", "title": "Succulents stretching on the windowsill", "messages": [
+      "My succulents on the windowsill are growing tall and leaning, with gaps between the leaves.",
+      "That is etiolation from too little light. Give them the sunniest window you have or a small grow light.",
+      "Can I fix the stretched succulents?",
+      "You can cut the top off, let it dry for a few days and replant it as a new cutting."] },
+
+    { "id": "dg-1", "cluster": "dogs", "lang": "en", "title": "Puppy biting during play", "messages": [
+      "Our ten week old puppy bites our hands and ankles constantly when we play. How do we stop it?",
+      "Redirect the biting onto a chew toy every time, and pause play briefly when teeth touch skin so he learns that biting ends the fun.",
+      "He also nips the children. Should they do the same?",
+      "Yes, have the children stand still and turn away, then reward calm behaviour with the toy."] },
+    { "id": "dg-2", "cluster": "dogs", "lang": "en", "title": "Dog pulling on the lead", "messages": [
+      "My labrador pulls so hard on the lead during walks that my arm hurts. What training works?",
+      "Stop walking whenever the lead goes tight and only move forward when it is slack. Reward him for walking beside you.",
+      "Would a harness help with the pulling?",
+      "A front-clip harness reduces pulling while you train, but the training itself is what changes the habit."] },
+    { "id": "dg-3", "cluster": "dogs", "lang": "en", "title": "Dog scared of fireworks", "messages": [
+      "Every New Year my dog shakes and hides under the bed because of fireworks. How can I help him?",
+      "Create a quiet den with blankets, close the curtains, play background noise and stay calm yourself. Ask your vet about anxiety medication for the worst nights.",
+      "Is it fine to comfort him when he is scared?",
+      "Yes, comforting a frightened dog does not reinforce the fear."] },
+    { "id": "dg-4", "cluster": "dogs", "lang": "no", "title": "Hunden spiser for fort", "messages": [
+      "Hunden min sluker maten på noen sekunder og kaster av og til opp etterpå. Hva kan jeg gjøre?",
+      "Prøv en saktefôringsskål eller en aktivitetsmatte, og del dagsrasjonen i flere små måltider.",
+      "Er det farlig for en stor hund å spise så fort?",
+      "Hos store hunder øker det risikoen for magedreining, så det er lurt å bremse tempoet og unngå hard trening rett etter måltidet."] },
+
+    { "id": "ct-1", "cluster": "cats", "lang": "en", "title": "Cat peeing outside the litter box", "messages": [
+      "My cat has started peeing on the bath mat instead of the litter box. What could be wrong?",
+      "First rule out a urinary infection with a vet visit. Then check that the box is clean, in a quiet spot, and that you have not changed the litter.",
+      "The vet found nothing. What should I try next?",
+      "Add a second litter box, try unscented litter and clean the bath mat with an enzyme cleaner."] },
+    { "id": "ct-2", "cluster": "cats", "lang": "en", "title": "Introducing a new kitten to my older cat", "messages": [
+      "I am bringing home a kitten and my older cat is very territorial. How should I introduce them?",
+      "Keep the kitten in a separate room for a week, swap their bedding so they learn each other's scent, then let them meet briefly through a gate.",
+      "The older cat hisses at the door. Is that normal?",
+      "Hissing is normal at first. Go slowly and feed them on either side of the door."] },
+    { "id": "ct-3", "cluster": "cats", "lang": "en", "title": "Cat scratching the sofa", "messages": [
+      "My cat keeps scratching the arms of our new sofa. How do I make her stop?",
+      "Put a tall, sturdy scratching post right next to the sofa and reward her for using it. Cover the sofa arms with double sided tape for a while.",
+      "Should I trim her claws as well?",
+      "Regular claw trimming helps reduce damage, and most cats accept it with treats."] },
+    { "id": "ct-4", "cluster": "cats", "lang": "ru", "title": "Кошка не ест сухой корм", "messages": [
+      "Моя кошка перестала есть сухой корм и ест только влажный. Это нормально?",
+      "Если она в остальном активна, это может быть просто предпочтение. Но если аппетит пропал полностью дольше суток, покажите её ветеринару.",
+      "Можно ли кормить кошку только влажным кормом?",
+      "Да, полноценный влажный корм подходит кошкам и помогает им получать больше воды."] },
+
+    { "id": "tx-1", "cluster": "taxes", "lang": "en", "title": "Deducting home office expenses", "messages": [
+      "I work from home two days a week as an employee. Can I deduct part of my rent on my tax return?",
+      "It depends on your country's rules; many only allow home office deductions for the self-employed. Check your tax authority's guidance on employee expenses.",
+      "What records should I keep in case I can claim it?",
+      "Keep your rent receipts, utility bills and a note of the room's floor area and the days you worked there."] },
+    { "id": "tx-2", "cluster": "taxes", "lang": "en", "title": "Paying tax on freelance income", "messages": [
+      "I earned some freelance income on top of my salary this year. How do I pay income tax on it?",
+      "Declare it on your annual tax return as self-employment income, minus allowable expenses, and set aside about a quarter of it for the tax bill.",
+      "Do I have to pay the tax in advance?",
+      "Some tax authorities require advance payments once your side income passes a threshold."] },
+    { "id": "tx-3", "cluster": "taxes", "lang": "en", "title": "Tax return deadline missed", "messages": [
+      "I missed the deadline for filing my tax return by two weeks. What happens now?",
+      "File it as soon as possible. Most tax authorities charge a late filing penalty and interest on any unpaid tax.",
+      "Can I ask them to cancel the late filing penalty?",
+      "You can appeal if you had a reasonable excuse, such as illness."] },
+    { "id": "tx-4", "cluster": "taxes", "lang": "no", "title": "Skattemeldingen og rentefradrag", "messages": [
+      "Jeg har boliglån sammen med samboeren min. Hvordan fordeler vi rentefradraget i skattemeldingen?",
+      "Dere kan fordele gjeldsrentene fritt mellom dere i skattemeldingen, så lenge summen stemmer med det banken har rapportert.",
+      "Lønner det seg å legge alt på den som tjener mest?",
+      "Fradraget gir samme skattesats for begge, så fordelingen påvirker sjelden den totale skatten."] },
+    { "id": "tx-5", "cluster": "taxes", "lang": "no", "title": "Restskatt etter skatteoppgjøret", "messages": [
+      "Jeg fikk restskatt i år fordi skattekortet mitt var feil. Når må jeg betale den?",
+      "Restskatt betales i to terminer etter skatteoppgjøret. Datoene står i oppgjøret fra Skatteetaten.",
+      "Hvordan unngår jeg restskatt neste år?",
+      "Endre skattekortet ditt med riktig inntekt og fradrag så snart noe endrer seg."] },
+
+    { "id": "cy-1", "cluster": "cycling", "lang": "en", "title": "Bike chain keeps slipping", "messages": [
+      "The chain on my bike slips when I pedal hard in the smaller gears. How do I fix it?",
+      "A worn chain or cassette is the usual cause. Measure the chain stretch with a chain checker and replace the chain if it is worn.",
+      "Can I adjust the bike gears myself?",
+      "Yes, turn the barrel adjuster on the rear derailleur a quarter turn at a time until the shifting is clean."] },
+    { "id": "cy-2", "cluster": "cycling", "lang": "en", "title": "Cycling to work in winter", "messages": [
+      "I want to keep cycling to work through the winter. What do I need for snow and ice?",
+      "Fit studded tyres, use bright front and rear lights, and wear windproof gloves and layers.",
+      "How do I stop the bike rusting from road salt?",
+      "Rinse the bike with water after salty rides and oil the chain more often."] },
+    { "id": "cy-3", "cluster": "cycling", "lang": "no", "title": "Punktering på sykkelen", "messages": [
+      "Jeg får stadig punktering på bakhjulet på sykkelen. Hva kan være grunnen?",
+      "Sjekk dekket for små glassbiter eller tråder, og om felgbåndet dekker eikehullene.",
+      "Bør jeg bytte til slangeløse dekk på sykkelen?",
+      "Slangeløse dekk med tetningsvæske tetter små hull av seg selv og gir færre punkteringer."] },
+    { "id": "cy-4", "cluster": "cycling", "lang": "no", "title": "Riktig sykkelstørrelse", "messages": [
+      "Jeg skal kjøpe ny landeveissykkel. Hvordan finner jeg riktig rammestørrelse?",
+      "Mål skrittlengden din og bruk produsentens størrelsestabell. Prøvesykle helst før du kjøper.",
+      "Hvor høyt skal setet på sykkelen stå?",
+      "Med hælen på pedalen i nederste stilling skal benet være nesten strakt."] },
+    { "id": "cy-5", "cluster": "cycling", "lang": "ru", "title": "Скрипит каретка велосипеда", "messages": [
+      "У моего велосипеда скрипит каретка при каждом нажатии на педаль. Что делать?",
+      "Снимите шатуны, очистите и смажьте резьбу каретки, затем затяните её с нужным усилием.",
+      "А если скрип каретки не пропадёт?",
+      "Тогда, вероятно, изношены подшипники, и каретку лучше заменить в веломастерской."] },
+    { "id": "cy-6", "cluster": "cycling", "lang": "ru", "title": "Давление в шинах велосипеда", "messages": [
+      "Какое давление нужно в шинах шоссейного велосипеда?",
+      "Обычно шесть-восемь атмосфер, но точный диапазон указан на боковине шины. Лёгким велосипедистам хватит нижней границы.",
+      "Подойдёт ли автомобильный насос для велосипеда?",
+      "Нужен насос с подходящим клапаном, обычно презта, и с манометром."] },
+
+    { "id": "wr-1", "cluster": "watch-repair", "lang": "en", "title": "Mechanical watch running fast", "messages": [
+      "My automatic wristwatch gains about two minutes a day. Can I regulate it myself?",
+      "On many movements you can move the regulator arm on the balance cock a tiny amount toward minus. Use a timegrapher app to measure the rate before and after.",
+      "Could the watch be magnetised instead?",
+      "Yes, a magnetised hairspring makes a watch run very fast. A cheap demagnetiser usually fixes it."] },
+    { "id": "wr-2", "cluster": "watch-repair", "lang": "en", "title": "Replacing a mainspring", "messages": [
+      "The mainspring in my vintage hand-wound watch seems broken; it winds without resistance. Is replacing it difficult?",
+      "You need to open the barrel, remove the old spring and fit a new one of the exact size, ideally with a mainspring winder to avoid distorting it.",
+      "How do I find the right mainspring size?",
+      "Look up the calibre number engraved on the movement and match the spring's height, thickness and length."] },
+    { "id": "wr-3", "cluster": "watch-repair", "lang": "en", "title": "Oiling the escapement", "messages": [
+      "Which oils do I need when servicing a watch movement, and where does each one go?",
+      "Watchmakers use a light oil for the balance jewels, a thicker oil for the gear train pivots and a special grease for the pallet stones of the escapement.",
+      "How much oil goes on a pivot?",
+      "Only a tiny drop applied with an oiler; too much oil spreads and attracts dirt."] },
+    { "id": "wr-4", "cluster": "watch-repair", "lang": "en", "title": "Watch crystal scratched", "messages": [
+      "The acrylic crystal on my old watch is covered in scratches. Can it be polished?",
+      "Acrylic crystals polish well with a fine polishing compound and a soft cloth. Sapphire crystals cannot be polished this way.",
+      "And if the watch crystal is cracked?",
+      "Then press in a new crystal of the same diameter with a crystal press."] },
+
+    { "id": "bk-1", "cluster": "beekeeping", "lang": "en", "title": "Swarm prevention in spring", "messages": [
+      "My bee colony is growing fast this spring. How do I stop them from swarming?",
+      "Give the queen more space by adding a super early, and inspect the hive every week for queen cells along the bottom of the frames.",
+      "What should I do if I find queen cells in the hive?",
+      "Make an artificial swarm by moving the old queen to a new hive with a few frames, leaving the queen cells in the original box."] },
+    { "id": "bk-2", "cluster": "beekeeping", "lang": "en", "title": "Treating varroa mites", "messages": [
+      "I counted many varroa mites on the board under my hive. When should I treat the colony?",
+      "Treat after the honey harvest in late summer, and again in winter when the colony has no brood, for example with oxalic acid.",
+      "Can I still eat the honey from a treated hive?",
+      "Remove the honey supers before treating, so the honey you harvest is not affected."] },
+    { "id": "bk-3", "cluster": "beekeeping", "lang": "en", "title": "Harvesting honey for the first time", "messages": [
+      "This is my first honey harvest. How do I know the frames are ready to extract?",
+      "Wait until most cells are capped with wax; uncapped honey is too wet and can ferment.",
+      "What equipment do I need for extracting honey?",
+      "An uncapping fork or knife, a honey extractor, a fine strainer and clean buckets."] },
+    { "id": "bk-4", "cluster": "beekeeping", "lang": "en", "title": "Feeding bees for winter", "messages": [
+      "How much sugar syrup should I give my hive before winter?",
+      "A colony needs around fifteen to twenty kilograms of stores. Feed thick syrup in early autumn so the bees can store and cap it.",
+      "Should I insulate the beehive for winter?",
+      "Good ventilation matters more than insulation, but a roof cover against wind helps."] },
+
+    { "id": "ps-1", "cluster": "pests", "lang": "en", "title": "Mice in the kitchen", "messages": [
+      "I found mouse droppings in the kitchen cupboards. How do I get rid of the mice?",
+      "Set snap traps along the walls behind the cupboards, store food in sealed containers and look for gaps around pipes where they get in.",
+      "How do I block the holes the mice use?",
+      "Pack small gaps with steel wool and seal them with caulk or mortar."] },
+    { "id": "ps-2", "cluster": "pests", "lang": "en", "title": "Ants coming in through the window", "messages": [
+      "A trail of ants is coming in through the kitchen window every day. What works against them?",
+      "Wipe the trail with vinegar to remove the scent, and put ant bait stations near the entry point so they carry the bait back to the nest.",
+      "Is the ant bait safe around children?",
+      "Use enclosed bait stations and place them out of reach."] },
+    { "id": "ps-3", "cluster": "pests", "lang": "en", "title": "Wasp nest under the roof", "messages": [
+      "There is a wasp nest under the eaves of our house, close to the front door. Should I remove it myself?",
+      "For a large or hard to reach nest, call a pest control service. Small nests can be treated at dusk with a wasp spray, wearing protective clothing.",
+      "Will the wasps come back next year?",
+      "Old nests are not reused, but check the eaves in spring for new ones."] },
+    { "id": "ps-4", "cluster": "pests", "lang": "en", "title": "Silverfish in the bathroom", "messages": [
+      "I keep seeing silverfish in the bathroom at night. Are they a sign of a bigger problem?",
+      "They thrive in damp spaces, so they usually mean the humidity is high. Improve ventilation and run a dehumidifier.",
+      "Do silverfish damage anything in the house?",
+      "They can eat paper and wallpaper glue, but they do not bite."] },
+
+    { "id": "ap-1", "cluster": "appliances", "lang": "en", "title": "Choosing a washing machine", "messages": [
+      "I need to buy a new washing machine for a family of four. What capacity and features matter?",
+      "An eight to nine kilogram drum suits a family. Look at the energy label, the spin speed and the noise level.",
+      "Are washer dryers worth buying?",
+      "They save space, but separate machines dry faster and usually last longer."] },
+    { "id": "ap-2", "cluster": "appliances", "lang": "en", "title": "Robot vacuum or cordless stick vacuum", "messages": [
+      "Should I buy a robot vacuum or a cordless stick vacuum for a small flat with a cat?",
+      "A robot vacuum keeps cat hair down daily without effort, while a stick vacuum is better for quick spot cleaning and stairs.",
+      "Which models have good battery life?",
+      "Compare the stated run time in standard mode and read reviews, as maximum power mode drains the battery quickly."] },
+    { "id": "ap-3", "cluster": "appliances", "lang": "en", "title": "Induction hob versus ceramic", "messages": [
+      "We are replacing our cooker. Is an induction hob worth the higher price compared with a ceramic one?",
+      "Induction heats faster, uses less energy and is easier to clean, but it needs pans with a magnetic base.",
+      "How do I check if my pans will work on induction?",
+      "If a fridge magnet sticks firmly to the bottom of a pan, it will work on induction."] },
+    { "id": "ap-4", "cluster": "appliances", "lang": "en", "title": "Fridge freezer energy label", "messages": [
+      "What do the energy classes on fridge freezers mean, and is an A class model worth the extra cost?",
+      "The classes run from A to G based on yearly electricity use. A more efficient model often pays back the difference within a few years.",
+      "What fridge freezer size should I buy for two people?",
+      "Around 250 to 300 litres in total is usually enough for two."] },
+
+    { "id": "mx-1", "cluster": "mixed-two", "subject": "cooking", "lang": "en", "title": "Quick weeknight pasta dinner", "messages": [
+      "Give me a quick pasta dinner I can make in twenty minutes with chicken, spinach and cream.",
+      "Fry diced chicken, add garlic, stir in cream and spinach until it wilts, then toss with cooked penne and parmesan.",
+      "Can I make the pasta sauce without cream?",
+      "Use some of the pasta water with cream cheese or a spoon of butter for a lighter sauce."] },
+    { "id": "mx-2", "cluster": "mixed-two", "subject": "cooking", "lang": "en", "title": "Meal plan for the week", "messages": [
+      "Help me plan five dinners for the week that use similar ingredients to reduce waste.",
+      "Roast a tray of vegetables and chicken on Sunday, then use them in wraps, a curry, a soup and a pasta bake during the week.",
+      "What can I prepare in advance for these dinners?",
+      "Cook rice and chop onions ahead, and freeze portions of the curry."] },
+    { "id": "mx-3", "cluster": "mixed-two", "subject": "cooking", "lang": "en", "title": "Slow cooker beef stew", "messages": [
+      "How long should a beef stew cook in a slow cooker, and when do I add the potatoes?",
+      "Cook it on low for eight hours. Add potatoes at the start so they soften, but peas only in the last half hour.",
+      "The stew sauce is too thin. How do I thicken it?",
+      "Stir in a little cornflour mixed with cold water and cook for fifteen more minutes."] },
+    { "id": "mx-4", "cluster": "mixed-two", "subject": "cars", "lang": "en", "title": "Car battery keeps dying", "messages": [
+      "My car battery has died twice this month after the car stood overnight. What should I check?",
+      "Have the battery and alternator tested; a weak battery or a faulty alternator are the usual causes. Also check for lights left on.",
+      "How old should a car battery be before replacing it?",
+      "Most car batteries last four to six years."] },
+    { "id": "mx-5", "cluster": "mixed-two", "subject": "cars", "lang": "en", "title": "Changing to winter tyres", "messages": [
+      "When should I switch my car to winter tyres, and can I change the wheels myself?",
+      "Switch when temperatures stay below about seven degrees. You can change wheels with a jack and a torque wrench, tightening the bolts in a star pattern.",
+      "How tight should the wheel bolts be?",
+      "Check the torque value in the car's manual and retighten after fifty kilometres."] },
+    { "id": "mx-6", "cluster": "mixed-two", "subject": "cars", "lang": "en", "title": "Engine warning light on", "messages": [
+      "The yellow engine warning light came on while driving, but the car feels normal. Is it safe to keep driving?",
+      "A steady yellow light is not an emergency, but have the fault code read soon. A flashing light means stop and get help.",
+      "Can I read the engine fault code myself?",
+      "Yes, with an inexpensive OBD2 reader plugged in under the dashboard."] },
+
+    { "id": "mm-1", "cluster": "mixed-many", "subject": "toast", "lang": "en", "title": "Best man speech opening", "messages": [
+      "I am the best man at my brother's wedding. How should I open the speech?",
+      "Start by thanking the hosts and introducing yourself, then tell a short, warm story about the groom.",
+      "How long should the best man speech be?",
+      "Five to seven minutes is plenty; end with a toast to the couple."] },
+    { "id": "mm-2", "cluster": "mixed-many", "subject": "knee", "lang": "en", "title": "Knee pain after running downhill", "messages": [
+      "The outside of my knee hurts after running downhill. What could it be?",
+      "Pain on the outer knee after downhill running often comes from the iliotibial band. Reduce downhill running and strengthen your hips.",
+      "Should I see a physiotherapist about the knee?",
+      "If it lasts more than two weeks or swells, yes."] },
+    { "id": "mm-3", "cluster": "mixed-many", "subject": "visa", "lang": "en", "title": "Renewing a residence permit", "messages": [
+      "My residence permit expires in two months. When and how should I apply to renew it?",
+      "Apply online through the immigration authority before it expires; applying in time usually lets you stay while the case is processed.",
+      "What documents will the immigration office ask for?",
+      "Usually your passport, an employment contract and proof of housing."] },
+    { "id": "mm-4", "cluster": "mixed-many", "subject": "python", "lang": "en", "title": "Python KeyError in a dictionary", "messages": [
+      "My Python script crashes with KeyError when I read a value from a dictionary. How do I avoid it?",
+      "Use dict.get with a default value, or check membership with the in operator before reading the key.",
+      "What about nested dictionaries in Python?",
+      "Chain get calls with empty dictionaries as defaults, or catch the KeyError."] },
+    { "id": "mm-5", "cluster": "mixed-many", "subject": "salary", "lang": "en", "title": "Negotiating a job offer", "messages": [
+      "I received a job offer, but the salary is lower than I hoped. How do I negotiate?",
+      "Thank them, state a specific figure based on market data, and explain the value you bring. Ask whether there is flexibility on benefits too.",
+      "What if they refuse to raise the salary?",
+      "Decide in advance the lowest offer you would accept."] },
+
+    { "id": "long-dog-taxes", "lang": "en", "title": "Rescue dog questions and my tax return", "parts": [
+      { "cluster": "dogs", "messages": [
+        "We adopted a rescue dog last week and she is very nervous around visitors. How can we help her settle in?",
+        "Give her a quiet space of her own, keep visits short at first and let her approach people in her own time. Ask visitors to ignore her and drop treats.",
+        "She also barks at every noise in the stairwell. Is that part of the same nervousness?",
+        "Probably. Rescue dogs are often on alert for the first weeks. Play calm music and reward her when she stays quiet after a noise.",
+        "How long should her walks be while she adjusts to the new home?",
+        "Short, calm walks twice a day on quiet routes are better than long walks in busy places at this stage.",
+        "She pulls away from other dogs on the path. Should I let them meet?",
+        "Not yet. Keep a comfortable distance and reward her for looking at other dogs calmly.",
+        "What food should a medium sized adult dog eat, and how much?",
+        "Choose a complete adult dog food and follow the feeding guide on the bag for her weight, adjusting if she gains or loses weight.",
+        "When should we book her first vet check and vaccinations?",
+        "Book a check within the first weeks so the vet can confirm her vaccinations, deworming and microchip details."] },
+      { "cluster": "taxes", "messages": [
+        "Different subject: I need to file my tax return this month and I have a few questions about deductions.",
+        "Sure. Tell me what kind of income you had and which deductions you are thinking about.",
+        "I paid interest on a student loan and on a car loan. Are both deductible on the tax return?",
+        "In many countries student loan interest is deductible within limits, while interest on a personal car loan is not. Check your tax authority's rules.",
+        "I also donated money to a charity. Do I need receipts to claim that deduction?",
+        "Yes, keep receipts or the charity's annual statement, and claim only gifts to registered charities.",
+        "My employer paid part of my salary late, in January. Which tax year does it count for?",
+        "Salary is usually taxed in the year you receive it, so a January payment counts for the new tax year.",
+        "If I made a mistake on last year's tax return, can I still correct it?",
+        "Yes, most tax authorities let you amend a return for several years. You may get a refund or owe extra tax.",
+        "How long should I keep my tax documents?",
+        "Keep tax records and receipts for at least five years in case the tax office asks for them."] }
+    ] },
+    { "id": "long-plants-cycling", "lang": "en", "title": "Houseplants for a dark flat and a squeaky bike brake", "parts": [
+      { "cluster": "houseplants", "messages": [
+        "I just moved into a flat with north facing windows. Which houseplants will survive there?",
+        "Snake plants, ZZ plants, pothos and peace lilies tolerate low light well.",
+        "My pothos has long bare vines with leaves only at the ends. Can I make it bushier?",
+        "Cut the vines back just above a leaf node; new shoots will grow from there. Put the cuttings in water to root and plant them back in the pot.",
+        "How do I know when the pothos cuttings are ready to plant?",
+        "When the roots are a few centimetres long, usually after three or four weeks.",
+        "The leaves of my snake plant are soft and falling over. What is wrong with it?",
+        "Soft, collapsing leaves usually mean overwatering and root rot. Let the soil dry completely and only water once a month.",
+        "Should I fertilise my houseplants in winter?",
+        "No, most houseplants rest in winter. Feed them monthly from spring to late summer with diluted liquid fertiliser.",
+        "Is tap water fine for watering indoor plants?",
+        "Usually yes. Let it stand overnight to reach room temperature, and use rainwater for sensitive plants like calatheas."] },
+      { "cluster": "cycling", "messages": [
+        "Now a bike question. My rear brake squeals loudly every time I stop.",
+        "Clean the rim or disc and the brake pads with isopropyl alcohol, and check the pads are not glazed or worn.",
+        "It is a disc brake. Could the brake pads be contaminated with oil?",
+        "Yes, oil from chain lube often contaminates disc pads. Replace the pads and clean the rotor, because contaminated pads rarely recover.",
+        "How do I bed in new disc brake pads on the bike?",
+        "Ride at moderate speed and brake firmly to walking pace ten to twenty times, without locking the wheel.",
+        "My bike gears also skip when I climb hills.",
+        "Check the cable tension with the barrel adjuster and look for a worn chain or a bent derailleur hanger.",
+        "How often should I lubricate the bike chain?",
+        "Every few hundred kilometres, or after riding in the rain. Wipe off the excess so it does not attract dirt.",
+        "What tyre pressure should I use for a hybrid bike?",
+        "Check the range printed on the tyre sidewall; around four bar suits many hybrid tyres."] }
+    ] },
+    { "id": "long-watch-appliances", "lang": "en", "title": "Learning watch servicing and choosing a dishwasher", "parts": [
+      { "cluster": "watch-repair", "messages": [
+        "I am learning to service mechanical watches. Which tools should a beginner buy first?",
+        "Start with good screwdrivers, brass tweezers, a case opener, a loupe, rodico putty and a dust blower.",
+        "How do I remove the watch movement from the case?",
+        "Remove the case back, release the stem with the setting lever screw, then lift the movement out with the dial facing down onto a holder.",
+        "The balance wheel does not swing after I put it back. What did I do wrong?",
+        "The balance staff pivots may not be in their jewels, or the hairspring is touching. Check the balance cock is seated correctly.",
+        "What does a timegrapher measure on a watch?",
+        "It listens to the tick and shows the rate in seconds per day, the amplitude of the balance and the beat error.",
+        "My amplitude is only 180 degrees after cleaning the movement. Is that low?",
+        "Yes, a healthy movement should reach around 270 degrees when fully wound. Low amplitude suggests dirt, poor oiling or a tired mainspring.",
+        "Should I clean the watch parts in an ultrasonic cleaner?",
+        "Yes, with watch cleaning solution, but never put the balance or the pallet fork in with heavy parts."] },
+      { "cluster": "appliances", "messages": [
+        "Totally different question. We need to buy a dishwasher. Is a sixty centimetre model better than a forty-five?",
+        "A sixty centimetre dishwasher holds about thirteen place settings and suits families; a forty-five centimetre one suits small kitchens.",
+        "What dishwasher noise level is acceptable for an open plan kitchen?",
+        "Look for forty-four decibels or less; anything above fifty is clearly audible during conversation.",
+        "Are integrated dishwashers worth the extra cost?",
+        "They hide behind a kitchen door panel and look tidy, but cost more and are harder to replace.",
+        "Which dishwasher programmes do we actually need?",
+        "An eco programme, a quick wash and an intensive programme cover most needs.",
+        "How important is the energy class for a dishwasher?",
+        "It matters over its lifetime; a better class can save a noticeable amount of electricity and water each year.",
+        "Should we buy an extended warranty for the dishwasher?",
+        "Usually not; check the standard warranty and your consumer rights first."] }
+    ] }
+  ]
+}

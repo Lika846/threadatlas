@@ -9,6 +9,7 @@ import { getDb } from "@/lib/db/client";
 import { displayTitle, formatEpochSeconds, isoFromEpochSeconds, pathNote } from "@/lib/conversations/display";
 import { getConversationDetail, getConversationHeader, MESSAGES_PER_PAGE } from "@/lib/conversations/queries";
 import { findRelated, type RelatedResult } from "@/lib/semantic/related/related";
+import { PAGE_WAIT_MS, waitAtMost } from "@/lib/wait";
 import { RelatedConversations } from "./related-conversations";
 import { LINK, MUTED, NOTE } from "@/components/styles";
 
@@ -71,8 +72,11 @@ export default async function ConversationPage({ params, searchParams }: PagePro
   const first = messages[0]?.number ?? 0;
   const last = messages[messages.length - 1]?.number ?? 0;
 
-  const relatedResult = await related;
-  const relatedCount = relatedResult?.status === "ok" ? relatedResult.related.length : 0;
+  // Computed off the server's main thread; the first time in an index state it can take seconds,
+  // so the page waits briefly, then says they're being found (G1c.1).
+  const waited = await waitAtMost(related, PAGE_WAIT_MS);
+  const relatedResult = waited.done ? waited.value : "pending";
+  const relatedCount = relatedResult !== "pending" && relatedResult?.status === "ok" ? relatedResult.related.length : 0;
 
   // Wide screens: the conversation in a reading column, related conversations in a column
   // beside it (sticky). In the page's order (phones, screen readers) the conversation comes
@@ -150,7 +154,7 @@ export default async function ConversationPage({ params, searchParams }: PagePro
         )}
       </div>
       <aside aria-label="Related conversations" className="mt-10 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto">
-        <RelatedConversations result={relatedResult} />
+        <RelatedConversations result={relatedResult} conversationId={c.id} pageHref={href(detail.page)} />
       </aside>
     </div>
   );

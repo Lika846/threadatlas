@@ -26,6 +26,9 @@ if (process.env.TEST_WORKER_INDEX === undefined && !fs.existsSync(E2E_MODEL_DIR)
 const E2E_INFERENCE_EVENTS = path.join(process.env.THREADATLAS_E2E_DIR, "inference-events.log");
 const SERVER_ENV = {
   THREADATLAS_TEST: "1",
+  // The section map's evaluation configurations (D4.1d) and namings (D4.1d.1), so the e2e tests
+  // reach the selectors; `map-experiments-off.spec.ts` runs its own server without them.
+  THREADATLAS_MAP_EXPERIMENTS: "1",
   DATABASE_URL: toDatabaseUrl(E2E_DB),
   ...fakeInferenceEnv(E2E_MODEL_DIR, { slowMarker: "pausetest", slowMs: 250, eventLog: E2E_INFERENCE_EVENTS }),
 };
@@ -68,7 +71,7 @@ export default defineConfig({
     { name: "conversations", testMatch: /conversations\.spec\.ts/, dependencies: ["imports"], use: { ...devices["Desktop Chrome"] } },
     {
       name: "chromium",
-      testIgnore: [/empty-state\.spec\.ts/, /import\.spec\.ts/, /conversations\.spec\.ts/, /search\.spec\.ts/, /delete-all\.spec\.ts/, /dev-logging\.spec\.ts/, /semantic-.*\.spec\.ts/, /map\.spec\.ts/, /related\.spec\.ts/],
+      testIgnore: [/empty-state\.spec\.ts/, /import\.spec\.ts/, /conversations\.spec\.ts/, /search\.spec\.ts/, /delete-all\.spec\.ts/, /dev-logging\.spec\.ts/, /semantic-.*\.spec\.ts/, /map\.spec\.ts/, /map-sections\.spec\.ts/, /map-experiments-off\.spec\.ts/, /related\.spec\.ts/, /graph\.spec\.ts/, /landscape\.spec\.ts/, /landscape-bench\.spec\.ts/],
       use: { ...devices["Desktop Chrome"] },
     },
     // Semantic index and search by meaning (M5.1b-2, M5.2) on the shared database: indexes what the
@@ -77,14 +80,26 @@ export default defineConfig({
     { name: "semantic", testMatch: /semantic-index\.spec\.ts/, dependencies: ["conversations", "chromium", "search"], use: { ...devices["Desktop Chrome"] } },
     // The topic map (Mind Map MVP) on the indexed shared database.
     { name: "map", testMatch: /map\.spec\.ts/, dependencies: ["semantic"], use: { ...devices["Desktop Chrome"] } },
-    // Related conversations on the conversation page: imports and indexes its own conversations, after the map.
-    { name: "related", testMatch: /related\.spec\.ts/, dependencies: ["map"], use: { ...devices["Desktop Chrome"] } },
+    // The section map's interface (D4.1c), on the same indexed database, after the map.
+    { name: "map-sections", testMatch: /map-sections\.spec\.ts/, dependencies: ["map"], use: { ...devices["Desktop Chrome"] } },
+    // Related conversations on the conversation page: imports and indexes its own conversations, after the maps.
+    { name: "related", testMatch: /related\.spec\.ts/, dependencies: ["map-sections"], use: { ...devices["Desktop Chrome"] } },
+    // The knowledge graph (G1): imports and indexes its own chain, after related conversations.
+    { name: "graph", testMatch: /graph\.spec\.ts/, dependencies: ["related"], use: { ...devices["Desktop Chrome"] } },
+    // The global landscape (G1f): after the knowledge graph, on its indexed chain. Its drawing is
+    // WebGL: headless Chromium has no GPU, and software WebGL needs this flag since Chrome 137.
+    { name: "landscape", testMatch: /landscape\.spec\.ts/, dependencies: ["graph"], use: { ...devices["Desktop Chrome"], launchOptions: { args: ["--enable-unsafe-swiftshader"] } } },
     { name: "search", testMatch: /search\.spec\.ts/, dependencies: ["conversations", "chromium"], use: { ...devices["Desktop Chrome"] } },
     // Deletes the shared database's contents, so it runs after everything else.
-    { name: "delete-all", testMatch: /delete-all\.spec\.ts/, dependencies: ["conversations", "chromium", "semantic", "search", "map", "related"], use: { ...devices["Desktop Chrome"] } },
+    { name: "delete-all", testMatch: /delete-all\.spec\.ts/, dependencies: ["conversations", "chromium", "semantic", "search", "map", "map-sections", "related", "graph", "landscape"], use: { ...devices["Desktop Chrome"] } },
     { name: "dev-logging", testMatch: /dev-logging\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
     // Starts, stops, kills and restarts its own production servers on its own temporary database.
     { name: "semantic-lifecycle", testMatch: /semantic-lifecycle\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
+    // The map with map experiments disabled (D4.1d.1): its own production server and temporary database.
+    { name: "map-experiments-off", testMatch: /map-experiments-off\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
+    // The global landscape's browser measurement (G1f): opt-in (skipped without its environment
+    // variables), its own production server on a copy of a kept synthetic archive.
+    { name: "landscape-bench", testMatch: /landscape-bench\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
   ],
   webServer: {
     command: `npm run db:deploy && npm run build && npm run start -- --port ${PORT}`,

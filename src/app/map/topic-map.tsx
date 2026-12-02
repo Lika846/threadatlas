@@ -14,6 +14,11 @@ import { FOCUS } from "@/components/styles";
  * reload restore it. Conversations are not drawn on the map: a large topic never shrinks the
  * view to unreadable labels.
  *
+ * Section map (D4.1c): a selected theme is joined by dashed lines to the few themes that share
+ * the most conversations with it (`related`), with a legend; other shared conversations are not
+ * drawn, so the map never fills with lines. The panel lists the same related themes as links,
+ * and each related node's accessible name says so.
+ *
  * Keyboard and screen readers: the links inside the nodes are the only focus stops, in reading
  * order (centre, then each theme followed by its topics when selected). Edges and node wrappers
  * are not focusable, React Flow's own keyboard handling (selecting and moving nodes) is off, and
@@ -25,7 +30,21 @@ import { FOCUS } from "@/components/styles";
  */
 
 export type MapTopicNode = { id: string; label: string; fullName: string; count: number; href: string; selected: boolean };
-export type MapTheme = { id: string; name: string; count: number; href: string; selected: boolean; topics: MapTopicNode[]; moreTopics: number; moreHref: string | null };
+export type MapTheme = {
+  id: string;
+  name: string;
+  count: number;
+  href: string;
+  selected: boolean;
+  topics: MapTopicNode[];
+  moreTopics: number;
+  moreHref: string | null;
+  /** Section map: shares conversations with the selected theme (at most a few themes are). */
+  related?: boolean;
+};
+
+/** Lines to related themes: dashed, and a colour apart from the tree's (3:1 on both backgrounds). */
+const RELATED_EDGE = { stroke: "#d97706", strokeWidth: 1.5, strokeDasharray: "6 4" };
 export type AtlasMapData = { total: number; homeHref: string; themes: MapTheme[] };
 
 const THEME_X = 300;
@@ -86,11 +105,13 @@ function ThemeNode({ data }: NodeProps<Node<ThemeData>>) {
         href={theme.href}
         scroll={false}
         aria-current={theme.selected ? "true" : undefined}
-        aria-label={`${theme.name}, ${theme.count.toLocaleString("en-US")} conversation${theme.count === 1 ? "" : "s"}${theme.selected ? ", selected" : ""}`}
+        aria-label={`${theme.name}, ${theme.count.toLocaleString("en-US")} conversation${theme.count === 1 ? "" : "s"}${theme.selected ? ", selected" : ""}${theme.related ? ", shares conversations with the selected theme" : ""}`}
         className={`nodrag nopan pointer-events-auto flex max-w-[18rem] items-center gap-2 rounded-xl border-2 px-3 py-2 text-sm font-medium shadow-sm ${FOCUS} ${
           theme.selected
             ? "border-blue-700 bg-blue-700 text-white dark:border-blue-400 dark:bg-blue-400 dark:text-neutral-950"
-            : "border-blue-300 bg-blue-50 text-blue-950 hover:border-blue-500 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-50"
+            : theme.related
+              ? "border-dashed border-amber-600 bg-blue-50 text-blue-950 hover:border-blue-500 dark:border-amber-500 dark:bg-blue-950 dark:text-blue-50"
+              : "border-blue-300 bg-blue-50 text-blue-950 hover:border-blue-500 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-50"
         }`}
       >
         <span className="truncate">{theme.name}</span>
@@ -98,6 +119,9 @@ function ThemeNode({ data }: NodeProps<Node<ThemeData>>) {
       </Link>
       <Handle type="target" position={side === 1 ? Position.Left : Position.Right} style={hidden} isConnectable={false} />
       <Handle type="source" position={side === 1 ? Position.Right : Position.Left} style={hidden} isConnectable={false} />
+      {/* Related themes: lines between the sides that face the centre. */}
+      <Handle type="source" id="rel-s" position={side === 1 ? Position.Left : Position.Right} style={hidden} isConnectable={false} />
+      <Handle type="target" id="rel-t" position={side === 1 ? Position.Left : Position.Right} style={hidden} isConnectable={false} />
     </div>
   );
 }
@@ -181,6 +205,11 @@ export function layout(data: AtlasMapData): { nodes: Node[]; edges: Edge[] } {
       edges.push({ id: `e:${t.id}:more`, source: id, target: mid, focusable: false });
     }
   });
+  // Section map: the selected theme's related themes only, never every shared conversation.
+  const selected = data.themes.find((t) => t.selected);
+  if (selected)
+    for (const t of data.themes)
+      if (t.related && t.id !== selected.id) edges.push({ id: `e:rel:${selected.id}:${t.id}`, source: `theme:${selected.id}`, sourceHandle: "rel-s", target: `theme:${t.id}`, targetHandle: "rel-t", focusable: false, style: RELATED_EDGE });
   return { nodes, edges };
 }
 
@@ -195,14 +224,14 @@ export type Viewport = { x: number; y: number; zoom: number };
  * aligned with the top of the canvas, so a selected theme stays in view above its topics.
  * Positions are node centres (`nodeOrigin` [0.5, 0.5]).
  */
-export function viewportFor(nodes: readonly Node[], width: number, height: number, opts: { minZoom: number; maxZoom: number; padding: number }): Viewport | null {
+export function viewportFor(nodes: readonly Node[], width: number, height: number, opts: { minZoom: number; maxZoom: number; padding: number; sizes?: Record<string, [number, number]> }): Viewport | null {
   if (nodes.length === 0 || width <= 0 || height <= 0) return null;
   let left = Infinity;
   let right = -Infinity;
   let top = Infinity;
   let bottom = -Infinity;
   for (const n of nodes) {
-    const [w, h] = SIZE[n.type ?? ""] ?? [200, 40];
+    const [w, h] = (opts.sizes ?? SIZE)[n.type ?? ""] ?? [200, 40];
     left = Math.min(left, n.position.x - w / 2);
     right = Math.max(right, n.position.x + w / 2);
     top = Math.min(top, n.position.y - h / 2);
@@ -306,19 +335,31 @@ function Flow({ data }: { data: AtlasMapData }) {
 }
 
 export function TopicMapView({ data, className = "" }: { data: AtlasMapData; className?: string }) {
+  const related = data.themes.some((t) => t.related && !t.selected);
   return (
     <section
       aria-label="Map of themes"
       aria-describedby="map-help"
-      className={`overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700 ${className}`}
+      className={`flex flex-col overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700 ${className}`}
       data-testid="topic-map"
     >
       <p id="map-help" className="sr-only">
         Each theme and topic is a link. Tab moves between them; Enter selects one and lists its conversations next to the map.
       </p>
-      <ReactFlowProvider>
-        <Flow data={data} />
-      </ReactFlowProvider>
+      {/* A strip above the canvas, not over it, so it never hides a node. */}
+      {related && (
+        <p className="flex shrink-0 items-center gap-2 border-b border-neutral-200 px-3 py-1 text-xs text-neutral-700 dark:border-neutral-800 dark:text-neutral-300" data-testid="map-legend">
+          <svg width="28" height="6" aria-hidden="true">
+            <line x1="0" y1="3" x2="28" y2="3" style={RELATED_EDGE} />
+          </svg>
+          Shares conversations with the selected theme
+        </p>
+      )}
+      <div className="min-h-0 flex-1">
+        <ReactFlowProvider>
+          <Flow data={data} />
+        </ReactFlowProvider>
+      </div>
     </section>
   );
 }

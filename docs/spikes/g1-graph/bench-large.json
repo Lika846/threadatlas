@@ -1,0 +1,88 @@
+{
+ "node": "v24.22.2",
+ "platform": "darwin x64",
+ "coldMs": 7912.2,
+ "conversations": 2953,
+ "firstVisitsWithoutThemes": {
+  "focusAloneMs": {
+   "n": 20,
+   "p50": 1192,
+   "p95": 2757.4,
+   "max": 2757.4
+  },
+  "sixExpansionsMs": {
+   "n": 20,
+   "p50": 3919.7,
+   "p95": 9709,
+   "max": 9709
+  },
+  "nodes": {
+   "n": 20,
+   "p50": 21,
+   "p95": 27,
+   "max": 27
+  },
+  "expansionsApplied": {
+   "n": 20,
+   "p50": 5,
+   "p95": 5,
+   "max": 5
+  },
+  "longestBlockMs": 9707.9
+ },
+ "sectionMapPreparedSeparatelyMs": 40287.3,
+ "firstVisitsWithThemes": {
+  "focusAloneMs": {
+   "n": 20,
+   "p50": 676.8,
+   "p95": 3523.8,
+   "max": 3523.8
+  },
+  "sixExpansionsMs": {
+   "n": 20,
+   "p50": 2752.8,
+   "p95": 7676.1,
+   "max": 7676.1
+  },
+  "nodes": {
+   "n": 20,
+   "p50": 24,
+   "p95": 33,
+   "max": 33
+  },
+  "expansionsApplied": {
+   "n": 20,
+   "p50": 5,
+   "p95": 5,
+   "max": 5
+  },
+  "longestBlockMs": 7675.4
+ },
+ "repeatVisitsWithThemes": {
+  "focusAloneMs": {
+   "n": 20,
+   "p50": 23.8,
+   "p95": 29.8,
+   "max": 29.8
+  },
+  "sixExpansionsMs": {
+   "n": 20,
+   "p50": 90.7,
+   "p95": 162.5,
+   "max": 162.5
+  },
+  "nodes": {
+   "n": 20,
+   "p50": 24,
+   "p95": 33,
+   "max": 33
+  },
+  "expansionsApplied": {
+   "n": 20,
+   "p50": 5,
+   "p95": 5,
+   "max": 5
+  },
+  "longestBlockMs": 160.6
+ }
+}

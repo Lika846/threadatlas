@@ -16,6 +16,7 @@ test.describe("empty database", () => {
     await expect(steps).toContainText("conversations.json");
     await expect(steps.getByRole("link", { name: "OpenAI's export instructions" })).toHaveAttribute("href", /^https:\/\/help\.openai\.com\//);
     await expect(steps.getByRole("link", { name: "Open the map" })).toHaveCount(0);
+    await expect(steps.getByRole("link", { name: "Open the graph" })).toHaveCount(0);
     for (const viewport of [{ width: 375, height: 812 }, { width: 640, height: 400 }]) {
       await page.setViewportSize(viewport);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

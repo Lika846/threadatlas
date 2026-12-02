@@ -1,9 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { RelatedResult } from "@/lib/semantic/related/related";
 import { RelatedConversations } from "./related-conversations";
 
-const html = (result: RelatedResult | null) => renderToStaticMarkup(<RelatedConversations result={result} />);
+// The pending state's refresh needs the App Router, which a static render doesn't have.
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => undefined }) }));
+
+const html = (result: RelatedResult | null | "pending") => renderToStaticMarkup(<RelatedConversations result={result} conversationId="c1" />);
 
 describe("RelatedConversations", () => {
   it("lists related conversations in the given order, with links, and the passages under 'Why related'", () => {
@@ -56,5 +59,31 @@ describe("RelatedConversations", () => {
     expect(out).toContain("Related conversations");
     expect(out).toContain(text);
     expect(out).not.toContain("<ol");
+  });
+
+  it("while being found (G1c.1): a status line with a link to check again", () => {
+    const out = renderToStaticMarkup(<RelatedConversations result="pending" conversationId="c1" pageHref="/conversations/c1?page=2" />);
+    expect(out).toContain('role="status"');
+    expect(out).toContain("Finding related conversations");
+    expect(out).toContain('href="/conversations/c1?page=2#related-title"');
+    expect(out).toContain("Check again");
+  });
+
+  // Regression (G1d blocked): the graph's only entry points start here, so they must not wait for
+  // the related list. Hidden while it was being found or couldn't be loaded, the graph was
+  // unreachable from the whole app.
+  it("links to the knowledge graph and the map unless the conversation can't be in the graph (G1)", () => {
+    const shown: (RelatedResult | null | "pending")[] = [{ status: "ok", related: [] }, { status: "ok", related: [{ id: "c2", title: "t", updatedAtSec: null, similarity: 0.5, evidence: null }] }, "pending", null];
+    for (const result of shown) {
+      const out = renderToStaticMarkup(<RelatedConversations result={result} conversationId="c1" />);
+      expect(out).toContain('href="/graph?focus=c1"');
+      expect(out).toContain('href="/map?conversation=c1"');
+      expect(out).toContain("Explore connections");
+    }
+    for (const result of [{ status: "not-indexed" }, { status: "no-index" }] as RelatedResult[]) {
+      const out = html(result);
+      expect(out).not.toContain("/graph");
+      expect(out).not.toContain("conversation=c1");
+    }
   });
 });

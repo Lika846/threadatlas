@@ -66,6 +66,7 @@ semantic index then won't work.
 | `npm run db:check-migrations` | Fail if the migrations and the schema differ by anything other than the search-index tables |
 | `npm run db:deploy` | Apply migrations to the database (`migrate deploy`; never `migrate dev`) |
 | `npm run model:fetch` | Download and verify the semantic model (135 MB); see [guide.md](guide.md#the-semantic-model) |
+| `npm run diagnose` | Read-only aggregate numbers about the archive's index, map and related links (D0); prints numbers only. See [d0-diagnostics](spikes/d0-diagnostics/README.md) |
 
 Run the Prisma CLI **only through these scripts**. They turn off its telemetry
 (`CHECKPOINT_DISABLE=1`) and give it a non-interactive stdin, which prevents its
@@ -189,9 +190,60 @@ survey, "install agent skills" and error-report prompts. Never run `prisma init`
 - The migration rehearsal is opt-in (about 25 s):
   `THREADATLAS_REHEARSAL=1 npx vitest run --project int tests/semantic-migration-rehearsal.int.test.ts`.
   `npm run test:model` also indexes the research sets with the real model.
+- **Map production default and experiments (D4.1e):** `/map` groups sections in configuration
+  C with the improved names; `/map?method=conversations` groups whole conversations. Start the
+  server with `THREADATLAS_MAP_EXPERIMENTS=1` to offer two independent evaluation settings:
+  - section map configurations A and B (`/map?config=baseline`, `/map?config=adaptive`; C is
+    the default);
+  - the original theme names on both maps (`naming=original`).
+
+  Without the variable, both parameters are ignored and only C is computed. The shared e2e
+  server runs with it on; `e2e/map-experiments-off.spec.ts` starts its own server without it.
+- **Naming audit** (opt-in, real model, synthetic only, about 10 s):
+  `THREADATLAS_NAMING_AUDIT=1 THREADATLAS_NAMING_REPORT=<dir> npm run test:model -- naming-audit`
+  ([d4.1d-naming](spikes/d4.1d-naming/README.md)).
+- **Naming evaluation** (opt-in, real model, synthetic only, about 30 s): both namings on the
+  development and the independent fixture:
+  `THREADATLAS_NAMING_EVAL=dev,independent THREADATLAS_NAMING_REPORT=<dir> npm run test:model -- naming-eval`
+  ([d4.1d1-naming](spikes/d4.1d1-naming/README.md)).
 - **Performance measurements** are opt-in (about a minute each):
   `THREADATLAS_PERF=1 npx vitest run --project int src/lib/import/import-perf.int.test.ts`
   and `src/lib/search/search-perf.int.test.ts` (add `PERF_OUT=<file>` to save the numbers).
+- **Knowledge graph measurement** (G1, G1c.1; opt-in, synthetic only): reuses the large archive
+  the section-map benchmark keeps (`THREADATLAS_BENCH_KEEP=1`), and is skipped without it:
+  `THREADATLAS_BENCH=1 THREADATLAS_BENCH_REPORT=<file> npm run test:model -- graph.bench`.
+  It measures graph and related-conversation requests through the worker, server-thread
+  blocking, an unrelated query's latency and memory, and checks the worker's answers against
+  the server-thread computation (about 10 minutes).
+- **Global graph** (G1e): `global-graph.int.test.ts` checks that its edges are exactly every
+  conversation's related list (with which side found each), that coordinates are deterministic
+  per index state, cache invalidation, the worker lifecycle, every fallback (fixture workers in
+  `tests/helpers/graph-worker-*.mts`) and lazy evidence; `umap-adapter.test.ts` is the
+  behavioural regression test for the umap-js start-layout workaround (it fails if an upgrade
+  stops honouring supplied start coordinates). Measurement (opt-in, synthetic only; one archive
+  and scenario per fresh process, appended as a JSON line):
+  `THREADATLAS_BENCH=1 THREADATLAS_BENCH_KEEP=1 THREADATLAS_GRAPH_BENCH=<words1000|words3000|words10000|longLarge>:<alone|concurrent> THREADATLAS_BENCH_REPORT=<file.jsonl> npm run test:model -- global-graph.bench`.
+  The `words` archives are built once (fake bag-of-words vectors, no model) and kept in
+  `threadatlas-bench-keep/` in the system temp directory; `longLarge` is the section-map
+  benchmark's kept archive. Results: [`spikes/g1-graph/g1e/`](spikes/g1-graph/g1e/README.md).
+- **Graph page** (G1f): `landscape.test.ts` (the browser model: edges from both sides with
+  their provenance, colours, filter, title search, region labels, URLs),
+  `landscape-panel.test.tsx` (panel and list: escaping, wording, paging, no evidence before it
+  is asked for), the G1f block of `global-graph.int.test.ts` (secondary themes, the kept
+  overview, the preparation stage, one conversation's themes and its endpoint) and
+  `e2e/landscape.spec.ts` (navigation, search, selection, provenance, lazy evidence, the focus
+  mode and back, keyboard, list view, theme filter, no WebGL, phones, an index change; run with
+  `--enable-unsafe-swiftshader`, since headless Chromium has no GPU). Browser measurement
+  (opt-in, synthetic only): build the archives once with
+  `THREADATLAS_BENCH=1 THREADATLAS_LANDSCAPE_ARCHIVES=1000,3000,10000 npm run test:model -- landscape-archive`
+  (`tests/helpers/landscape-archive.ts`, fake bag-of-words vectors, kept in
+  `threadatlas-bench-keep/`), then per size
+  `npm run build && THREADATLAS_LANDSCAPE_BENCH=<size> THREADATLAS_BENCH_REPORT=<file.jsonl> [THREADATLAS_LANDSCAPE_SHOTS=<dir>] npx playwright test --project landscape-bench`.
+  It runs its own production server on a copy of the archive and reports numbers only (and
+  screenshots when asked). Results: [`spikes/g1-graph/g1f/`](spikes/g1-graph/g1f/README.md).
+- **Related conversations' worker** (G1c.1): `related-host.int.test.ts` checks that the worker
+  gives exactly the calling thread's answers, deduplicates, follows index changes and fails
+  gracefully (fixture workers in `tests/helpers/tree-worker-*.mts`).
 - Page tests fail on any console error (including CSP violations), uncaught
   page error, or **any browser request to a non-local origin**
   (`e2e/support/guards.ts`). This guards the "no data leaves the machine" rule.

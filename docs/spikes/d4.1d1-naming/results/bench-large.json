@@ -1,0 +1,414 @@
+{
+ "node": "v24.22.2",
+ "cpus": 12,
+ "platform": "darwin x64",
+ "longLargeIndexing": {
+  "reused": true,
+  "conversations": 2953
+ },
+ "longLarge": [
+  {
+   "round": 1,
+   "conversations": 2953,
+   "sections": 7103,
+   "sectionsPerConversation": 2.41,
+   "splitShare": 0.828,
+   "maxSectionsInOne": 5,
+   "ms": {
+    "read": 8649,
+    "segmentation": 4803,
+    "tree": 16275,
+    "sectionsAtlas": 20215,
+    "associationsAndNaming": -863,
+    "sectionsAtlasAllConfigs": 23791,
+    "sectionsAtlasAllConfigsLabelled": 31408,
+    "sectionMap": 31119,
+    "conversationMap": 10837,
+    "sectionMapExperiments": 44161,
+    "conversationMapExperiments": 12837,
+    "switchingAllCached": 51.1
+   },
+   "peakRiseMB": {
+    "read": 830,
+    "segmentation": 0,
+    "tree": 150,
+    "sectionsAtlasAllConfigs": 162,
+    "sectionsAtlasAllConfigsLabelled": 126,
+    "sectionMap": 774,
+    "conversationMap": 189,
+    "sectionMapExperiments": 222,
+    "conversationMapExperiments": 434
+   },
+   "configs": {
+    "baseline": {
+     "themes": 15,
+     "multiThemeShare": 0.414,
+     "voteAssociations": 0
+    },
+    "adaptive": {
+     "themes": 12,
+     "multiThemeShare": 0.444,
+     "voteAssociations": 0
+    },
+    "adaptive-votes": {
+     "themes": 12,
+     "multiThemeShare": 0.493,
+     "voteAssociations": 171
+    }
+   },
+   "labels": {
+    "baseline": {
+     "subject": 8,
+     "qualified": 1,
+     "mixed": 0,
+     "unmatched": 7,
+     "sameAsOriginal": 7
+    },
+    "adaptive": {
+     "subject": 10,
+     "qualified": 1,
+     "mixed": 0,
+     "unmatched": 2,
+     "sameAsOriginal": 7
+    },
+    "adaptive-votes": {
+     "subject": 10,
+     "qualified": 1,
+     "mixed": 0,
+     "unmatched": 2,
+     "sameAsOriginal": 7
+    }
+   },
+   "conversationMapLabels": [
+    "unmatched",
+    "subject",
+    "subject",
+    "subject",
+    "unmatched",
+    "subject",
+    "subject",
+    "unmatched",
+    "subject",
+    "subject",
+    "unmatched",
+    "unmatched",
+    "unmatched",
+    "subject"
+   ],
+   "peakMB": {
+    "sectionMap": 1676,
+    "conversationMap": 1655
+   },
+   "worker": "worker",
+   "shown": "sections",
+   "fallback": null,
+   "themes": 15,
+   "secondaryOnlyThemes": 0,
+   "multiThemeShare": 0.414
+  },
+  {
+   "round": 2,
+   "conversations": 2953,
+   "sections": 7103,
+   "sectionsPerConversation": 2.41,
+   "splitShare": 0.828,
+   "maxSectionsInOne": 5,
+   "ms": {
+    "read": 7367,
+    "segmentation": 4511,
+    "tree": 16068,
+    "sectionsAtlas": 30393,
+    "associationsAndNaming": 9814,
+    "sectionsAtlasAllConfigs": 23999,
+    "sectionsAtlasAllConfigsLabelled": 29205,
+    "sectionMap": 26796,
+    "conversationMap": 9592,
+    "sectionMapExperiments": 40592,
+    "conversationMapExperiments": 13278,
+    "switchingAllCached": 43
+   },
+   "peakRiseMB": {
+    "read": 202,
+    "segmentation": 0,
+    "tree": 4,
+    "sectionsAtlasAllConfigs": 11,
+    "sectionsAtlasAllConfigsLabelled": 11,
+    "sectionMap": 443,
+    "conversationMap": 45,
+    "sectionMapExperiments": 148,
+    "conversationMapExperiments": 175
+   },
+   "configs": {
+    "baseline": {
+     "themes": 15,
+     "multiThemeShare": 0.414,
+     "voteAssociations": 0
+    },
+    "adaptive": {
+     "themes": 12,
+     "multiThemeShare": 0.444,
+     "voteAssociations": 0
+    },
+    "adaptive-votes": {
+     "themes": 12,
+     "multiThemeShare": 0.493,
+     "voteAssociations": 171
+    }
+   },
+   "labels": {
+    "baseline": {
+     "subject": 8,
+     "qualified": 1,
+     "mixed": 0,
+     "unmatched": 7,
+     "sameAsOriginal": 7
+    },
+    "adaptive": {
+     "subject": 10,
+     "qualified": 1,
+     "mixed": 0,
+     "unmatched": 2,
+     "sameAsOriginal": 7
+    },
+    "adaptive-votes": {
+     "subject": 10,
+     "qualified": 1,
+     "mixed": 0,
+     "unmatched": 2,
+     "sameAsOriginal": 7
+    }
+   },
+   "conversationMapLabels": [
+    "unmatched",
+    "subject",
+    "subject",
+    "subject",
+    "unmatched",
+    "subject",
+    "subject",
+    "unmatched",
+    "subject",
+    "subject",
+    "unmatched",
+    "unmatched",
+    "unmatched",
+    "subject"
+   ],
+   "peakMB": {
+    "sectionMap": 1829,
+    "conversationMap": 1801
+   },
+   "worker": "worker",
+   "shown": "sections",
+   "fallback": null,
+   "themes": 15,
+   "secondaryOnlyThemes": 0,
+   "multiThemeShare": 0.414
+  }
+ ],
+ "longLargeResponsiveness": {
+  "chunks": 105294,
+  "runs": [
+   {
+    "round": 1,
+    "mainThread": {
+     "sectionRequest": {
+      "ms": 33984,
+      "peakRiseMB": 35,
+      "blockedMs": {
+       "max": 15634.3,
+       "over100msTotal": 16155.6
+      },
+      "loopDelayMs": {
+       "p99": 11.7,
+       "max": 521.4
+      },
+      "requestMs": {
+       "count": 358,
+       "p50": 0.5,
+       "p95": 1.7,
+       "max": 15588
+      }
+     },
+     "warmUp": {
+      "ms": 39409,
+      "peakRiseMB": 50,
+      "blockedMs": {
+       "max": 9342.6,
+       "over100msTotal": 16896.7
+      },
+      "loopDelayMs": {
+       "p99": 12.8,
+       "max": 6035.6
+      },
+      "requestMs": {
+       "count": 456,
+       "p50": 0.6,
+       "p95": 1.6,
+       "max": 9293.2
+      }
+     }
+    },
+    "worker": {
+     "sectionRequest": {
+      "ms": 31416,
+      "peakRiseMB": 236,
+      "blockedMs": {
+       "max": 50.7,
+       "over100msTotal": 0
+      },
+      "loopDelayMs": {
+       "p99": 11.9,
+       "max": 50.8
+      },
+      "requestMs": {
+       "count": 627,
+       "p50": 0.4,
+       "p95": 1.6,
+       "max": 44.3
+      }
+     },
+     "warmUp": {
+      "ms": 35784,
+      "peakRiseMB": 121,
+      "blockedMs": {
+       "max": 22.3,
+       "over100msTotal": 0
+      },
+      "loopDelayMs": {
+       "p99": 11.6,
+       "max": 22.3
+      },
+      "requestMs": {
+       "count": 715,
+       "p50": 0.5,
+       "p95": 1.5,
+       "max": 4
+      }
+     },
+     "sectionRequestExperiments": {
+      "ms": 38017,
+      "peakRiseMB": 52,
+      "blockedMs": {
+       "max": 84.6,
+       "over100msTotal": 0
+      },
+      "loopDelayMs": {
+       "p99": 11.6,
+       "max": 84.7
+      },
+      "requestMs": {
+       "count": 758,
+       "p50": 0.4,
+       "p95": 1.4,
+       "max": 55.4
+      }
+     },
+     "shown": "sections",
+     "mode": "worker"
+    },
+    "sameAtlas": true
+   },
+   {
+    "round": 2,
+    "mainThread": {
+     "sectionRequest": {
+      "ms": 25031,
+      "peakRiseMB": 62,
+      "blockedMs": {
+       "max": 11133.3,
+       "over100msTotal": 11556.2
+      },
+      "loopDelayMs": {
+       "p99": 11.5,
+       "max": 424.1
+      },
+      "requestMs": {
+       "count": 271,
+       "p50": 0.4,
+       "p95": 1.5,
+       "max": 11083.8
+      }
+     },
+     "warmUp": {
+      "ms": 27864,
+      "peakRiseMB": 53,
+      "blockedMs": {
+       "max": 6532.4,
+       "over100msTotal": 11745.7
+      },
+      "loopDelayMs": {
+       "p99": 11.6,
+       "max": 4840.2
+      },
+      "requestMs": {
+       "count": 326,
+       "p50": 0.5,
+       "p95": 1.3,
+       "max": 6482.9
+      }
+     }
+    },
+    "worker": {
+     "sectionRequest": {
+      "ms": 27349,
+      "peakRiseMB": 321,
+      "blockedMs": {
+       "max": 22.7,
+       "over100msTotal": 0
+      },
+      "loopDelayMs": {
+       "p99": 11.7,
+       "max": 22.7
+      },
+      "requestMs": {
+       "count": 546,
+       "p50": 0.5,
+       "p95": 1.2,
+       "max": 1.6
+      }
+     },
+     "warmUp": {
+      "ms": 36235,
+      "peakRiseMB": 25,
+      "blockedMs": {
+       "max": 22,
+       "over100msTotal": 0
+      },
+      "loopDelayMs": {
+       "p99": 11.6,
+       "max": 22
+      },
+      "requestMs": {
+       "count": 724,
+       "p50": 0.5,
+       "p95": 1.3,
+       "max": 2.4
+      }
+     },
+     "sectionRequestExperiments": {
+      "ms": 37453,
+      "peakRiseMB": 38,
+      "blockedMs": {
+       "max": 86.2,
+       "over100msTotal": 0
+      },
+      "loopDelayMs": {
+       "p99": 11.6,
+       "max": 86.2
+      },
+      "requestMs": {
+       "count": 747,
+       "p50": 0.5,
+       "p95": 1.6,
+       "max": 60.3
+      }
+     },
+     "shown": "sections",
+     "mode": "worker"
+    },
+    "sameAtlas": true
+   }
+  ]
+ }
+}

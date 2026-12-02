@@ -12,8 +12,8 @@ export const dynamic = "force-dynamic";
  * Home (phase 3): the first-run sequence, export → import → index → explore, checking itself
  * off from the archive's real state. Empty: how to get and import an export. Imported: index for
  * meaning (with the model's installation if it is missing). Partly indexed: continue, and
- * explore what is ready. Everything indexed: the map is the next step. One primary action at
- * a time; numbered because it is a real sequence. Counts only; no conversation content.
+ * explore what is ready. Everything indexed: the map is the next step (the graph beside it). One
+ * primary action at a time; numbered because it is a real sequence. Counts only; no conversation content.
  */
 
 const n = (x: number) => x.toLocaleString("en-US");
@@ -95,7 +95,7 @@ export default async function Home() {
     <>
       <h1 className="text-3xl font-semibold tracking-tight">ThreadAtlas</h1>
       <p className="mt-3 max-w-prose text-lg text-neutral-700 dark:text-neutral-300">Map your ChatGPT history, on this computer.</p>
-      <p className={`mt-1 max-w-prose ${MUTED}`}>Nothing is uploaded: the app has no network code, and the language model runs locally.</p>
+      <p className={`mt-1 max-w-prose ${MUTED}`}>Nothing is uploaded: your conversations are processed on this computer, and the language model runs locally.</p>
 
       {setup === null ? (
         <p role="alert" className={`mt-8 ${NOTE.error}`}>
@@ -146,13 +146,16 @@ export default async function Home() {
           </Step>
           <Step number={4} id="explore" state={state("explore")} title="Explore">
             {state("explore") === "waiting" ? (
-              <p>The map of themes and topics, search by meaning and related conversations, once something is indexed.</p>
+              <p>The map of themes and topics, the graph of conversations by meaning, search by meaning and related conversations, once something is indexed.</p>
             ) : (
               <>
                 {state("explore") === "available" && <p>What&apos;s indexed so far can already be explored; the rest joins as it is indexed.</p>}
                 <p className="flex flex-wrap gap-3">
                   <Link href="/map" className={state("explore") === "current" ? BUTTON_PRIMARY : BUTTON_SECONDARY}>
                     Open the map
+                  </Link>
+                  <Link href="/graph" className={BUTTON_SECONDARY}>
+                    Open the graph
                   </Link>
                   <Link href="/search" className={BUTTON_SECONDARY}>
                     Search

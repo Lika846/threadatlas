@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { displayTitle, formatEpochSeconds, isoFromEpochSeconds } from "@/lib/conversations/display";
+import { PendingRefresh } from "@/components/pending-refresh";
+import { graphHref } from "@/lib/semantic/graph/graph-params";
+import { landscapeHref } from "@/lib/semantic/graph/landscape";
 import type { RelatedPassage, RelatedResult } from "@/lib/semantic/related/related";
+import { atlasHref } from "@/lib/semantic/topics/atlas-view";
 import { FOCUS, LINK, MUTED } from "@/components/styles";
 
 /**
@@ -81,14 +85,43 @@ function Body({ result }: { result: RelatedResult | null }) {
   );
 }
 
-export function RelatedConversations({ result }: { result: RelatedResult | null }) {
+/**
+ * Links to this conversation's connections in the knowledge graph (G1), where its related
+ * conversations can be expanded further, and to its place on the map. They don't wait for the
+ * related list: they're shown while it's still being found and when it couldn't be loaded (the
+ * graph page has its own waiting and retry), and left out only when the graph can have nothing to
+ * show (no index, or this conversation isn't in it). The graph has no other entry point but the
+ * map's selected conversation, which is reached from here, so hiding these whenever the list
+ * isn't ready would hide the graph entirely.
+ */
+export function RelatedConversations({ result, conversationId, pageHref }: { result: RelatedResult | null | "pending"; conversationId: string; /** This page, for "Check again" while pending. */ pageHref?: string }) {
+  const explore = result === "pending" || result === null || result.status === "ok";
   return (
     <section aria-labelledby="related-title" className="border-t border-neutral-200 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 dark:border-neutral-800" data-testid="related-conversations">
       <h2 id="related-title" className="text-base font-semibold" tabIndex={-1}>
         Related conversations
       </h2>
-      <p className={`mb-3 ${MUTED}`}>Close in meaning, most similar first. Found automatically, so some links may be loose.</p>
-      <Body result={result} />
+      {result === "pending" ? (
+        <PendingRefresh message="Finding related conversations… The first time after indexing or a restart, this can take several seconds." href={`${pageHref ?? `/conversations/${encodeURIComponent(conversationId)}`}#related-title`} />
+      ) : (
+        <>
+          <p className={`mb-3 ${MUTED}`}>Close in meaning, most similar first. Found automatically, so some links may be loose.</p>
+          <Body result={result} />
+        </>
+      )}
+      {explore && (
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm" data-testid="related-explore">
+          <Link href={graphHref({ focus: conversationId })} className={LINK}>
+            Explore connections
+          </Link>
+          <Link href={atlasHref({ conversation: conversationId })} className={LINK}>
+            Show on the map
+          </Link>
+          <Link href={landscapeHref({ conversation: conversationId })} className={LINK}>
+            Show in the graph
+          </Link>
+        </p>
+      )}
     </section>
   );
 }

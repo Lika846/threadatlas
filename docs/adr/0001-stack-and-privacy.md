@@ -138,8 +138,9 @@ e2e 3100, `--port`). IPv6 `[::1]` is not accepted because the server does not li
 it.
 
 **Network observations are evidence, not proof.** The guarantee that imported data stays
-on the machine rests on the design: no network code in the app, CSP, telemetry off, and
-the Prisma CLI only through the scripts. Tests add evidence for it. The e2e guards see
+on the machine rests on the design: no outbound requests from the app's own code (it serves
+the browser over HTTP on `127.0.0.1` only, and talks to its inference process over IPC), CSP,
+telemetry off, and the Prisma CLI only through the scripts. Tests add evidence for it. The e2e guards see
 only browser requests. `lsof` sampling of the test process tree every 0.1 s found no
 non-loopback connection, but sampling can miss very short connections.
 

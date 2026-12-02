@@ -1,0 +1,197 @@
+{
+ "node": "v24.22.2",
+ "platform": "darwin x64",
+ "implementation": "G1c.1: related lists in their worker thread",
+ "conversations": 2953,
+ "coldGraph": {
+  "ms": 9429,
+  "longestBlockMs": 29.8,
+  "unrelatedQueryMs": {
+   "n": 188,
+   "p50": 0.7,
+   "p95": 2.4,
+   "max": 35
+  },
+  "peakRssMB": 1095,
+  "riseMB": 978
+ },
+ "firstVisitsWithoutThemes": {
+  "focusAloneMs": {
+   "n": 20,
+   "p50": 1207.1,
+   "p95": 2880.1,
+   "max": 2880.1
+  },
+  "sixExpansionsMs": {
+   "n": 20,
+   "p50": 4029.2,
+   "p95": 8578.4,
+   "max": 8578.4
+  },
+  "nodes": {
+   "n": 20,
+   "p50": 21,
+   "p95": 27,
+   "max": 27
+  },
+  "longestBlockMs": 49.6,
+  "unrelatedQueryMs": {
+   "n": 2255,
+   "p50": 0.6,
+   "p95": 2.1,
+   "max": 46.7
+  },
+  "peakRssMB": 1058,
+  "riseMB": 3
+ },
+ "sectionMapPreparedSeparatelyMs": 40853.5,
+ "firstVisitsWithThemes": {
+  "focusAloneMs": {
+   "n": 20,
+   "p50": 737.4,
+   "p95": 3420.7,
+   "max": 3420.7
+  },
+  "sixExpansionsMs": {
+   "n": 20,
+   "p50": 2820.4,
+   "p95": 7690.6,
+   "max": 7690.6
+  },
+  "nodes": {
+   "n": 20,
+   "p50": 24,
+   "p95": 33,
+   "max": 33
+  },
+  "longestBlockMs": 72.4,
+  "unrelatedQueryMs": {
+   "n": 1612,
+   "p50": 0.6,
+   "p95": 2.2,
+   "max": 77.5
+  },
+  "peakRssMB": 1366,
+  "riseMB": 0
+ },
+ "repeatVisitsWithThemes": {
+  "focusAloneMs": {
+   "n": 20,
+   "p50": 9.5,
+   "p95": 13.7,
+   "max": 13.7
+  },
+  "sixExpansionsMs": {
+   "n": 20,
+   "p50": 11,
+   "p95": 15.2,
+   "max": 15.2
+  },
+  "nodes": {
+   "n": 20,
+   "p50": 24,
+   "p95": 33,
+   "max": 33
+  },
+  "longestBlockMs": 20.6,
+  "unrelatedQueryMs": {
+   "n": 32,
+   "p50": 0.3,
+   "p95": 7.6,
+   "max": 11.5
+  },
+  "peakRssMB": 944,
+  "riseMB": 30
+ },
+ "oneExpansionAtATime": {
+  "expandMs": {
+   "n": 100,
+   "p50": 523,
+   "p95": 2212.8,
+   "max": 3124.5
+  },
+  "longestBlockMs": 47.9,
+  "unrelatedQueryMs": {
+   "n": 1965,
+   "p50": 0.4,
+   "p95": 2.1,
+   "max": 43.4
+  },
+  "peakRssMB": 964,
+  "riseMB": 22
+ },
+ "readerFirstVisits": {
+  "findRelatedMs": {
+   "n": 20,
+   "p50": 586.9,
+   "p95": 2522.9,
+   "max": 2522.9
+  },
+  "longestBlockMs": 41.8,
+  "unrelatedQueryMs": {
+   "n": 295,
+   "p50": 0.5,
+   "p95": 2.1,
+   "max": 3.2
+  },
+  "peakRssMB": 963,
+  "riseMB": 0
+ },
+ "readerRepeatVisits": {
+  "findRelatedMs": {
+   "n": 20,
+   "p50": 0.9,
+   "p95": 1,
+   "max": 1
+  },
+  "longestBlockMs": 2.3,
+  "unrelatedQueryMs": {
+   "n": 12,
+   "p50": 1,
+   "p95": 2,
+   "max": 2
+  },
+  "peakRssMB": 963,
+  "riseMB": 0
+ },
+ "readerColdAfterRestart": {
+  "ms": 10942.8,
+  "longestBlockMs": 47.8,
+  "unrelatedQueryMs": {
+   "n": 218,
+   "p50": 0.7,
+   "p95": 1.9,
+   "max": 26.4
+  },
+  "peakRssMB": 1521,
+  "riseMB": 644
+ },
+ "host": {
+  "workerRequests": 1,
+  "workersStarted": 1,
+  "inline": 0,
+  "running": true
+ },
+ "previousImplementationOnServerThread": {
+  "loadIndexMs": 7422.9,
+  "firstVisitMs": {
+   "n": 20,
+   "p50": 1637.8,
+   "p95": 3805.3,
+   "max": 3805.3
+  },
+  "longestBlockMs": 7414.9,
+  "unrelatedQueryMs": {
+   "n": 40,
+   "p50": 349.3,
+   "p95": 3784,
+   "max": 7375.4
+  },
+  "peakRssMB": 1877,
+  "riseMB": 404
+ },
+ "equivalence": {
+  "conversations": 20,
+  "identical": 20
+ }
+}

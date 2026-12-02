@@ -7,6 +7,7 @@ export const NAV_ITEMS = [
   { href: "/conversations", label: "Conversations" },
   { href: "/search", label: "Search" },
   { href: "/map", label: "Map" },
+  { href: "/graph", label: "Graph" },
   { href: "/import", label: "Import" },
   { href: "/settings", label: "Settings" },
 ] as const;

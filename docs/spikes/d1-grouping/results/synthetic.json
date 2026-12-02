@@ -1,0 +1,1019 @@
+{
+  "dev": {
+    "version": 1,
+    "conversations": 94,
+    "topicCut": 0.79,
+    "similarity": {
+      "allPairsMean": -0.0107,
+      "randomPairP90": 0.1398
+    },
+    "variants": {
+      "current": {
+        "themeCut": 0.93,
+        "minThemeSize": 2,
+        "themes": 12,
+        "topics": 25,
+        "themeSizeShares": [
+          0.1915,
+          0.1596,
+          0.1277,
+          0.0957,
+          0.0745,
+          0.0745,
+          0.0745,
+          0.0638,
+          0.0426,
+          0.0319,
+          0.0319,
+          0.0319
+        ],
+        "largestTwoShare": 0.3511,
+        "coverage": {
+          "inTopics": 0.8617,
+          "loose": 0.1383,
+          "smallGroups": 0,
+          "alone": 0,
+          "unsorted": 0
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.18,
+          "perTheme": [
+            0.1309,
+            0.163,
+            0.1647,
+            0.1391,
+            0.2442,
+            0.1742,
+            0.1639,
+            0.185,
+            0.2261,
+            0.3491,
+            0.2248,
+            0.359
+          ]
+        },
+        "margin": {
+          "negative": 11,
+          "negativeShare": 0.117,
+          "negativeSharePerTheme": [
+            0.3333,
+            0.2,
+            0.0833,
+            0.1111,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": -0.0075,
+            "p50": 0.0848,
+            "p90": 0.2053,
+            "p99": 0.2946,
+            "max": 0.2946
+          }
+        },
+        "weakFitShare": 0.3617
+      },
+      "max20": {
+        "themeCut": 0.87,
+        "minThemeSize": 2,
+        "themes": 20,
+        "topics": 25,
+        "themeSizeShares": [
+          0.0957,
+          0.0851,
+          0.0851,
+          0.0745,
+          0.0745,
+          0.0745,
+          0.0532,
+          0.0532,
+          0.0426,
+          0.0426,
+          0.0426,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0213,
+          0.0213,
+          0.0213
+        ],
+        "largestTwoShare": 0.1808,
+        "coverage": {
+          "inTopics": 0.8617,
+          "loose": 0.117,
+          "smallGroups": 0,
+          "alone": 0.0213,
+          "unsorted": 0
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.2519,
+          "perTheme": [
+            0.2092,
+            0.2954,
+            0.2034,
+            0.2442,
+            0.1727,
+            0.2771,
+            0.2447,
+            0.2367,
+            0.2468,
+            0.2261,
+            0.2857,
+            0.3491,
+            0.2227,
+            0.2248,
+            0.2408,
+            0.4664,
+            0.359,
+            0.2461,
+            0.2363,
+            0.2238
+          ]
+        },
+        "margin": {
+          "negative": 2,
+          "negativeShare": 0.0217,
+          "negativeSharePerTheme": [
+            0,
+            0,
+            0,
+            0,
+            0.1429,
+            0,
+            0,
+            0.2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": 0.0241,
+            "p50": 0.1099,
+            "p90": 0.2285,
+            "p99": 0.4798,
+            "max": 0.4798
+          }
+        },
+        "weakFitShare": 0.0217
+      },
+      "max30": {
+        "themeCut": 0.8,
+        "minThemeSize": 2,
+        "themes": 26,
+        "topics": 25,
+        "themeSizeShares": [
+          0.0851,
+          0.0638,
+          0.0532,
+          0.0426,
+          0.0426,
+          0.0426,
+          0.0426,
+          0.0426,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0319,
+          0.0213,
+          0.0213,
+          0.0213,
+          0.0213,
+          0.0213,
+          0.0213,
+          0.0213,
+          0.0213
+        ],
+        "largestTwoShare": 0.1489,
+        "coverage": {
+          "inTopics": 0.8617,
+          "loose": 0.0426,
+          "smallGroups": 0,
+          "alone": 0.0957,
+          "unsorted": 0
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.3104,
+          "perTheme": [
+            0.2954,
+            0.3146,
+            0.3194,
+            0.3839,
+            0.2787,
+            0.3206,
+            0.2857,
+            0.2714,
+            0.4022,
+            0.3491,
+            0.2227,
+            0.3985,
+            0.2248,
+            0.2809,
+            0.329,
+            0.4664,
+            0.359,
+            0.315,
+            0.2461,
+            0.2363,
+            0.3171,
+            0.217,
+            0.2065,
+            0.2238,
+            0.3606,
+            0.3596
+          ]
+        },
+        "margin": {
+          "negative": 0,
+          "negativeShare": 0,
+          "negativeSharePerTheme": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": 0.0339,
+            "p50": 0.14,
+            "p90": 0.2629,
+            "p99": 0.4569,
+            "max": 0.4569
+          }
+        },
+        "weakFitShare": 0
+      },
+      "coherent": {
+        "themeCut": 0.93,
+        "minThemeSize": 3,
+        "themes": 12,
+        "topics": 22,
+        "themeSizeShares": [
+          0.1277,
+          0.1277,
+          0.117,
+          0.0851,
+          0.0745,
+          0.0745,
+          0.0745,
+          0.0638,
+          0.0426,
+          0.0319,
+          0.0319,
+          0.0319
+        ],
+        "largestTwoShare": 0.2554,
+        "coverage": {
+          "inTopics": 0.7553,
+          "loose": 0.1277,
+          "smallGroups": 0,
+          "alone": 0,
+          "unsorted": 0.117
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.2006,
+          "perTheme": [
+            0.1797,
+            0.2054,
+            0.1807,
+            0.1441,
+            0.2442,
+            0.1742,
+            0.1639,
+            0.185,
+            0.2261,
+            0.3491,
+            0.2248,
+            0.359
+          ]
+        },
+        "margin": {
+          "negative": 2,
+          "negativeShare": 0.0241,
+          "negativeSharePerTheme": [
+            0.0833,
+            0,
+            0.0909,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": 0.0334,
+            "p50": 0.1059,
+            "p90": 0.2253,
+            "p99": 0.2946,
+            "max": 0.2946
+          }
+        },
+        "weakFitShare": 0.241
+      }
+    },
+    "largestThemes": [
+      {
+        "share": 0.1915,
+        "variants": {
+          "current": {
+            "pieces": 1,
+            "pieceShares": [
+              1
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.1309,
+            "negativeShare": 0.3333,
+            "forced": {
+              "count": 6,
+              "outside": 0,
+              "fits": 0,
+              "stillNegative": 1
+            }
+          },
+          "max20": {
+            "pieces": 2,
+            "pieceShares": [
+              0.5,
+              0.4444
+            ],
+            "outsideShare": 0.0556,
+            "withinSimilarity": 0.2065,
+            "negativeShare": 0,
+            "forced": {
+              "count": 6,
+              "outside": 0.1667,
+              "fits": 0.8333,
+              "stillNegative": 0
+            }
+          },
+          "max30": {
+            "pieces": 4,
+            "pieceShares": [
+              0.2778,
+              0.2222,
+              0.1667,
+              0.1667
+            ],
+            "outsideShare": 0.1667,
+            "withinSimilarity": 0.327,
+            "negativeShare": 0,
+            "forced": {
+              "count": 6,
+              "outside": 0.3333,
+              "fits": 0.6667,
+              "stillNegative": 0
+            }
+          },
+          "coherent": {
+            "pieces": 1,
+            "pieceShares": [
+              0.6667
+            ],
+            "outsideShare": 0.3333,
+            "withinSimilarity": 0.1797,
+            "negativeShare": 0.0833,
+            "forced": {
+              "count": 6,
+              "outside": 1,
+              "fits": 0,
+              "stillNegative": 0
+            }
+          }
+        }
+      },
+      {
+        "share": 0.1596,
+        "variants": {
+          "current": {
+            "pieces": 1,
+            "pieceShares": [
+              1
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.163,
+            "negativeShare": 0.2,
+            "forced": {
+              "count": 3,
+              "outside": 0,
+              "fits": 0,
+              "stillNegative": 1
+            }
+          },
+          "max20": {
+            "pieces": 3,
+            "pieceShares": [
+              0.5333,
+              0.2667,
+              0.2
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.2679,
+            "negativeShare": 0,
+            "forced": {
+              "count": 3,
+              "outside": 0,
+              "fits": 1,
+              "stillNegative": 0
+            }
+          },
+          "max30": {
+            "pieces": 3,
+            "pieceShares": [
+              0.5333,
+              0.2,
+              0.2
+            ],
+            "outsideShare": 0.0667,
+            "withinSimilarity": 0.284,
+            "negativeShare": 0,
+            "forced": {
+              "count": 3,
+              "outside": 0.3333,
+              "fits": 0.6667,
+              "stillNegative": 0
+            }
+          },
+          "coherent": {
+            "pieces": 1,
+            "pieceShares": [
+              0.8
+            ],
+            "outsideShare": 0.2,
+            "withinSimilarity": 0.2054,
+            "negativeShare": 0,
+            "forced": {
+              "count": 3,
+              "outside": 1,
+              "fits": 0,
+              "stillNegative": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "test": {
+    "version": 1,
+    "conversations": 453,
+    "topicCut": 0.72,
+    "similarity": {
+      "allPairsMean": -0.0022,
+      "randomPairP90": 0.1495
+    },
+    "variants": {
+      "current": {
+        "themeCut": 0.94,
+        "minThemeSize": 2,
+        "themes": 15,
+        "topics": 94,
+        "themeSizeShares": [
+          0.2031,
+          0.1391,
+          0.1347,
+          0.0949,
+          0.0949,
+          0.0795,
+          0.053,
+          0.0442,
+          0.0397,
+          0.0375,
+          0.0309,
+          0.0221,
+          0.0155,
+          0.0066,
+          0.0044
+        ],
+        "largestTwoShare": 0.3422,
+        "coverage": {
+          "inTopics": 0.8808,
+          "loose": 0.1192,
+          "smallGroups": 0,
+          "alone": 0,
+          "unsorted": 0
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.1692,
+          "perTheme": [
+            0.1634,
+            0.1289,
+            0.1858,
+            0.1682,
+            0.1794,
+            0.1624,
+            0.1509,
+            0.2192,
+            0.1826,
+            0.1504,
+            0.2706,
+            0.1267,
+            0.1988,
+            0.2108,
+            0.216
+          ]
+        },
+        "margin": {
+          "negative": 74,
+          "negativeShare": 0.1634,
+          "negativeSharePerTheme": [
+            0.1196,
+            0.3175,
+            0.1311,
+            0.186,
+            0.1628,
+            0.1944,
+            0.2083,
+            0.15,
+            0.1111,
+            0.1176,
+            0,
+            0.1,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": -0.0323,
+            "p50": 0.074,
+            "p90": 0.1745,
+            "p99": 0.2425,
+            "max": 0.3365
+          }
+        },
+        "weakFitShare": 0.3797
+      },
+      "max20": {
+        "themeCut": 0.91,
+        "minThemeSize": 2,
+        "themes": 20,
+        "topics": 94,
+        "themeSizeShares": [
+          0.181,
+          0.1347,
+          0.0971,
+          0.0949,
+          0.0861,
+          0.0795,
+          0.053,
+          0.0442,
+          0.0419,
+          0.0397,
+          0.0375,
+          0.0287,
+          0.0221,
+          0.0155,
+          0.011,
+          0.0088,
+          0.0066,
+          0.0066,
+          0.0044,
+          0.0044
+        ],
+        "largestTwoShare": 0.3157,
+        "coverage": {
+          "inTopics": 0.8808,
+          "loose": 0.117,
+          "smallGroups": 0,
+          "alone": 0.0022,
+          "unsorted": 0
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.1876,
+          "perTheme": [
+            0.1839,
+            0.1858,
+            0.1789,
+            0.1682,
+            0.2024,
+            0.1624,
+            0.1509,
+            0.2192,
+            0.1722,
+            0.1826,
+            0.1504,
+            0.3031,
+            0.2523,
+            0.1988,
+            0.2258,
+            0.2738,
+            0.2108,
+            0.2594,
+            0.216,
+            0.2387
+          ]
+        },
+        "margin": {
+          "negative": 85,
+          "negativeShare": 0.1881,
+          "negativeSharePerTheme": [
+            0.122,
+            0.1803,
+            0.1591,
+            0.2791,
+            0.1795,
+            0.3333,
+            0.2917,
+            0.15,
+            0.3158,
+            0.2222,
+            0.2941,
+            0,
+            0.1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": -0.0335,
+            "p50": 0.0705,
+            "p90": 0.1641,
+            "p99": 0.2293,
+            "max": 0.3228
+          }
+        },
+        "weakFitShare": 0.2677
+      },
+      "max30": {
+        "themeCut": 0.89,
+        "minThemeSize": 2,
+        "themes": 26,
+        "topics": 94,
+        "themeSizeShares": [
+          0.1766,
+          0.1347,
+          0.0971,
+          0.0861,
+          0.0618,
+          0.0508,
+          0.0442,
+          0.0397,
+          0.0375,
+          0.0331,
+          0.0287,
+          0.0287,
+          0.0287,
+          0.0221,
+          0.0199,
+          0.0177,
+          0.0155,
+          0.0155,
+          0.0132,
+          0.011,
+          0.0088,
+          0.0066,
+          0.0066,
+          0.0044,
+          0.0044,
+          0.0044
+        ],
+        "largestTwoShare": 0.3113,
+        "coverage": {
+          "inTopics": 0.8808,
+          "loose": 0.117,
+          "smallGroups": 0,
+          "alone": 0.0022,
+          "unsorted": 0
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.2064,
+          "perTheme": [
+            0.1885,
+            0.1858,
+            0.1789,
+            0.2024,
+            0.2292,
+            0.2234,
+            0.2192,
+            0.1826,
+            0.1884,
+            0.2366,
+            0.223,
+            0.2209,
+            0.3031,
+            0.2523,
+            0.2327,
+            0.1961,
+            0.1988,
+            0.1846,
+            0.2483,
+            0.2258,
+            0.2738,
+            0.2108,
+            0.2594,
+            0.2687,
+            0.216,
+            0.2387
+          ]
+        },
+        "margin": {
+          "negative": 82,
+          "negativeShare": 0.1814,
+          "negativeSharePerTheme": [
+            0.1875,
+            0.2623,
+            0.2955,
+            0.1795,
+            0.2143,
+            0.1304,
+            0.25,
+            0.2778,
+            0.1765,
+            0.1333,
+            0.2308,
+            0.0769,
+            0,
+            0.1,
+            0,
+            0.125,
+            0,
+            0.1429,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": -0.0326,
+            "p50": 0.0671,
+            "p90": 0.1494,
+            "p99": 0.2138,
+            "max": 0.2837
+          }
+        },
+        "weakFitShare": 0.1615
+      },
+      "coherent": {
+        "themeCut": 0.91,
+        "minThemeSize": 7,
+        "themes": 14,
+        "topics": 67,
+        "themeSizeShares": [
+          0.1611,
+          0.117,
+          0.0839,
+          0.0773,
+          0.0751,
+          0.0596,
+          0.0464,
+          0.0375,
+          0.0331,
+          0.0309,
+          0.0309,
+          0.0287,
+          0.0221,
+          0.0155
+        ],
+        "largestTwoShare": 0.2781,
+        "coverage": {
+          "inTopics": 0.6954,
+          "loose": 0.1236,
+          "smallGroups": 0.0419,
+          "alone": 0.0022,
+          "unsorted": 0.1369
+        },
+        "withinSimilarity": {
+          "weightedMean": 0.2131,
+          "perTheme": [
+            0.2041,
+            0.2173,
+            0.2066,
+            0.2045,
+            0.233,
+            0.2035,
+            0.1568,
+            0.2626,
+            0.2128,
+            0.2163,
+            0.1706,
+            0.3031,
+            0.2523,
+            0.1988
+          ]
+        },
+        "margin": {
+          "negative": 9,
+          "negativeShare": 0.0243,
+          "negativeSharePerTheme": [
+            0.0137,
+            0.0377,
+            0.0526,
+            0,
+            0.0294,
+            0,
+            0.0952,
+            0,
+            0.0667,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantiles": {
+            "p10": 0.0278,
+            "p50": 0.1134,
+            "p90": 0.2145,
+            "p99": 0.268,
+            "max": 0.3197
+          }
+        },
+        "weakFitShare": 0.1213
+      }
+    },
+    "largestThemes": [
+      {
+        "share": 0.2031,
+        "variants": {
+          "current": {
+            "pieces": 1,
+            "pieceShares": [
+              1
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.1634,
+            "negativeShare": 0.1196,
+            "forced": {
+              "count": 11,
+              "outside": 0,
+              "fits": 0,
+              "stillNegative": 1
+            }
+          },
+          "max20": {
+            "pieces": 2,
+            "pieceShares": [
+              0.8913,
+              0.1087
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.1913,
+            "negativeShare": 0.1196,
+            "forced": {
+              "count": 11,
+              "outside": 0,
+              "fits": 0.4545,
+              "stillNegative": 0.5455
+            }
+          },
+          "max30": {
+            "pieces": 3,
+            "pieceShares": [
+              0.8696,
+              0.1087,
+              0.0217
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.1971,
+            "negativeShare": 0.1739,
+            "forced": {
+              "count": 11,
+              "outside": 0,
+              "fits": 0.5455,
+              "stillNegative": 0.4545
+            }
+          },
+          "coherent": {
+            "pieces": 2,
+            "pieceShares": [
+              0.7935,
+              0.1087
+            ],
+            "outsideShare": 0.0978,
+            "withinSimilarity": 0.2099,
+            "negativeShare": 0.012,
+            "forced": {
+              "count": 11,
+              "outside": 0.3636,
+              "fits": 0.6364,
+              "stillNegative": 0
+            }
+          }
+        }
+      },
+      {
+        "share": 0.1391,
+        "variants": {
+          "current": {
+            "pieces": 1,
+            "pieceShares": [
+              1
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.1289,
+            "negativeShare": 0.3175,
+            "forced": {
+              "count": 20,
+              "outside": 0,
+              "fits": 0,
+              "stillNegative": 1
+            }
+          },
+          "max20": {
+            "pieces": 2,
+            "pieceShares": [
+              0.6984,
+              0.3016
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.1768,
+            "negativeShare": 0.2063,
+            "forced": {
+              "count": 20,
+              "outside": 0,
+              "fits": 0.5,
+              "stillNegative": 0.5
+            }
+          },
+          "max30": {
+            "pieces": 3,
+            "pieceShares": [
+              0.6984,
+              0.2063,
+              0.0952
+            ],
+            "outsideShare": 0,
+            "withinSimilarity": 0.1942,
+            "negativeShare": 0.2222,
+            "forced": {
+              "count": 20,
+              "outside": 0,
+              "fits": 0.65,
+              "stillNegative": 0.35
+            }
+          },
+          "coherent": {
+            "pieces": 2,
+            "pieceShares": [
+              0.6032,
+              0.2222
+            ],
+            "outsideShare": 0.1746,
+            "withinSimilarity": 0.2092,
+            "negativeShare": 0.0385,
+            "forced": {
+              "count": 20,
+              "outside": 0.45,
+              "fits": 0.45,
+              "stillNegative": 0.1
+            }
+          }
+        }
+      }
+    ]
+  }
+}
