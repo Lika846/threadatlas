@@ -79,7 +79,7 @@ test("the Graph item opens the landscape; find a conversation, its measured link
   const href = (await message.getAttribute("href"))!;
   expect(href).toMatch(new RegExp(`^/conversations/${id("graph-chain-0")}(\\?page=\\d+)?#m-\\d+$`));
   await message.click();
-  await expect(p).toHaveURL(new RegExp(`${href.replace(/[?]/g, "\\?")}$`));
+  await expect(p).toHaveURL(new URL(href, baseURL).href);
   await expect(p.locator("article[data-linked]")).toHaveCount(1);
   await guards.assertClean();
 });

@@ -69,7 +69,7 @@ test("from the conversation page: the graph, why each link exists, and the messa
   const href = (await passage.getAttribute("href"))!;
   expect(href).toMatch(new RegExp(`^/conversations/${id("graph-chain-1")}(\\?page=\\d+)?#m-\\d+$`));
   await passage.click();
-  await expect(p).toHaveURL(new RegExp(`${href.replace(/[?]/g, "\\?")}$`));
+  await expect(p).toHaveURL(new URL(href, baseURL).href);
   await expect(p.locator("article[data-linked]")).toHaveCount(1);
   noTitle(p.url());
   await guards.assertClean();
