@@ -10,7 +10,7 @@ reconstructed rules (R…). The decisions that shaped the product are summarised
 the sections that other documents cite (*M1 exit audit*, *M2.0 spike*, *M2 exit check*,
 *Prisma verification*, *Migrating an existing database*) are kept here in short form.
 
-_Last updated: 2026-12-02_
+_Last updated: 2026-12-04_
 
 ## Status
 
@@ -27,7 +27,7 @@ _Last updated: 2026-12-02_
 | G2 — Rediscover | ⚪ Next major phase; not started (proposal first) |
 | G3 — Timeline | ⚪ Planned, after G2 |
 | M6 — Assistant over your archive | ⚪ Not started |
-| M7 — Portfolio release | ✅ 0.1.0 published (2026-11-20). The section map, research phase and graph are prepared as the next public update (2026-12-02), not yet published |
+| M7 — Portfolio release | ✅ 0.1.0 published (2026-11-20). The section map, research phase and graph published as a public update (2026-12-02); CodeQL test fix (2026-12-03). See *Public update, CodeQL and maintenance* |
 
 ## What works
 
@@ -240,6 +240,33 @@ tables, indexes and triggers, unchanged data, `migrate status`, `npm run db:chec
 - **Fresh clone:** install, `npm run check` and the e2e suite pass on macOS with Node 24.
   Not yet run on Linux.
 
+### Public update, CodeQL and maintenance (2026-12-02 to 2026-12-04)
+
+- **G1 public update (2026-12-02):** the section map, the research phase and the knowledge
+  graph with the Graph page's landscape were published as one consolidated commit on the public
+  repository. Before publishing, the exact public tree was tested in a clean repository holding
+  only the public history and that commit (`npm ci`, `npm run check`, the e2e suite); CI and
+  CodeQL passed on GitHub.
+- **CodeQL (2026-12-03):** two `js/incomplete-sanitization` alerts in end-to-end tests
+  (`e2e/graph.spec.ts`, `e2e/landscape.spec.ts`: a regular expression built from a link's
+  address, escaping only `?`). The tests now compare the full URL, resolved against the base
+  URL, for equality: stricter than the old suffix match, with nothing to escape. Test code
+  only. Published after the same clean-repository verification (check 2,133 passed, 15
+  skipped; e2e 121 passed, 1 opt-in benchmark skipped); CI and CodeQL passed and GitHub marks
+  both alerts fixed. No code-scanning alerts are open (two earlier test-only `js/bad-tag-filter`
+  alerts were dismissed as test code on 2026-11-23).
+- **Import privacy test isolation (2026-12-04, test only):** the test that proves no raw
+  export is stored ran the import inside the test worker and watched the shared system temp
+  directory, so a parallel worker's SQLite temp file could fail it (seen once under heavy
+  load; reproduced on demand by creating `etilqs_*` files during the test). The import now
+  runs in a child process whose temp directory (`TMPDIR`, `SQLITE_TMPDIR`) and database are
+  in a directory of its own. The check itself is unchanged (no canary in the database file,
+  the stored text present, no file besides the empty write lock), and a negative control
+  makes the child leave the raw export in its temp directory and requires the check to
+  report it, which also proves the redirect takes effect. Under the same temp-file noise
+  the old test failed and the new one passed 3 of 3 runs.
+- **Dependency maintenance (2026-12-04):** see `minimatch` under *Known issues* (deferred).
+
 ## Known issues
 
 - **Intermittent e2e failure: `e2e/semantic-lifecycle.spec.ts:148`** ("a normal shutdown
@@ -277,7 +304,8 @@ tables, indexes and triggers, unchanged data, `migrate status`, `npm run db:chec
 - **npm audit** (2026-12-02, after updating `cross-spawn` 7.0.6 → 7.1.2 in the lockfile,
   which fixed GHSA-ghv9-86vm-4v8m): 11 advisories remain in 3 packages (npm counts 12 affected
   packages including their dependents: 5 high, 7 moderate, none critical), each checked against
-  its dependency path. None is in code the app runs while serving:
+  its dependency path; unchanged when rechecked on 2026-12-04. None is in code the app runs
+  while serving:
   - **`adm-zip` 0.5.18** (high; GHSA-xcpc-8h2w-3j85, GHSA-vwc7-r8mq-g2x9, GHSA-7q85-xj36-vmfc,
     GHSA-rcw4-f5rp-g42v, GHSA-j5f4-cc29-5x44, GHSA-p634-w6r4-rjp2, GHSA-c6fg-446q-cg94,
     GHSA-8238-w5pm-2374; all ≤ 0.6.0). Path: `onnxruntime-node` 1.23.2 → `adm-zip`. Used only by
@@ -290,8 +318,17 @@ tables, indexes and triggers, unchanged data, `migrate status`, `npm run db:chec
     (`npm run db:*`) to read this repository's `prisma.config.ts`; `@prisma/config` doesn't use
     `Schema.TemplateLiteral`, and the app's Prisma Client doesn't load it. npm's only offered
     fix is a downgrade to Prisma 6.
-  - **`minimatch` 3.x** under `@typescript-eslint/typescript-estree` (moderate;
-    GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). Lint tooling only, on this repository's files.
+  - **`minimatch` 10.2.6** (moderate; GHSA-g3hv-75wg-m249, fixed in 11.0.1, and
+    GHSA-c859-jr93-m5j4, fixed in 11.0.8). Path: `eslint-config-next` 16.4.6 →
+    `typescript-eslint` 8.72.1 → `@typescript-eslint/typescript-estree`, which requires
+    `minimatch ^10.2.2`; the `minimatch` 3.1.5 used by ESLint itself is outside both ranges.
+    Lint tooling only: typescript-estree matches this repository's file paths against its own
+    configured patterns (`allowDefaultProject`). **Deferred (checked 2026-12-04):** no patched
+    10.x exists, so a lockfile update of `minimatch` alone cannot fix it, and forcing 11.x
+    under 8.72.1 would break its declared range. The fix is `typescript-eslint` ≥ 8.73.0
+    (which requires `minimatch ^11.0.1`, and is allowed by eslint-config-next's `^8.56.0`):
+    a minor update of the whole typescript-eslint package family, so of the linter itself,
+    which is broader than this maintenance round and is left for a separate, reviewed update.
 - **Not yet done:** an automated accessibility audit (the tests check landmarks, the skip
   link, keyboard order, focus and colour contrast by hand or by measurement); a real screen
   reader, Safari, Firefox and touch devices.

@@ -2,6 +2,7 @@
 // spawn.ts through vitest.child.config.mts; configured by CHILD_* variables.
 // Uses temporary databases only: the client's isolation guard applies.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { it } from "vitest";
 import { createPrismaClient, createWriterClient } from "../../../src/lib/db/client";
@@ -176,6 +177,9 @@ it("child task", async () => {
     const text = fs.readFileSync(env.CHILD_EXPORT!, "utf8");
     const parsed = validateExportText(text);
     if (!parsed.ok) throw new Error("child export must parse");
+    // Negative control for the privacy test: simulates a regression that spills the raw
+    // upload into the importing process's temp directory, which the test must detect.
+    if (env.CHILD_SPILL_RAW_EXPORT === "1") fs.writeFileSync(path.join(os.tmpdir(), "raw-export-copy.json"), text);
     const writer = createWriterClient({ env });
     const outcome = await importAdapterResult(
       parsed,

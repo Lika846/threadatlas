@@ -1,9 +1,10 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import util from "node:util";
 import Database from "better-sqlite3";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, inject, it, vi } from "vitest";
 import { ALL_FIXTURES, fixtureText } from "../../../tests/helpers/fixtures";
 import { batchRow, dumpConversations, dumpExact, importText, partialConversations, totalChanges } from "../../../tests/helpers/import";
 import { BASE_TIME, exportText, syntheticConversation, syntheticExport, type SyntheticOptions } from "../../../tests/helpers/synthetic-export";
@@ -500,41 +501,96 @@ describe("privacy", () => {
     expect(out).toEqual([]);
   });
 
-  it("no raw export is stored: unknown fields and rejected entries never reach the database file", async () => {
-    const canaries = ["synthetic-file-entry-canary-1", "synthetic-conv-field-canary-2", "synthetic-node-field-canary-3", "synthetic-message-meta-canary-4"];
-    const dir = path.dirname(t.file);
-    const dirBefore = new Set(fs.readdirSync(dir));
-    const tmpBefore = new Set(fs.readdirSync(os.tmpdir()));
-    const o = await importText(
-      exportText([
-        canaries[0],
-        conv("k", {
-          tag: "stored-text-marker",
-          extra: { unknown_field: canaries[1] },
-          nodeExtra: { node_unknown: canaries[2] },
-          messageExtra: { metadata: { private_note: canaries[3] } },
-        }),
-      ]),
-      deps,
-    );
-    expect(o.counts).toMatchObject({ added: 1, skipped: 1 });
-    await t.db.$disconnect();
-    const bytes = fs.readFileSync(t.file);
-    expect(bytes.includes(Buffer.from("stored-text-marker"))).toBe(true); // the scan works
-    for (const c of canaries) expect(bytes.includes(Buffer.from(c))).toBe(false);
-    // Only this database's own files: other test files create databases in the
-    // same directory in parallel. While held, the lock has a transient
-    // `.lock-journal`, removed on release.
-    const own = path.basename(t.file);
-    const added = fs.readdirSync(dir).filter((f) => !dirBefore.has(f) && f.startsWith(own));
-    expect(added).toEqual([path.basename(lockPathFor(t.file))]);
-    expect(fs.statSync(lockPathFor(t.file)).size).toBe(0);
-    // Other test files create their own `threadatlas-<purpose>-XXXXXX` directories (mkdtemp) in
-    // parallel; those are not this import's. Anything else matching is.
-    const otherTestDir = (f: string) => /^threadatlas-[a-z0-9-]+-[A-Za-z0-9]{6}$/.test(f) && fs.statSync(path.join(os.tmpdir(), f), { throwIfNoEntry: false })?.isDirectory() !== false;
-    const tmpAdded = fs.readdirSync(os.tmpdir()).filter((f) => !tmpBefore.has(f) && /threadatlas|prisma|sqlite|etilqs/i.test(f) && !otherTestDir(f));
-    expect(tmpAdded).toEqual([]);
-  });
+  // No raw export is stored. The import runs in a child process whose temp directory
+  // (TMPDIR, SQLITE_TMPDIR) and database live in a directory of their own, so everything the
+  // importing process writes there is its own: parallel test workers, which share the system
+  // temp directory, cannot add files to it. (Earlier the import ran in this worker and the
+  // check scanned the shared temp directory, where another worker's SQLite temp file could
+  // appear mid-test and fail it.)
+  const CANARIES = ["synthetic-file-entry-canary-1", "synthetic-conv-field-canary-2", "synthetic-node-field-canary-3", "synthetic-message-meta-canary-4"];
+  const PRIVACY_EXPORT = () =>
+    exportText([
+      CANARIES[0],
+      conv("k", {
+        tag: "stored-text-marker",
+        extra: { unknown_field: CANARIES[1] },
+        nodeExtra: { node_unknown: CANARIES[2] },
+        messageExtra: { metadata: { private_note: CANARIES[3] } },
+      }),
+    ]);
+
+  /** Imports PRIVACY_EXPORT in an isolated child process; returns what the check needs. */
+  async function isolatedImport(vars: Record<string, string>, whileRunning: () => void = () => {}) {
+    const own = fs.mkdtempSync(path.join(os.tmpdir(), "threadatlas-import-privacy-"));
+    const io = fs.mkdtempSync(path.join(os.tmpdir(), "threadatlas-import-privacy-io-"));
+    try {
+      const dbFile = path.join(own, "import.db");
+      fs.copyFileSync(inject("templateDb"), dbFile);
+      const before = fs.readdirSync(own);
+      fs.writeFileSync(path.join(io, "export.json"), PRIVACY_EXPORT());
+      const out = path.join(io, "out.json");
+      const child = spawnChild(dbFile, {
+        CHILD_TASK: "import",
+        CHILD_EXPORT: path.join(io, "export.json"),
+        CHILD_OUT: out,
+        TMPDIR: own,
+        SQLITE_TMPDIR: own,
+        ...vars,
+      });
+      try {
+        whileRunning();
+        expect(await child.exited).toEqual({ code: 0, signal: null });
+      } finally {
+        await killChild(child);
+      }
+      const outcome = JSON.parse(fs.readFileSync(out, "utf8")) as ImportOutcome;
+      const bytes = fs.readFileSync(dbFile);
+      // Every entry the importing process added to its own directory, except the write lock
+      // (empty, kept between imports; its transient `-journal` is removed on release).
+      const lock = path.basename(lockPathFor(dbFile));
+      const added = fs.readdirSync(own, { recursive: true, encoding: "utf8" }).filter((f) => !before.includes(f)).sort();
+      const leftovers = added.filter((f) => !(f === lock && fs.statSync(path.join(own, f)).size === 0));
+      const leaked = (f: string) => {
+        const p = path.join(own, f);
+        if (!fs.statSync(p).isFile()) return false;
+        const b = fs.readFileSync(p);
+        return CANARIES.some((c) => b.includes(Buffer.from(c)));
+      };
+      return { outcome, bytes, added, lock, leftovers, leakedFiles: leftovers.filter(leaked) };
+    } finally {
+      fs.rmSync(own, { recursive: true, force: true });
+      fs.rmSync(io, { recursive: true, force: true });
+    }
+  }
+
+  it("no raw export is stored: unknown fields and rejected entries never reach the database or a temp file", async () => {
+    // Files that parallel workers create in the shared temp directory while the import runs,
+    // named like the ones that used to fail this test (SQLite temp files, test databases).
+    const noise = [`etilqs_${randomUUID()}`, `threadatlas-noise-${randomUUID()}.db`].map((f) => path.join(os.tmpdir(), f));
+    try {
+      const r = await isolatedImport({}, () => {
+        for (const f of noise) fs.writeFileSync(f, "unrelated parallel test file");
+      });
+      expect(r.outcome.counts).toMatchObject({ added: 1, skipped: 1 });
+      expect(r.bytes.includes(Buffer.from("stored-text-marker"))).toBe(true); // the scan works
+      for (const c of CANARIES) expect(r.bytes.includes(Buffer.from(c))).toBe(false);
+      expect(r.added).toEqual([r.lock]);
+      expect(r.leftovers).toEqual([]);
+      // The unrelated files existed during the check and did not affect it.
+      for (const f of noise) expect(fs.existsSync(f)).toBe(true);
+    } finally {
+      for (const f of noise) fs.rmSync(f, { force: true });
+    }
+  }, 60_000);
+
+  it("negative control: a raw export the importing process leaves in its temp directory is detected", async () => {
+    // Also proves that the child's os.tmpdir() is the isolated directory, so the check above
+    // watches the temp directory the import really uses.
+    const r = await isolatedImport({ CHILD_SPILL_RAW_EXPORT: "1" });
+    expect(r.outcome.counts).toMatchObject({ added: 1, skipped: 1 });
+    expect(r.leftovers).toEqual(["raw-export-copy.json"]);
+    expect(r.leakedFiles).toEqual(["raw-export-copy.json"]);
+  }, 60_000);
 
   it("stores only a sanitised base name for the upload", async () => {
     const parsed = validateExportText(exportText(syntheticExport(1)));
