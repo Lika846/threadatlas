@@ -32,7 +32,17 @@ const row = (over: Partial<BatchRow> = {}): BatchRow => ({
   ...over,
 });
 const render = async () => renderToStaticMarkup(await LastImport());
-const text = (html: string) => html.replace(/<[^>]+>/g, "");
+// Visible text of the markup, for the assertions only (never rendered). The tag removal repeats
+// until nothing changes, so no tag can be left over from a nested one (CodeQL).
+const text = (html: string) => {
+  let out = html;
+  let previous;
+  do {
+    previous = out;
+    out = out.replace(/<[^>]+>/g, "");
+  } while (out !== previous);
+  return out;
+};
 
 beforeEach(() => {
   state.rows = [];
