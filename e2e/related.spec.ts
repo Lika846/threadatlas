@@ -132,6 +132,11 @@ test("reading: related conversations beside the conversation on wide screens, af
     const aside = p.getByRole("complementary", { name: "Related conversations" });
     const firstMessage = p.locator("main article").first();
     await expect(aside.locator("ol > li > a").first()).toBeVisible();
+    // Dates never break in the middle, and keeping them whole makes nothing overflow (UX audit F18).
+    const lines = await p.locator("time[datetime]").evaluateAll((ts) => ts.map((t) => t.getClientRects().length));
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.every((n) => n === 1)).toBe(true);
+    expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     const [a, m] = [(await aside.boundingBox())!, (await firstMessage.boundingBox())!];
     if (viewport.width >= 1024) {
       expect(a.x).toBeGreaterThan(m.x + m.width - 1); // a column to the right

@@ -9,14 +9,17 @@ import { atlasHref, baseOf, themeCount, topicName, type AtlasParams, type Select
  * with a keyboard, a screen reader and without JavaScript.
  */
 
-const ITEM =
-  "flex items-baseline gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:hover:bg-neutral-800";
-const CURRENT = "bg-neutral-900 font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200";
+const ITEM = "flex items-baseline gap-2 rounded-md px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+// Hover backgrounds are in exactly one of these two (UX audit F21): with both on one element,
+// the generated CSS order decided, and in dark mode the current item's dark text sat on the
+// other items' dark hover background.
+export const OUTLINE_OTHER = "hover:bg-neutral-100 dark:hover:bg-neutral-800";
+export const OUTLINE_CURRENT = "bg-neutral-900 font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200";
 const COUNT = "ml-auto shrink-0 text-xs tabular-nums opacity-80";
 
 function Item({ href, current, label, count, title }: { href: string; current: boolean; label: string; count: number; title?: string }) {
   return (
-    <Link href={href} scroll={false} title={title} aria-current={current ? "page" : undefined} className={`${ITEM} ${current ? CURRENT : ""}`}>
+    <Link href={href} scroll={false} title={title} aria-current={current ? "page" : undefined} className={`${ITEM} ${current ? OUTLINE_CURRENT : OUTLINE_OTHER}`}>
       <span className="min-w-0 break-words">{label}</span>
       <span className={COUNT}>{count.toLocaleString("en-US")}</span>
     </Link>

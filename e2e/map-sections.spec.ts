@@ -111,7 +111,7 @@ test("a conversation is found through its main theme and the themes it touches o
 test("every link keeps the grouping as you move around; no section key reaches a URL", async ({ page }) => {
   const visited: string[] = [];
   page.on("framenavigated", (f) => f === page.mainFrame() && visited.push(f.url()));
-  const scopes = [page.getByTestId("atlas-outline"), page.getByTestId("atlas-panel"), page.getByTestId("topic-map"), page.getByRole("navigation", { name: "Map view" })];
+  const scopes = [page.getByTestId("atlas-outline"), page.getByTestId("atlas-panel"), page.getByTestId("topic-map"), page.getByRole("navigation", { name: "Mind map view" })];
   const mapLinks = async () => {
     const out: string[][] = [];
     for (const scope of scopes) out.push(await scope.locator("a[href^='/map']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!)));
@@ -227,7 +227,7 @@ test("phones and 200% zoom: the switch and the lists fit; the map tab keeps the 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     if (viewport.width === 375) await shot(page, "5-phone");
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.getByRole("navigation", { name: "Map view" }).getByRole("link", { name: "Map" }).click();
+    await page.getByRole("navigation", { name: "Mind map view" }).getByRole("link", { name: "Mind map" }).click();
     await expect(page).toHaveURL((u) => `${u.pathname}${u.search}` === `${href}&view=map`);
     await expect(page.getByTestId("topic-map")).toBeVisible();
     await context.close();

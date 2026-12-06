@@ -17,7 +17,7 @@ import { NamingSwitch } from "./naming-switch";
 import { TopicMapView, type AtlasMapData } from "./topic-map";
 import { LINK, NOTE } from "@/components/styles";
 
-export const metadata: Metadata = { title: "Map" };
+export const metadata: Metadata = { title: "Mind map" };
 
 // Reads the database on every request; never prerendered at build time.
 export const dynamic = "force-dynamic";
@@ -65,7 +65,7 @@ function NotIndexedYet({ count }: { count: number }) {
   return (
     <p className={NOTE_BOX}>
       {count.toLocaleString("en-US")} {count === 1 ? "conversation isn't" : "conversations aren't"} indexed yet, so{" "}
-      {count === 1 ? "it isn't" : "they aren't"} on the map.{" "}
+      {count === 1 ? "it isn't" : "they aren't"} on the mind map.{" "}
       <Link href="/import" className={LINK}>
         Index {count === 1 ? "it" : "them"} on the Import page
       </Link>
@@ -125,7 +125,7 @@ export default async function MapPage({ searchParams }: { searchParams: Promise<
   // it is prepared in a worker thread, which can take seconds: `atlas-host.ts`).
   return (
     <div data-layout="wide">
-      <h1 className="text-3xl font-semibold tracking-tight">Map</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Mind map</h1>
       <p className="mt-2 max-w-prose text-neutral-600 dark:text-neutral-400">
         Your conversations grouped by meaning into themes and topics, in any language. A rough guide for exploring, not categories.
       </p>
@@ -139,7 +139,7 @@ export default async function MapPage({ searchParams }: { searchParams: Promise<
         key={params.method === "sections" ? `sections:${params.config}` : params.method}
         fallback={
           <p role="status" className="mt-6 text-neutral-600 dark:text-neutral-400" data-testid="atlas-preparing">
-            Preparing the map…
+            Preparing the mind map…
           </p>
         }
       >
@@ -178,7 +178,7 @@ async function AtlasBody({ params: requested, experiments }: { params: AtlasPara
     return (
       <>
         <p role="alert" className="mt-6">
-          {failure === "tree" ? "The map couldn't be prepared this time; it will be tried again in a few minutes." : "The map is not available: the database could not be read."}
+          {failure === "tree" ? "The mind map couldn't be prepared this time; it will be tried again in a few minutes." : "The mind map is not available: the database could not be read."}
         </p>
       </>
     );
@@ -187,7 +187,7 @@ async function AtlasBody({ params: requested, experiments }: { params: AtlasPara
       <>
         <EmptyState title="Nothing to map yet">
           <p>
-            The map shows your conversations after you{" "}
+            The mind map shows your conversations after you{" "}
             <Link href="/import" className={LINK}>
               import a ChatGPT export
             </Link>
@@ -219,13 +219,13 @@ async function AtlasBody({ params: requested, experiments }: { params: AtlasPara
     <>
       {atlas.fallback && <FallbackNote fallback={atlas.fallback} />}
       {atlas.ungrouped.length > 0 && <NotIndexedYet count={atlas.ungrouped.length} />}
-      <nav aria-label="Map view" className="mt-4 flex flex-wrap gap-1 lg:hidden">
+      <nav aria-label="Mind map view" className="mt-4 flex flex-wrap gap-1 lg:hidden">
         <Link href={atlasHref({ ...params, view: "list", all: false })} scroll={false} aria-current={!showMap ? "page" : undefined} className={tabClass(!showMap)}>
           List
         </Link>
         {/* The map starts low on small screens and at 200% zoom: `#map` scrolls it into view. */}
         <Link href={`${atlasHref({ ...params, view: "map", all: false })}#map`} aria-current={showMap ? "page" : undefined} className={tabClass(showMap)}>
-          Map
+          Mind map
         </Link>
       </nav>
       <div className="mt-4 gap-6 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)_20rem]">
@@ -264,7 +264,7 @@ async function AtlasBody({ params: requested, experiments }: { params: AtlasPara
         </div>
         <div id="map" className={`${mapClass} scroll-mt-2`}>
           <noscript>
-            <p className={NOTE_BOX}>The map needs JavaScript; the list next to it has the same themes and topics.</p>
+            <p className={NOTE_BOX}>The mind map needs JavaScript; the list next to it has the same themes and topics.</p>
           </noscript>
           <TopicMapView data={mapData(atlas, params, selection, details)} className="h-[70vh] min-h-[24rem] lg:h-[calc(100vh-14rem)]" />
         </div>

@@ -145,8 +145,24 @@ export async function acquireIndexerLock(dbPath: string, opts: { attempts?: numb
  * Never creates the lock file: a missing file means nobody holds the lock. "unknown"
  * when the lock could not be checked safely.
  */
-export function probeIndexerLock(dbPath: string): "held" | "free" | "unknown" {
-  const lockPath = indexLockPathFor(dbPath);
+export function probeIndexerLock(dbPath: string): LockProbe {
+  return probeFileLock(indexLockPathFor(dbPath));
+}
+
+/**
+ * Liveness probe of the write lock, the same way: one attempt, released at once, never
+ * creates the lock file. "held" means an import, a delete-all or one of the indexer's short
+ * writes is running. The import page uses it to tell a running import from one that
+ * stopped (UX audit F1). An import or delete-all that starts during the probe waits for it
+ * (`IMPORT_LOCK_WAIT_MS`).
+ */
+export function probeWriteLock(dbPath: string): LockProbe {
+  return probeFileLock(lockPathFor(dbPath));
+}
+
+export type LockProbe = "held" | "free" | "unknown";
+
+function probeFileLock(lockPath: string): LockProbe {
   try {
     fs.lstatSync(lockPath);
   } catch (e) {

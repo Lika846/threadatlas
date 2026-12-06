@@ -51,6 +51,11 @@ describe("colour contrast of the shared roles", () => {
     ["focus ring, dark", "blue-400", "neutral-950", 3],
     ["danger button text, light", "white", "red-700", 4.5],
     ["danger button text, dark", "neutral-950", "red-500", 4.5],
+    // The mind map outline's current item, including while hovered (UX audit F21).
+    ["current outline item, light", "white", "neutral-900", 4.5],
+    ["current outline item hovered, light", "white", "neutral-800", 4.5],
+    ["current outline item, dark", "neutral-900", "neutral-100", 4.5],
+    ["current outline item hovered, dark", "neutral-900", "neutral-200", 4.5],
   ] as const)("%s: %s on %s ≥ %d:1", (_label, fg, bg, min) => {
     expect(ratio(fg, bg)).toBeGreaterThanOrEqual(min);
   });
@@ -58,5 +63,19 @@ describe("colour contrast of the shared roles", () => {
   it("neutral-500 alone fails on the dark page (why every use now has a dark variant)", () => {
     expect(ratio("neutral-500", "neutral-950")).toBeLessThan(4.5);
     expect(ratio("neutral-400", "neutral-950")).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe("one hover background per outline item (UX audit F21)", () => {
+  it("the current item's classes set each background once, so CSS order can't pick another", async () => {
+    const { OUTLINE_CURRENT, OUTLINE_OTHER } = await import("../app/map/atlas-outline");
+    for (const cls of [OUTLINE_CURRENT, OUTLINE_OTHER]) {
+      const words = cls.split(/\s+/);
+      expect(words.filter((w) => w.startsWith("hover:bg-"))).toHaveLength(1);
+      expect(words.filter((w) => w.startsWith("dark:hover:bg-"))).toHaveLength(1);
+    }
+    // In dark mode the current item's dark text sits on a light hover background.
+    expect(OUTLINE_CURRENT).toContain("dark:text-neutral-900");
+    expect(OUTLINE_CURRENT).toContain("dark:hover:bg-neutral-200");
   });
 });

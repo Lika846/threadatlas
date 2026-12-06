@@ -2,8 +2,26 @@
 
 **Status:** Active planning after the 0.1.0 public release. Nothing here is approved for
 implementation until its own proposal is approved.
-**Version:** 5.0 — 2 December 2026 (4.0: 28 November 2026; 3.0: 24 November 2026; 2.0: 23
-November 2026; 1.0: 19 November 2026)
+**Version:** 5.2 — 6 December 2026 (5.1: 5 December 2026; 5.0: 2 December 2026; 4.0: 28
+November 2026; 3.0: 24 November 2026; 2.0: 23 November 2026; 1.0: 19 November 2026)
+
+**Changes in 5.2** (6 December 2026):
+- **Pre-G2 UX phase closed.** The baseline UX audit's essential and small fixes are in
+  (`docs/ui-review/2026-12-05/`, *Follow-up*): accurate import status (F1), "closest in meaning"
+  wording (F2), one set of terms (F5), labelled related counts (F6), a mind map that keeps its
+  shape and moves the view as little as possible (F9), wrapping navigation (F16), plain-text
+  passages (F17), unbroken dates (F18), indexing controls (F20) and dark-mode readability
+  (F21). The remaining findings are in the audit's backlog, most of them assigned to G2 or R4.
+- **G2 is unchanged:** still the next major phase, proposal first; not started.
+
+**Changes in 5.1** (owner decisions, 5 December 2026; design foundation in `docs/design/`):
+- **Terminology:** Mind map, Graph (navigation) with its views Landscape and Connections, Theme
+  and Topic, Related conversations, Why related?, Rediscover, Timeline (`docs/design/PRODUCT.md`).
+- **G2 also delivers** one shared theme-colour assignment for all views of the same index (not
+  persistent across imports; G1g stays deferred) and one evidence presentation for "Why
+  related?". Dates are displayed in local time, with relative age in Rediscover.
+- **R4 recorded:** a relevance evaluation of search by meaning (below). No arbitrary similarity
+  thresholds or confidence percentages before it.
 
 **Changes in 5.0** (owner decisions, 2 December 2026):
 - **G1 is complete.** The owner's G1d session found the ego graph accessible and functional
@@ -248,7 +266,9 @@ segmentation.
 
 ### G2 — Rediscover (forgotten gems; D2 in 2.0, formerly KG3)
 
-- **Status: next major phase (2026-12-02); not started.** A proposal comes first.
+- **Status: next major phase (2026-12-02); not started.** A proposal comes first. The pre-G2
+  UX phase is closed (2026-12-06); G2 takes up the audit backlog items assigned to it (F3, F4,
+  F7, F8, F13, F18 local time).
 - **Purpose:** active discovery of forgotten or relevant knowledge, the gap D5 left open.
 - **Hypothesis:** an explainable ranking surfaces conversations you are glad to see again more
   often than simple baselines do.
@@ -358,6 +378,31 @@ segmentation.
   - cost per 1,000 conversations on the development Mac.
 - **Storage, if it proceeds:** SQLite tables for entities, mentions and relations, with
   provenance, covered by delete-all. Not a graph database.
+
+### R4 — Relevance of search by meaning (recorded 2026-12-05; not started)
+
+- **Why:** search by meaning ranks by closeness and always returns the closest conversations,
+  even for a nonsense query (UX audit 2026-12-05, F2). The wording was corrected; how to show
+  strength was deliberately left open. No arbitrary similarity thresholds or confidence
+  percentages until this study supports something better.
+- **Questions:**
+  - nonsense and out-of-archive queries: what do their best scores look like, compared with
+    real queries?
+  - weak matches: where do useful results end in the ranking, and can the user tell?
+  - multilingual queries: do scores differ by language pair (same-language versus
+    cross-language), so that one cut-off would be unfair?
+  - similarity distributions per query and per archive: are scores comparable between queries
+    at all, or only within one list?
+  - progressive disclosure: showing the first results and revealing more on request, versus a
+    fixed list of up to 50.
+- **Data:** the hand-written synthetic sets with labelled relevant conversations, plus
+  hand-written nonsense and out-of-archive queries in English, Norwegian and Russian. Real-archive
+  measurements only as owner-run commands with number-only output.
+- **Metrics:** precision and recall at k against the labels; the score distributions of relevant,
+  irrelevant and nonsense results; separation between them per language pair.
+- **Link to G2:** the same distributions bear on Rediscover's candidate ranking (for example the
+  "related to recent" baseline and any similarity-based signal), so R4's measurements should be
+  reusable there.
 
 ### Not planned
 

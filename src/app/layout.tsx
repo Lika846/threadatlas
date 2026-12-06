@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
 
         <header className="border-b border-neutral-200 dark:border-neutral-800">
-          {/* Small screens: the name and theme switch on one row, the navigation on one scrollable row below. */}
+          {/* Small screens: the name and theme switch on one row, the navigation below, wrapping onto a second row so every destination stays visible (UX audit F16). */}
           <div className="page-width mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
             <Link
               href="/"
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             >
               ThreadAtlas
             </Link>
-            <div className="order-last -mx-1 w-full min-w-0 overflow-x-auto px-1 sm:order-none sm:mx-0 sm:w-auto sm:overflow-visible sm:px-0">
+            <div className="order-last -mx-1 w-full min-w-0 px-1 sm:order-none sm:mx-0 sm:w-auto sm:px-0">
               <MainNav />
             </div>
             <ThemeSwitch />

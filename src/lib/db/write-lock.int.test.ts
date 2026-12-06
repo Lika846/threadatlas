@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { killChild, spawnChild, waitForFile, type Child } from "../../../tests/helpers/child/spawn";
-import { acquireWriteLock, IMPORT_LOCK_WAIT_MS, lockPathFor, tryAcquireWriteLock } from "./write-lock";
+import { acquireWriteLock, IMPORT_LOCK_WAIT_MS, lockPathFor, probeWriteLock, tryAcquireWriteLock } from "./write-lock";
 
 let dir: string;
 let dbPath: string;
@@ -82,6 +82,36 @@ describe("write lock, one process", () => {
   it("fails closed when the lock file is not an SQLite file", async () => {
     fs.writeFileSync(lockPathFor(dbPath), "not sqlite ".repeat(500));
     expect(await acquireWriteLock(dbPath)).toEqual({ ok: false, code: "IMPORT_LOCK_FAILED" });
+  });
+});
+
+describe("write lock, liveness probe (UX audit F1)", () => {
+  it("free without creating the lock file; held while held; free again after release", async () => {
+    expect(probeWriteLock(dbPath)).toBe("free");
+    expect(fs.existsSync(lockPathFor(dbPath))).toBe(false);
+    const a = await holdLock();
+    expect(probeWriteLock(dbPath)).toBe("held");
+    a.release();
+    expect(probeWriteLock(dbPath)).toBe("free");
+    // The probe released its own hold: the lock can be taken at once.
+    const b = tryAcquireWriteLock(dbPath);
+    expect(b.ok).toBe(true);
+    if (b.ok) b.lock.release();
+  });
+
+  it("held when another process holds the lock, free after it dies", async () => {
+    const out = path.join(dir, "out");
+    const holder = spawnChild(dbPath, { CHILD_TASK: "lock-hold", CHILD_OUT: out });
+    children.push(holder);
+    expect(await waitForFile(out)).toBe("ACQUIRED");
+    expect(probeWriteLock(dbPath)).toBe("held");
+    await killChild(holder);
+    expect(probeWriteLock(dbPath)).toBe("free");
+  }, 60_000);
+
+  it("unknown when the lock path is not a lock file", () => {
+    fs.mkdirSync(lockPathFor(dbPath));
+    expect(probeWriteLock(dbPath)).toBe("unknown");
   });
 });
 

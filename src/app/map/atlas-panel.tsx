@@ -74,7 +74,7 @@ function ThemeLinks({ themes, params, keep = null }: { themes: readonly ThemeRef
 export type PickedConversation = { conversation: TopicConversation; main: ThemeRef | null; also: readonly ThemeRef[] };
 
 /**
- * The selected conversation (G1): set by "Show on the map" on the conversation page and in the
+ * The selected conversation (G1): set by "Show on the mind map" on the conversation page and in the
  * knowledge graph. It leads to the knowledge graph from the map, so no list row needs a control
  * of its own.
  */
@@ -105,8 +105,8 @@ function SelectedConversation({ picked, params }: { picked: PickedConversation; 
         <Link href={graphHref({ focus: c.id })} className={LINK} aria-label={`Explore connections: ${title}`}>
           Explore connections
         </Link>
-        <Link href={landscapeHref({ conversation: c.id })} className={LINK} aria-label={`Show in the graph: ${title}`}>
-          Show in the graph
+        <Link href={landscapeHref({ conversation: c.id })} className={LINK} aria-label={`Show in the landscape: ${title}`}>
+          Show in the landscape
         </Link>
         <Link href={atlasHref({ ...params, conversation: null })} scroll={false} className={LINK} aria-label="Clear the selected conversation">
           Clear
@@ -205,7 +205,7 @@ export function AtlasPanel({
       </p>
 
       {selection.kind === "none" ? (
-        <p className={`mt-3 ${MUTED}`}>Select a theme on the map or in the list to see its topics and conversations.</p>
+        <p className={`mt-3 ${MUTED}`}>Select a theme on the mind map or in the list to see its topics and conversations.</p>
       ) : (
         <>
           {selection.kind === "theme" && selection.theme.topics.length > 0 && (

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { displayTitle, formatEpochSeconds, isoFromEpochSeconds } from "@/lib/conversations/display";
+import { plainPassage } from "@/lib/conversations/plain-passage";
 import { PendingRefresh } from "@/components/pending-refresh";
 import { graphHref } from "@/lib/semantic/graph/graph-params";
 import { landscapeHref } from "@/lib/semantic/graph/landscape";
 import type { RelatedPassage, RelatedResult } from "@/lib/semantic/related/related";
+import { RELATED_LIMIT } from "@/lib/semantic/related/similarity";
 import { atlasHref } from "@/lib/semantic/topics/atlas-view";
 import { FOCUS, LINK, MUTED } from "@/components/styles";
 
@@ -25,7 +27,7 @@ function Passage({ label, passage }: { label: string; passage: RelatedPassage })
           message {passage.messageNumber.toLocaleString("en-US")}
         </Link>
       </figcaption>
-      <blockquote className="mt-1 border-l-2 border-neutral-300 pl-3 text-sm break-words whitespace-pre-wrap dark:border-neutral-700">{passage.text}</blockquote>
+      <blockquote className="mt-1 border-l-2 border-neutral-300 pl-3 text-sm break-words whitespace-pre-wrap dark:border-neutral-700">{plainPassage(passage.text)}</blockquote>
     </figure>
   );
 }
@@ -72,7 +74,7 @@ function Body({ result }: { result: RelatedResult | null }) {
             {r.evidence && (
               <details className="mt-1">
                 <summary className={`cursor-pointer rounded text-sm text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white ${FOCUS}`}>
-                  Why related
+                  Why related?
                 </summary>
                 <Passage label="This conversation" passage={r.evidence.focus} />
                 <Passage label="The related one" passage={r.evidence.other} />
@@ -105,7 +107,10 @@ export function RelatedConversations({ result, conversationId, pageHref }: { res
         <PendingRefresh message="Finding related conversations… The first time after indexing or a restart, this can take several seconds." href={`${pageHref ?? `/conversations/${encodeURIComponent(conversationId)}`}#related-title`} />
       ) : (
         <>
-          <p className={`mb-3 ${MUTED}`}>Close in meaning, most similar first. Found automatically, so some links may be loose.</p>
+          <p className={`mb-3 ${MUTED}`} data-testid="related-scope">
+            This conversation&apos;s own closest in meaning (at most {RELATED_LIMIT}), most similar first. Found automatically, so some links may be
+            loose. The landscape also shows conversations that list this one among theirs.
+          </p>
           <Body result={result} />
         </>
       )}
@@ -115,10 +120,10 @@ export function RelatedConversations({ result, conversationId, pageHref }: { res
             Explore connections
           </Link>
           <Link href={atlasHref({ conversation: conversationId })} className={LINK}>
-            Show on the map
+            Show on the mind map
           </Link>
           <Link href={landscapeHref({ conversation: conversationId })} className={LINK}>
-            Show in the graph
+            Show in the landscape
           </Link>
         </p>
       )}

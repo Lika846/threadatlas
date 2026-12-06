@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIT_MIN_ZOOM, layout, viewportFor, type AtlasMapData, type MapTheme } from "./topic-map";
+import { FIT_MIN_ZOOM, fitsAt, layout, revealViewport, viewportFor, type AtlasMapData, type MapTheme, type Viewport } from "./topic-map";
 
 const theme = (id: string, selected = false, topics = 0, more = 0): MapTheme => ({
   id,
@@ -26,6 +26,109 @@ describe("layout (the map)", () => {
     expect(at("theme:a").x).toBeGreaterThan(0);
     expect(at("theme:b").x).toBeLessThan(0);
     expect(at("topic:a.tp-0").x).toBeGreaterThan(at("theme:a").x);
+  });
+});
+
+describe("layout keeps every theme in place (UX audit F9)", () => {
+  const themes = (selected: string | null) => ["a", "b", "c", "d", "e", "f", "g"].map((id) => theme(id, id === selected, id === selected ? 12 : 0, id === selected ? 4 : 0));
+  const positions = (selected: string | null) =>
+    Object.fromEntries(
+      layout(data(themes(selected)))
+        .nodes.filter((n) => n.id === "root" || n.id.startsWith("theme:"))
+        .map((n) => [n.id, n.position]),
+    );
+
+  it("opening, closing or switching a theme moves no theme and not the centre", () => {
+    const closed = positions(null);
+    for (const id of ["a", "d", "g"]) expect(positions(id)).toEqual(closed);
+  });
+
+  it("the selected theme's topics are centred on it, in the outer column", () => {
+    const { nodes } = layout(data(themes("c")));
+    const at = (id: string) => nodes.find((n) => n.id === id)!.position;
+    const column = nodes.filter((n) => n.id.startsWith("topic:c.") || n.id === "more:c").map((n) => n.position);
+    expect(column).toHaveLength(13);
+    expect(new Set(column.map((p) => p.x))).toEqual(new Set([at("topic:c.tp-0").x]));
+    expect(Math.abs(at("topic:c.tp-0").x)).toBeGreaterThan(Math.abs(at("theme:c").x));
+    const mid = (Math.min(...column.map((p) => p.y)) + Math.max(...column.map((p) => p.y))) / 2;
+    expect(mid).toBeCloseTo(at("theme:c").y, 6);
+    // Nothing else lives in the outer column.
+    expect(nodes.filter((n) => n.position.x === at("topic:c.tp-0").x && !column.includes(n.position))).toEqual([]);
+  });
+});
+
+describe("revealViewport: the smallest camera move (UX audit F9)", () => {
+  const W = 800;
+  const H = 600;
+  const opts = { minZoom: FIT_MIN_ZOOM, padding: 0.05 };
+  const branch = (topics: number) => {
+    const { nodes } = layout(data([theme("a", true, topics), theme("b")]));
+    return { nodes: nodes.filter((n) => n.id === "theme:a" || n.id.startsWith("topic:")), anchor: nodes.find((n) => n.id === "theme:a")! };
+  };
+  const screen = (v: Viewport, x: number, y: number) => [x * v.zoom + v.x, y * v.zoom + v.y];
+
+  it("doesn't move when the branch is already in view", () => {
+    const { nodes } = branch(3);
+    const v = viewportFor(nodes, W, H, { minZoom: 0.5, maxZoom: 1, padding: 0.1 })!;
+    expect(revealViewport(v, nodes, W, H, opts)).toBeNull();
+  });
+
+  it("keeps the zoom when the branch fits, and pans only as far as needed", () => {
+    const { nodes } = branch(3);
+    const current = { x: -600, y: 300, zoom: 1 }; // the view has moved right: the branch is off its left edge
+    const v = revealViewport(current, nodes, W, H, opts)!;
+    expect(v.zoom).toBe(1);
+    expect(v.y).toBe(current.y); // it was already in view vertically
+    const left = Math.min(...nodes.map((n) => n.position.x - 144));
+    expect(left * v.zoom + v.x).toBeCloseTo(W * 0.05, 6); // just inside the left edge
+    expect(revealViewport(v, nodes, W, H, opts)).toBeNull(); // and now it is in view
+  });
+
+  it("zooms out only as far as needed; zooms in only from below the readable minimum, to it", () => {
+    const { nodes } = branch(8);
+    const v = revealViewport({ x: 0, y: 0, zoom: 1.6 }, nodes, W, H, opts)!;
+    expect(v.zoom).toBeLessThan(1.6);
+    expect(v.zoom).toBeGreaterThanOrEqual(FIT_MIN_ZOOM);
+    expect(fitsAt(nodes, v.zoom, W, H, 0.05)).toBe(true);
+    expect(revealViewport(v, nodes, W, H, opts)).toBeNull();
+    const far = revealViewport({ x: 5000, y: 5000, zoom: 1 }, nodes, W, H, opts)!;
+    expect(far.zoom).toBe(1); // it fits at the user's zoom: kept, not raised
+    // An overview below the readable minimum (a large map in a small window): the branch is in
+    // view but unreadable, so the zoom is raised to the minimum, and no further.
+    const overview = viewportFor(nodes, W, H, { minZoom: 0.3, maxZoom: 0.5, padding: 0.1 })!;
+    expect(overview.zoom).toBeLessThan(FIT_MIN_ZOOM);
+    const raised = revealViewport(overview, nodes, W, H, opts)!;
+    expect(raised.zoom).toBe(FIT_MIN_ZOOM);
+    expect(revealViewport(raised, nodes, W, H, opts)).toBeNull();
+  });
+
+  it("a theme too large for the readable minimum: minimum zoom, the top in view, the theme in view, the rest by panning", () => {
+    const { nodes, anchor } = branch(12);
+    const small = 400; // a short canvas: 13 rows never fit at the minimum zoom
+    expect(fitsAt(nodes, FIT_MIN_ZOOM, W, small, 0.05)).toBe(false);
+    const v = revealViewport({ x: 0, y: 0, zoom: 1.1 }, nodes, W, small, { ...opts, anchor })!;
+    expect(v.zoom).toBe(FIT_MIN_ZOOM);
+    const top = Math.min(...nodes.map((n) => n.position.y - (n.type === "theme" ? 22 : 18)));
+    expect(top * v.zoom + v.y).toBeCloseTo(small * 0.05, 6);
+    const [ax, ay] = screen(v, anchor.position.x, anchor.position.y);
+    expect(ax).toBeGreaterThan(0);
+    expect(ax).toBeLessThan(W);
+    expect(ay).toBeGreaterThan(0);
+    expect(ay).toBeLessThan(small);
+  });
+
+  it("too narrow for the branch: the theme's side is aligned, so the theme stays in view", () => {
+    const { nodes, anchor } = branch(2);
+    const narrow = 400;
+    const v = revealViewport({ x: 0, y: 300, zoom: 1 }, nodes, narrow, H, { ...opts, anchor })!;
+    expect(v.zoom).toBe(FIT_MIN_ZOOM);
+    const [ax] = screen(v, anchor.position.x - 144, anchor.position.y);
+    expect(ax).toBeCloseTo(narrow * 0.05, 6); // the theme's left edge at the left padding
+  });
+
+  it("does nothing for an empty or hidden canvas", () => {
+    expect(revealViewport({ x: 0, y: 0, zoom: 1 }, [], W, H, opts)).toBeNull();
+    expect(revealViewport({ x: 0, y: 0, zoom: 1 }, branch(2).nodes, 0, 0, opts)).toBeNull();
   });
 });
 

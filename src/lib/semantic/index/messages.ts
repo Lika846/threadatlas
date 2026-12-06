@@ -16,6 +16,13 @@ export type IndexView = {
   counts: IndexingStatus["counts"];
   running: boolean;
   canStart: boolean;
+  /**
+   * Whether Start is shown (UX audit F20): hidden when there is nothing to index (no
+   * conversations, or all indexed or failed); shown, disabled, while indexing or when a reason
+   * in the status line (no model, another process indexing) blocks work that is waiting. It
+   * comes back as soon as an import adds conversations to index.
+   */
+  showStart: boolean;
   startLabel: "Start indexing" | "Resume indexing";
   canPause: boolean;
   pausing: boolean;
@@ -88,6 +95,7 @@ export function viewOf(s: IndexingStatus): IndexView {
     counts: c,
     running: s.running,
     canStart: !s.running && s.state !== "indexing-elsewhere" && modelOk && c.conversations > 0 && workToDo,
+    showStart: s.running || (c.conversations > 0 && workToDo),
     startLabel: c.indexed > 0 || s.lastRun?.outcome === "paused" ? "Resume indexing" : "Start indexing",
     canPause: s.running && s.state !== "pausing",
     pausing: s.state === "pausing",

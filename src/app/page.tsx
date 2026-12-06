@@ -47,7 +47,7 @@ function Step({ number, id, state, title, children }: { number: number; id: Step
 function IndexStep({ setup, state }: { setup: Setup; state: StepState }) {
   const c = setup.counts;
   const failures = c.failed + c.tooLarge;
-  if (state === "waiting") return <p>After importing, index your conversations so they can be found by meaning, grouped on the map and related to each other.</p>;
+  if (state === "waiting") return <p>After importing, index your conversations so they can be found by meaning, grouped on the mind map and related to each other.</p>;
   if (state === "blocked") return setup.model === "ok" ? null : <ModelHelp state={setup.model} />;
   if (state === "done")
     return (
@@ -146,16 +146,16 @@ export default async function Home() {
           </Step>
           <Step number={4} id="explore" state={state("explore")} title="Explore">
             {state("explore") === "waiting" ? (
-              <p>The map of themes and topics, the graph of conversations by meaning, search by meaning and related conversations, once something is indexed.</p>
+              <p>The mind map of themes and topics, the landscape of conversations by meaning, search by meaning and related conversations, once something is indexed.</p>
             ) : (
               <>
                 {state("explore") === "available" && <p>What&apos;s indexed so far can already be explored; the rest joins as it is indexed.</p>}
                 <p className="flex flex-wrap gap-3">
                   <Link href="/map" className={state("explore") === "current" ? BUTTON_PRIMARY : BUTTON_SECONDARY}>
-                    Open the map
+                    Open the mind map
                   </Link>
                   <Link href="/graph" className={BUTTON_SECONDARY}>
-                    Open the graph
+                    Open the landscape
                   </Link>
                   <Link href="/search" className={BUTTON_SECONDARY}>
                     Search

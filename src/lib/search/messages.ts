@@ -52,9 +52,31 @@ export function resultAnnouncement(v: { total: number; page: number; totalPages:
 
 export const SEARCHING = "Searching…";
 
-/** Why a result is there (search by meaning, M5.2). */
+/**
+ * Why a result is there (search by meaning, M5.2). Says how it was found, not how good it is:
+ * search by meaning always returns the closest conversations, related or not (UX audit F2).
+ */
 export function matchedByLabel(m: MatchedBy): string {
-  return m === "both" ? "Similar meaning · matches your words" : m === "meaning" ? "Similar meaning" : "Matches your words";
+  return m === "both" ? "Found by meaning · matches your words" : m === "meaning" ? "Found by meaning" : "Matches your words";
+}
+
+/**
+ * Search by meaning's results heading (UX audit F2): "closest", never "matching", because the
+ * ranking finds the nearest conversations even when none is about the search.
+ */
+export function meaningHeading(close: number): string {
+  if (close === 0) return "No conversations found";
+  return `Closest in meaning: ${close.toLocaleString("en-US")} ${close === 1 ? "conversation" : "conversations"}`;
+}
+
+/** Shown under search by meaning's heading: what the ranking can and cannot tell (UX audit F2). */
+export const MEANING_RESULTS_NOTE =
+  "Ranked by how close each conversation's meaning is to your search. The closest are always listed, even when none of them is really about it, so check the passages.";
+
+/** Announced after a search by meaning: counts only (UX audit F2 wording). */
+export function meaningAnnouncementText(close: number, others: number): string {
+  const main = close === 0 ? "No conversations found." : `${meaningHeading(close)}.`;
+  return others > 0 ? `${main} ${others.toLocaleString("en-US")} other results.` : main;
 }
 
 /** Search by meaning's one-line notice (static text and a count only). */

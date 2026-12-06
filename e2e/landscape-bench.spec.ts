@@ -261,10 +261,10 @@ async function measure(p: Page): Promise<void> {
   report.hoverFrameMs = stats(hover);
   report.updateOnHoverMs = stats(await measures(p, "landscape:update"));
 
-  // Evidence: the first "Why?" of a selected conversation.
+  // Evidence: the first "Why related?" of a selected conversation.
   await search.fill("sourdough");
   await search.press("Enter");
-  const why = p.getByTestId("landscape-link").first().getByRole("button", { name: "Why?" });
+  const why = p.getByTestId("landscape-link").first().getByRole("button", { name: "Why related?" });
   if (await why.count()) {
     t = Date.now();
     await why.click();

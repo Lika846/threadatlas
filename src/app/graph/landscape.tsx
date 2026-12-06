@@ -106,7 +106,7 @@ export function LandscapePage({ initial }: { initial: LandscapeParams }) {
         <Ready key={phase.model.overview.state} model={phase.model} initial={initial} onModel={(model) => setPhase({ kind: "ready", model })} reload={reload} />
       ) : (
         <>
-          <h1 className="text-3xl font-semibold tracking-tight">Graph</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Landscape</h1>
           <NotReady phase={phase} reload={reload} />
         </>
       )}
@@ -146,7 +146,7 @@ function NotReady({ phase, reload }: { phase: Exclude<Phase, { kind: "ready" }>;
   if (phase.kind === "no-index")
     return (
       <p className={`mt-6 max-w-prose ${NOTE.info}`} data-testid="landscape-no-index">
-        The graph places conversations by meaning once they are indexed.{" "}
+        The landscape places conversations by meaning once they are indexed.{" "}
         <Link href="/import" className={LINK}>
           Index them on the Import page
         </Link>
@@ -278,7 +278,7 @@ function Ready({ model, initial, onModel, reload }: { model: Landscape; initial:
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Graph</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Landscape</h1>
         <LandscapeSearch model={model} query={query} setQuery={setQuery} themeName={themeName} onChoose={choose} suggest={view === "landscape" && webgl} />
         <div role="group" aria-label="View" className="flex gap-1">
           <button type="button" className={tab(view === "landscape")} aria-pressed={view === "landscape"} onClick={() => setView("landscape")} disabled={!webgl}>

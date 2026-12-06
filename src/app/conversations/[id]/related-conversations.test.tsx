@@ -31,7 +31,7 @@ describe("RelatedConversations", () => {
     expect(out.indexOf("/conversations/c2")).toBeLessThan(out.indexOf("/conversations/c3"));
     expect(out).toContain("Untitled conversation");
     expect(out.match(/<details/g)).toHaveLength(1); // only the link with evidence
-    expect(out).toContain("Why related");
+    expect(out).toContain("Why related?");
     expect(out).toContain('href="/conversations/c1#m-2"');
     expect(out).toContain('href="/conversations/c2#m-4"');
     expect(out).toContain("message 4");
@@ -47,6 +47,30 @@ describe("RelatedConversations", () => {
     expect(out).not.toContain("<script>");
     expect(out).not.toContain("<b>t</b>");
     expect(out).toContain("&lt;script&gt;");
+  });
+
+  it("shows passages as plain text: Markdown syntax goes, code and the message link stay (UX audit F17)", () => {
+    const out = html({
+      status: "ok",
+      related: [
+        {
+          id: "c2",
+          title: "Sourdough",
+          updatedAtSec: null,
+          similarity: 0.5,
+          evidence: {
+            focus: { text: "**Short answer:** let it *rest* overnight.", messageNumber: 2, href: "/conversations/c1#m-2" },
+            other: { text: "```python\nhydration = water / flour * 100\n```", messageNumber: 3, href: "/conversations/c2#m-3" },
+          },
+        },
+      ],
+    });
+    expect(out).toContain("Short answer: let it rest overnight.");
+    expect(out).toContain("hydration = water / flour * 100");
+    expect(out).not.toContain("**");
+    expect(out).not.toContain("```");
+    expect(out).toContain('href="/conversations/c1#m-2"');
+    expect(out).toContain('href="/conversations/c2#m-3"');
   });
 
   it.each([

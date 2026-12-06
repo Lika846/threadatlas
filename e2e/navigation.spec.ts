@@ -2,16 +2,17 @@ import { expect, test } from "@playwright/test";
 import { attachPrivacyGuards } from "./support/guards";
 
 const SECTIONS = [
-  { label: "Conversations", path: "/conversations" },
-  { label: "Search", path: "/search" },
-  { label: "Map", path: "/map" },
-  { label: "Graph", path: "/graph" },
-  { label: "Import", path: "/import" },
-  { label: "Settings", path: "/settings" },
+  { label: "Conversations", path: "/conversations", heading: "Conversations" },
+  { label: "Search", path: "/search", heading: "Search" },
+  { label: "Mind map", path: "/map", heading: "Mind map" },
+  // Graph is the navigation entry; its default view is the Landscape (terminology, 2026-12-05).
+  { label: "Graph", path: "/graph", heading: "Landscape" },
+  { label: "Import", path: "/import", heading: "Import" },
+  { label: "Settings", path: "/settings", heading: "Settings" },
 ] as const;
 
 test.describe("navigation shell", () => {
-  for (const { label, path } of SECTIONS) {
+  for (const { label, path, heading } of SECTIONS) {
     test(`nav link "${label}" opens its page`, async ({ page, baseURL }) => {
       const guards = attachPrivacyGuards(page, baseURL);
       await page.goto("/");
@@ -20,9 +21,9 @@ test.describe("navigation shell", () => {
       await nav.getByRole("link", { name: label }).click();
 
       await expect(page).toHaveURL(path);
-      await expect(page).toHaveTitle(`${label} · ThreadAtlas`);
+      await expect(page).toHaveTitle(`${heading} · ThreadAtlas`);
       await expect(
-        page.getByRole("heading", { level: 1, name: label }),
+        page.getByRole("heading", { level: 1, name: heading }),
       ).toBeVisible();
 
       // Exactly the current section is marked as the current page.
@@ -42,7 +43,7 @@ test.describe("navigation shell", () => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(
-        page.getByRole("heading", { level: 1, name: label }),
+        page.getByRole("heading", { level: 1, name: heading }),
       ).toBeVisible();
     });
   }

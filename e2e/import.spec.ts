@@ -167,7 +167,10 @@ test.describe("import page", () => {
     }
     await page.goto("/import");
     const panel = page.getByTestId("last-import");
-    await expect(panel).toContainText("This import has not finished.");
+    // No import holds the write lock, so the running batch is shown as stopped (UX audit F1).
+    await expect(panel).toHaveAttribute("data-running", "stopped");
+    await expect(panel).toContainText("This import stopped before it finished");
+    await expect(panel).not.toContainText("not finished");
     await expect(panel).toContainText("Accounted for 4 of 10; 6 not accounted for.");
     await expect(panel).not.toContainText("conversations: ");
 

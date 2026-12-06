@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export const NAV_ITEMS = [
   { href: "/conversations", label: "Conversations" },
   { href: "/search", label: "Search" },
-  { href: "/map", label: "Map" },
+  { href: "/map", label: "Mind map" },
   { href: "/graph", label: "Graph" },
   { href: "/import", label: "Import" },
   { href: "/settings", label: "Settings" },
@@ -21,7 +21,7 @@ export function MainNav() {
 
   return (
     <nav aria-label="Main">
-      <ul className="flex gap-1 whitespace-nowrap sm:flex-wrap">
+      <ul className="flex flex-wrap gap-1">
         {NAV_ITEMS.map(({ href, label }) => {
           const active = isActive(pathname, href);
           return (
@@ -29,7 +29,7 @@ export function MainNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-md px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                className={`block rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                   active
                     ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
                     : "text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"

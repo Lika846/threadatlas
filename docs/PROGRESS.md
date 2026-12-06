@@ -10,7 +10,7 @@ reconstructed rules (R…). The decisions that shaped the product are summarised
 the sections that other documents cite (*M1 exit audit*, *M2.0 spike*, *M2 exit check*,
 *Prisma verification*, *Migrating an existing database*) are kept here in short form.
 
-_Last updated: 2026-12-04_
+_Last updated: 2026-12-06_
 
 ## Status
 
@@ -267,7 +267,46 @@ tables, indexes and triggers, unchanged data, `migrate status`, `npm run db:chec
   the old test failed and the new one passed 3 of 3 runs.
 - **Dependency maintenance (2026-12-04):** see `minimatch` under *Known issues* (deferred).
 
+### Design guidelines and UX audit (2026-12-05 to 2026-12-06)
+
+- **Design documents:** a product brief (`docs/design/PRODUCT.md`: users, views, terminology,
+  voice) and design guidelines (`docs/design/DESIGN.md`: principles, evidence, colour, dates,
+  accessibility, with references to the visualisation and cognitive-ergonomics literature).
+  Parts of the guidance and of the audit method are adapted from Impeccable by Paul Bakaus
+  (Apache-2.0), used as reference text only; see the README's *Acknowledgements* and
+  `docs/design/impeccable/`. ThreadAtlas is not affiliated with Impeccable or endorsed by it.
+- **Baseline UX audit** on synthetic data (`docs/ui-review/2026-12-05/`): 22 findings, with the
+  decisions taken on them. Fixed on 2026-12-06 (see the audit's *Follow-up*): the Last import
+  panel tells a running import from one that stopped and refreshes itself (F1); search by meaning
+  says "closest in meaning" rather than "matching", with no thresholds or percentages added
+  (F2; showing a match's strength is roadmap R4); one set of terms across the interface and
+  documentation (F5); the three related-conversation counts are labelled with what each counts
+  (F6); the main navigation wraps at 390 px (F16); dark-mode readability of the mind map
+  outline's current item (F21). Checked with the full unit and e2e suites (2,158 and 121
+  passed) and a visual check on a temporary synthetic database. Then: passages in search
+  results and under *Why related?* shown without unambiguous Markdown syntax, with code,
+  identifiers, maths and search highlighting kept (F17); dates that never break across lines,
+  still in UTC (F18); indexing controls that clear finished notices and hide Start when there
+  is nothing to index (F20). Last, the mind map keeps its shape when a theme opens, closes or
+  changes, and the view moves only as far as needed to show the selected branch, never below
+  the readable zoom (F9).
+- **Empty mind map drawing on phones fixed (B1, 2026-12-06).** At 390 px and at 200% zoom,
+  choosing **Mind map** on a page that opened in the list view showed an empty drawing: React
+  Flow kept the nodes it had measured in the hidden canvas hidden. It is now mounted only while
+  the canvas has a size, and on a narrow canvas the selected theme itself is brought fully into
+  view (a branch wider than a phone was centred, cutting the theme off). A regression test switches between the list and the map repeatedly and
+  checks that the drawing is actually visible (it fails on the previous version).
+- **Pre-G2 UX phase closed (2026-12-06).** The remaining findings are kept as a backlog in the
+  audit, most assigned to G2 or roadmap R4 (roadmap 5.2).
+
+## Accessibility backlog
+
+- **A1: Start indexing drops keyboard focus.** The button is disabled while a run starts, so a
+  keyboard user who pressed it loses focus to the page; the status line still announces the
+  progress. Found while fixing F20; it isn't a regression. Not fixed yet.
+
 ## Known issues
+
 
 - **Intermittent e2e failure: `e2e/semantic-lifecycle.spec.ts:148`** ("a normal shutdown
   during indexing refunds the attempt…"): "the server did not exit", seen once in about seven

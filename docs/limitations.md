@@ -30,6 +30,9 @@ ones are summarised in the [README](../README.md#limitations).
 - Conversations are shown along the branch that was
   open in ChatGPT, or a best guess when the export doesn't say. Other branches are marked
   but can't be opened yet. Long conversations are shown 1,000 messages per page.
+- Dates and times are stored and shown in UTC (`2026-05-23 22:17 UTC`), not in your time
+  zone. Local time, with the age of a conversation where it helps, is planned with
+  Rediscover (G2).
 - Importing needs JavaScript (the file is sent as the request body). Imports must come
   from the ThreadAtlas page itself: requests from other sites or other local ports are
   refused.
@@ -187,7 +190,7 @@ ones are summarised in the [README](../README.md#limitations).
     stored or put in links.
 - **Connections (knowledge graph, G1)** are built from related conversations and the map's
   themes, so they share their limits (below and above). Also:
-  - **Focus mode limits:** at most six expanded conversations and about 40 nodes; the whole
+  - **Connections limits:** at most six expanded conversations and about 40 nodes; the whole
     archive is the Graph page's landscape (below).
   - **Themes need the map:** the graph never prepares the map itself, so just after indexing
     or a restart it shows links without themes until the map has been prepared.

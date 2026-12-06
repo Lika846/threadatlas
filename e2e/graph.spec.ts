@@ -55,11 +55,11 @@ test("from the conversation page: the graph, why each link exists, and the messa
   await expect(p.getByRole("heading", { level: 1, name: "Connections" })).toBeVisible();
   await expect(entry(p, "graph-chain-0")).toContainText("Zqgraph kettle descaling");
   const neighbour = entry(p, "graph-chain-1");
-  await expect(neighbour.getByTestId("graph-similarity").first()).toContainText(/Similar in meaning: 0\.\d\d/);
+  await expect(neighbour.getByTestId("graph-similarity").first()).toContainText(/Similarity score: 0\.\d\d/);
   await expect(entry(p, "graph-chain-2")).toHaveCount(0);
   await expect(p.getByText(/related to/i)).toHaveCount(0);
 
-  // Why connected: the passages from both sides; the other side's opens its message.
+  // Why related?: the passages from both sides; the other side's opens its message.
   const why = neighbour.locator("details").first();
   await why.locator("summary").focus();
   await p.keyboard.press("Enter");
@@ -124,7 +124,7 @@ test("the drawing: every node is a link to its list entry; themes shown and hidd
   expect(themesShown).toBe(1); // the section map was prepared in the first test
   const themeEntries = await p.locator('[id^="t-"]').count();
   await expect(nodeLinks).toHaveCount(conversations + themeEntries);
-  await expect(p.getByTestId("graph-legend")).toContainText("Similar in meaning");
+  await expect(p.getByTestId("graph-legend")).toContainText("Related conversations (similarity score)");
   await expect(p.getByTestId("graph-legend")).toContainText("Mainly about the theme");
   // The drawing's conversations come in the list's order (its Tab order).
   const listTitles = await list(p).getByTestId("graph-entry").evaluateAll((lis) => lis.map((li) => li.querySelector("a")!.textContent!.trim()));
@@ -167,7 +167,7 @@ test("the drawing: every node is a link to its list entry; themes shown and hidd
 test("from the conversation page to the map: the conversation's main theme is selected", async ({ page: p, baseURL }) => {
   const guards = attachPrivacyGuards(p, baseURL);
   await p.goto(`/conversations/${id("graph-chain-2")}`);
-  await p.getByTestId("related-explore").getByRole("link", { name: "Show on the map" }).click();
+  await p.getByTestId("related-explore").getByRole("link", { name: "Show on the mind map" }).click();
   await expect(p).toHaveURL(new RegExp(`/map\\?conversation=${id("graph-chain-2")}$`));
   await expect(p.getByTestId("selected-conversation")).toContainText("Zqgraph lantern wicks", { timeout: 60_000 });
   await p.goto(`/map?conversation=${id("graph-chain-2")}&all=1`);
@@ -212,7 +212,7 @@ test("works without JavaScript: the list, its disclosures and its links", async 
 test("states: no focus (the global landscape, G1f), an unknown conversation, unknown expansions", async ({ page: p, baseURL }) => {
   const guards = attachPrivacyGuards(p, baseURL, { allowConsoleErrors: [/404/] });
   await p.goto("/graph");
-  await expect(p).toHaveTitle("Graph · ThreadAtlas");
+  await expect(p).toHaveTitle("Landscape · ThreadAtlas");
   await expect(p.getByTestId("landscape-page")).toBeVisible();
   // The ego graph keeps its own title and links back to the landscape.
   await p.goto(`/graph?focus=${id("graph-chain-0")}`);

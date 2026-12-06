@@ -228,7 +228,7 @@ test("search by meaning on a production server: results, and the query never rea
   await expect(page.getByRole("radio", { name: "By meaning" })).toBeChecked();
   await page.getByRole("searchbox", { name: "Search conversations" }).fill(`${QUERY_CANARY} synthetic message`);
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 2 })).toContainText("matching conversation");
+  await expect(page.getByRole("heading", { level: 2 })).toContainText("Closest in meaning:");
   await stopServer(s, "SIGTERM");
   await expectNoInferenceProcess();
 });

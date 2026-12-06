@@ -9,6 +9,11 @@ import { BUTTON_PRIMARY, BUTTON_SECONDARY, NOTE } from "@/components/styles";
  * Semantic-index controls (M5.1b-2): Start or Resume, Pause, Retry failed, progress.
  * Everything shown comes from the server as static text and counts. The status is
  * refreshed every 2 s while the page is visible. Indexing never starts by itself.
+ *
+ * UX audit F20: an action's notice ("Indexing started.") is about the run, so it is cleared when
+ * the run ends; errors stay until the next action. Start is hidden when there is nothing to
+ * index (`showStart`) and comes back with the next import, found by the same polling; the
+ * status line says why it is hidden.
  */
 
 const POLL_MS = 2_000;
@@ -22,6 +27,13 @@ export function SemanticIndexPanel({ initial }: { initial: IndexView | null }) {
   const [notice, setNotice] = useState<SemanticActionResult["notice"]>(null);
   const [pending, startTransition] = useTransition();
   const busyRef = useRef(false);
+  const runningRef = useRef(initial?.running ?? false);
+
+  const applyView = (next: IndexView) => {
+    if (runningRef.current && !next.running) setNotice((n) => (n?.tone === "error" ? n : null));
+    runningRef.current = next.running;
+    setView(next);
+  };
 
   useEffect(() => {
     let stopped = false;
@@ -31,7 +43,7 @@ export function SemanticIndexPanel({ initial }: { initial: IndexView | null }) {
       if (!document.hidden && !busyRef.current) {
         try {
           const r = await semanticIndexStatusAction();
-          if (!stopped && r.view) setView(r.view);
+          if (!stopped && r.view) applyView(r.view);
         } catch {
           // a missed poll is retried at the next tick
         }
@@ -58,7 +70,7 @@ export function SemanticIndexPanel({ initial }: { initial: IndexView | null }) {
       busyRef.current = true;
       try {
         const r = await action();
-        if (r.view) setView(r.view);
+        if (r.view) applyView(r.view);
         setNotice(r.notice);
       } catch {
         setNotice({ tone: "error", text: "The request could not be completed. Reload the page and try again." });
@@ -109,36 +121,40 @@ export function SemanticIndexPanel({ initial }: { initial: IndexView | null }) {
           </dd>
         </div>
       </dl>
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          disabled={!view.canStart || pending}
-          onClick={() => run(startIndexingAction)}
-          className={BUTTON_PRIMARY}
-        >
-          {view.startLabel}
-        </button>
-        {view.running ? (
-          <button
-            type="button"
-            disabled={!view.canPause || pending}
-            onClick={() => run(pauseIndexingAction)}
-            className={BUTTON_SECONDARY}
-          >
-            {view.pausing ? "Pausing…" : "Pause"}
-          </button>
-        ) : null}
-        {view.canRetry ? (
-          <button
-            type="button"
-            disabled={pending}
-            onClick={() => run(retryFailedAction)}
-            className={BUTTON_SECONDARY}
-          >
-            Retry failed
-          </button>
-        ) : null}
-      </div>
+      {view.showStart || view.running || view.canRetry ? (
+        <div className="flex flex-wrap gap-3">
+          {view.showStart ? (
+            <button
+              type="button"
+              disabled={!view.canStart || pending}
+              onClick={() => run(startIndexingAction)}
+              className={BUTTON_PRIMARY}
+            >
+              {view.startLabel}
+            </button>
+          ) : null}
+          {view.running ? (
+            <button
+              type="button"
+              disabled={!view.canPause || pending}
+              onClick={() => run(pauseIndexingAction)}
+              className={BUTTON_SECONDARY}
+            >
+              {view.pausing ? "Pausing…" : "Pause"}
+            </button>
+          ) : null}
+          {view.canRetry ? (
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => run(retryFailedAction)}
+              className={BUTTON_SECONDARY}
+            >
+              Retry failed
+            </button>
+          ) : null}
+        </div>
+      ) : null}
       <p aria-live="polite" className="min-h-6 text-sm text-neutral-600 dark:text-neutral-400" data-testid="semantic-notice">
         {notice?.text ?? ""}
       </p>

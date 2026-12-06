@@ -18,7 +18,7 @@ import { LandscapePage } from "./landscape";
 import { LINK, MUTED, NOTE } from "@/components/styles";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
-  return { title: parseGraphParams(await searchParams).focus === null ? "Graph" : "Connections" };
+  return { title: parseGraphParams(await searchParams).focus === null ? "Landscape" : "Connections" };
 }
 
 // Reads the database on every request; never prerendered at build time.
@@ -115,9 +115,9 @@ function Notes({ graph, params }: { graph: Graph; params: GraphParams & { focus:
   const titles = new Map(graph.conversations.map((c) => [c.id, displayTitle(c.title)]));
   const themeNote =
     graph.themeStatus === "preparing"
-      ? "Themes are still being prepared for the map; similar conversations are shown without them. Reload in a moment to add them."
+      ? "Themes are still being prepared for the mind map; related conversations are shown without them. Reload in a moment to add them."
       : graph.themeStatus === "absent"
-        ? "Themes appear once the map has been prepared: open the Map, then come back."
+        ? "Themes appear once the mind map has been prepared: open the mind map, then come back."
         : graph.themeStatus === "unavailable"
           ? "Themes aren't shown: the index changed since the map was prepared, or the map has no themes."
           : graph.themeStatus === "fallback"
@@ -130,7 +130,7 @@ function Notes({ graph, params }: { graph: Graph; params: GraphParams & { focus:
           {themeNote}{" "}
           {graph.themeStatus === "absent" && (
             <Link href={atlasHref({ conversation: graph.focus })} className={LINK}>
-              Open the Map
+              Open the mind map
             </Link>
           )}
         </p>
@@ -138,7 +138,7 @@ function Notes({ graph, params }: { graph: Graph; params: GraphParams & { focus:
       {graph.refused.map((r) => (
         <p key={r.id} className={BOX} data-testid="graph-refused">
           {titles.get(r.id) ?? "A conversation"} wasn&apos;t expanded:{" "}
-          {r.reason === "open" ? `at most ${GRAPH_LIMITS.open} conversations can be expanded at once.` : `the graph would have more than ${GRAPH_LIMITS.nodes} nodes.`}{" "}
+          {r.reason === "open" ? `at most ${GRAPH_LIMITS.open} conversations can be expanded at once.` : `the drawing would have more than ${GRAPH_LIMITS.nodes} nodes.`}{" "}
           {titles.has(r.id) && (
             <Link href={graphHref({ focus: r.id, themes: params.themes, view: params.view })} className={LINK}>
               Make it the focus
@@ -176,7 +176,7 @@ function Body({ graph, partHref, params }: { graph: Graph; partHref: ReadonlyMap
           Back to the conversation
         </Link>
         <Link href={atlasHref({ conversation: focus.id })} className={LINK}>
-          Show on the map
+          Show on the mind map
         </Link>
         <Link href={landscapeHref({ conversation: focus.id })} className={LINK} data-testid="graph-landscape-link">
           Show in the landscape
@@ -195,7 +195,7 @@ function Body({ graph, partHref, params }: { graph: Graph; partHref: ReadonlyMap
           </Link>
         )}
         <span className={MUTED}>
-          {graph.conversations.length} {graph.conversations.length === 1 ? "conversation" : "conversations"}
+          {graph.conversations.length} {graph.conversations.length === 1 ? "conversation" : "conversations"} shown, this one included
           {graph.open.length > 0 ? `, ${graph.open.length} of at most ${GRAPH_LIMITS.open} expanded` : ""}
         </span>
       </p>

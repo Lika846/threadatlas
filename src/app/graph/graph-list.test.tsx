@@ -27,11 +27,11 @@ describe("GraphList", () => {
     const out = html(await graph());
     expect(out).toContain('id="c-f"');
     expect(out).toContain('href="/conversations/f"');
-    expect(out).toContain("Similar in meaning: 0.60");
+    expect(out).toContain("Similarity score: 0.60");
     expect(out).toContain('href="/map?theme=th-1&amp;conversation=f"');
     expect(out).toContain("Touches on");
     expect(out).toContain('href="/conversations/f#m-5"'); // the part on Music
-    expect(out).toContain("Why connected");
+    expect(out).toContain("Why related?");
     expect(out).toContain('href="/conversations/a#m-3"');
     expect(out).toContain("No single passage explains this link"); // b has no evidence
     expect(out).toContain("mainly about a different theme"); // f (Cooking) ↔ b (Travel)
@@ -72,7 +72,7 @@ describe("GraphList", () => {
     const out = html(await graph([], { status: "preparing" }));
     expect(out).not.toContain("Mainly about");
     expect(out).not.toContain("different theme");
-    expect(out).toContain("Similar in meaning: 0.50");
+    expect(out).toContain("Similarity score: 0.50");
   });
 });
 

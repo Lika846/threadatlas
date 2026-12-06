@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type FormEvent, type RefObject } from "react";
 import { HighlightedText } from "@/components/highlighted-text";
 import { UNTITLED } from "@/lib/conversations/display";
+import { plainSegments } from "@/lib/conversations/plain-passage";
 import { createLatestGate } from "@/lib/search/latest";
-import { LOADING_MODEL, matchedByLabel, noticeMessage, rejectionMessage, resultAnnouncement, searchErrorMessage, SEARCHING } from "@/lib/search/messages";
+import { LOADING_MODEL, matchedByLabel, MEANING_RESULTS_NOTE, meaningAnnouncementText, meaningHeading, noticeMessage, rejectionMessage, resultAnnouncement, searchErrorMessage, SEARCHING } from "@/lib/search/messages";
 import { parseMeaningQuery, parseSearchQuery } from "@/lib/search/query";
 import type { SearchView } from "@/lib/search/view";
 import { searchAction } from "./actions";
@@ -177,8 +178,9 @@ export function SearchForm({ defaultMode = "words" }: { defaultMode?: SearchMode
         <p id="search-help" className="text-sm text-neutral-600 dark:text-neutral-400">
           {mode === "meaning" ? (
             <>
-              Finds conversations about what you describe, in any language, even without the same words. Conversations that also contain
-              every word rank higher. Up to 50 conversations.
+              Ranks conversations by how close their meaning is to what you describe, in any language, even without the same words.
+              Conversations that also contain every word rank higher. Up to 50 conversations: the closest first, the rest under Other
+              results.
             </>
           ) : (
             <>
@@ -239,8 +241,13 @@ function ResultsSection({
   return (
     <section aria-labelledby="search-results-heading" aria-busy={pending} className="mt-8">
       <h2 id="search-results-heading" ref={headingRef} tabIndex={-1} className="text-xl font-semibold focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-        {count === 0 ? "No matching conversations" : plural(count, "matching conversation", "matching conversations")}
+        {meaning ? meaningHeading(count) : count === 0 ? "No matching conversations" : plural(count, "matching conversation", "matching conversations")}
       </h2>
+      {meaning && v.total > 0 && (
+        <p className="mt-1 max-w-prose text-sm text-neutral-600 dark:text-neutral-400" data-testid="meaning-results-note">
+          {MEANING_RESULTS_NOTE}
+        </p>
+      )}
       {v.total === 0 && <Notice notice={v.notice} />}
       {v.total === 0 ? (
         <p className="mt-2 max-w-prose text-neutral-600 dark:text-neutral-400">
@@ -350,7 +357,7 @@ function ResultItem({ r }: { r: Results["results"][number] }) {
       </p>
       {r.snippet !== null && (
         <p className="mt-2 max-w-prose break-words text-neutral-800 dark:text-neutral-200">
-          <HighlightedText segments={r.snippet} />
+          <HighlightedText segments={plainSegments(r.snippet)} />
         </p>
       )}
     </li>
@@ -362,6 +369,5 @@ function meaningAnnouncement(view: Results): string | null {
   if (!view.results.some((r) => r.close !== null)) return null;
   const close = view.results.filter((r) => r.close).length;
   const others = view.results.length - close;
-  const main = close === 0 ? "No conversations match." : `${close.toLocaleString("en-US")} ${close === 1 ? "conversation matches" : "conversations match"}.`;
-  return others > 0 ? `${main} ${others.toLocaleString("en-US")} other results.` : main;
+  return meaningAnnouncementText(close, others);
 }

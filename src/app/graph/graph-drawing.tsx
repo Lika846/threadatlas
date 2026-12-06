@@ -326,7 +326,7 @@ export function GraphDrawing({
       >
         <li className="flex items-center gap-2">
           <Swatch style={EDGE_STYLE.similar!} />
-          Similar in meaning (score)
+          Related conversations (similarity score)
         </li>
         {across && (
           <li className="flex items-center gap-2">

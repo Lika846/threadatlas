@@ -71,6 +71,22 @@ describe("viewOf", () => {
     expect(viewOf(base({ state: "up-to-date" }, { indexed: 10, waiting: 0 }))).toMatchObject({ tone: "success", message: "All 10 conversations are indexed.", canStart: false });
   });
 
+  it("Start is hidden only when there is nothing to index, and comes back after an import (UX audit F20)", () => {
+    // Nothing to do: hidden.
+    expect(viewOf(base({ state: "up-to-date" }, { indexed: 10, waiting: 0 })).showStart).toBe(false);
+    expect(viewOf(base({ state: "never-indexed" }, { conversations: 0, waiting: 0 })).showStart).toBe(false);
+    expect(viewOf(base({ state: "finished-with-failures" }, { indexed: 9, waiting: 0, failed: 1 }))).toMatchObject({ showStart: false, canRetry: true });
+    // A new import: shown and enabled again.
+    expect(viewOf(base({ state: "waiting" }, { conversations: 12, indexed: 10, waiting: 2 }))).toMatchObject({ showStart: true, canStart: true, startLabel: "Resume indexing" });
+    // Running, or blocked with work waiting: shown, disabled, with the reason in the status line.
+    expect(viewOf(base({ state: "indexing", running: true }, { indexed: 4, waiting: 5, running: 1 }))).toMatchObject({ showStart: true, canStart: false });
+    expect(viewOf(base({ model: "missing" }))).toMatchObject({ showStart: true, canStart: false });
+    expect(viewOf(base({ state: "indexing-elsewhere" }))).toMatchObject({ showStart: true, canStart: false });
+    // Work the index needs even with nothing waiting: shown.
+    expect(viewOf(base({ state: "incompatible" }, { waiting: 0, indexed: 10 })).showStart).toBe(true);
+    expect(viewOf(base({ state: "run-failed", lastErrorCode: "WORKER_FAILED" }, { waiting: 0, indexed: 9, failed: 1 })).showStart).toBe(true);
+  });
+
   it("no conversations: nothing to index", () => {
     expect(viewOf(base({ state: "never-indexed" }, { conversations: 0, waiting: 0 }))).toMatchObject({ message: "There are no imported conversations to index yet.", canStart: false });
   });

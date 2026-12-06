@@ -22,17 +22,17 @@ without uploading a private archive to yet another service.
 ## Four ways to explore
 
 Each view answers a different question, and they link to each other: from any conversation you
-can open it on the map, in the landscape, or as the centre of its own graph.
+can open it on the mind map, in the landscape, or as the centre of its own connections.
 
 | View | The question it answers | How it works |
 | --- | --- | --- |
 | **Search** (keyword and by meaning) | *Where did I discuss this?* | Exact words (SQLite FTS5) combined with meaning (local embeddings), in any of the archive's languages |
 | **Mind map** (`/map`) | *What have I talked about, and how is it organised?* | A hierarchy: up to 15 themes, each with topics, built from the topical **sections** of conversations |
-| **Global semantic landscape** (`/graph`) | *What is near what, across the whole archive?* | Every indexed conversation as a dot placed by meaning (UMAP), coloured by theme, with measured links on demand |
-| **Ego graph** (*Explore connections*, the landscape's focus mode) | *What is this conversation connected to, and why?* | One conversation, its most similar conversations and their themes, expandable step by step |
+| **Landscape** (Graph, `/graph`): the global semantic space | *What is near what, across the whole archive?* | Every indexed conversation as a dot placed by meaning (UMAP), coloured by theme, with measured links on demand |
+| **Connections** (Graph, *Explore connections*; technically an ego graph) | *What is this conversation connected to, and why?* | One conversation, its most similar conversations and their themes, expandable step by step |
 
-The map stays the everyday overview; the landscape shows neighbourhoods and cross-topic
-structure that a hierarchy can't; the ego graph follows links from one conversation across
+The mind map stays the everyday overview; the landscape shows neighbourhoods and cross-topic
+structure that a hierarchy can't; Connections follows links from one conversation across
 themes and languages; search finds what you can already name.
 
 ## What makes it different
@@ -68,8 +68,8 @@ themes and languages; search finds what you can already name.
 - **Related conversations** for each conversation, each with a passage from both sides.
 - **Graph:** the global landscape with theme colours and a theme filter, titles as you zoom in,
   title search, a panel with each link's score, provenance and evidence, and a text list as the
-  accessible equivalent (also used when the browser has no WebGL). Its focus mode is the ego
-  graph, as a list and a drawing.
+  accessible equivalent (also used when the browser has no WebGL). Its second view,
+  **Connections**, shows one conversation's links (an ego graph), as a list and a drawing.
 - **Delete everything** in one step, including the search indexes, followed by a file compaction.
 
 | First run | Search by meaning | Reading | A selected conversation in the graph |
@@ -226,7 +226,7 @@ Then follow the steps on the home page:
    [OpenAI's instructions](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data).
 2. **Import** `conversations.json` on the Import page.
 3. **Start indexing** there.
-4. **Open the map** or **open the graph.**
+4. **Open the mind map** or **open the landscape.**
 
 After installation everything runs offline. The model can also be installed from a local copy
 (`npm run model:fetch -- --from <folder>`), and the app without it still imports, reads and
@@ -274,8 +274,11 @@ The full list: [limitations.md](docs/limitations.md).
 
 ## Status and roadmap
 
+**Current release: 0.2.0, Public Preview** (source code only; what changed, and how versions are
+numbered: [CHANGELOG.md](CHANGELOG.md)).
+
 **Implemented:** import, reading, keyword search, search by meaning, related conversations, the
-section-based mind map, the global semantic landscape and the ego graph, and delete-all.
+section-based mind map, the landscape and connections (Graph), and delete-all.
 
 **Next: G2 Rediscover**, the next major phase: suggesting forgotten conversations worth
 revisiting, with an explanation for each, compared against simple baselines (random old
@@ -301,8 +304,11 @@ Details: [roadmap](docs/ThreadAtlas_Discovery_Roadmap.md) and [progress](docs/PR
 - [Development](docs/development.md): scripts, test suites, benchmarks, CI
 - [Import format](docs/import-format.md): how exports are parsed, and the visible path through
   branches
+- [Product brief](docs/design/PRODUCT.md) and [design guidelines](docs/design/DESIGN.md), with
+  the latest [UX audit](docs/ui-review/2026-12-05/README.md)
 - [Architecture decisions](docs/adr/): stack and privacy (0001), local semantic retrieval
   (0002), section-based grouping (0003), the knowledge graph as a derived read model (0004)
+- [Changelog](CHANGELOG.md): releases and the versioning convention
 - [Roadmap](docs/ThreadAtlas_Discovery_Roadmap.md), [progress and main decisions](docs/PROGRESS.md),
   [implementation plan](docs/IMPLEMENTATION_PLAN.md), experiments in [docs/spikes](docs/spikes/)
 
@@ -326,3 +332,22 @@ ThreadAtlas is released under the [MIT License](LICENSE).
   `node_modules/<package>/LICENSE`). Next.js can install the optional image library `sharp`,
   whose native `libvips` build is LGPL-3.0; npm installs it from the registry and this
   repository doesn't include it.
+
+## Acknowledgements
+
+- **Impeccable.** ThreadAtlas's design guidelines and its UX evaluation method draw on
+  [Impeccable](https://impeccable.style) by Paul Bakaus
+  ([source](https://github.com/pbakaus/impeccable)), version `skill-v4.13.2`, Apache License 2.0.
+  Its playbooks shaped the surface modes, the quality-floor checks, and the audit and critique
+  method used in the [2026-12-05 UX audit](docs/ui-review/2026-12-05/README.md). ThreadAtlas uses
+  them as reference text only: it does not install, run or integrate any Impeccable software,
+  and it is not affiliated with or endorsed by Impeccable or its author. What was adopted,
+  adapted or left out, and the licence and notice, are in
+  [docs/design/impeccable/](docs/design/impeccable/README.md); the product decisions themselves
+  are ThreadAtlas's own ([PRODUCT.md](docs/design/PRODUCT.md), [DESIGN.md](docs/design/DESIGN.md)).
+- **Research.** The visualisation and cognitive-ergonomics principles behind the mind map, the
+  landscape and the connections view come from published work, among others Shneiderman (1996)
+  on overview first and details on demand, Misue et al. (1995) and Archambault and Purchase
+  (2013) on preserving the mental map, Furnas (1986) on focus and context, Roberts (2007) on
+  coordinated views, Pirolli and Card (1999) on information scent, and Hullman (2020) on
+  communicating uncertainty. Full references: [DESIGN.md, References](docs/design/DESIGN.md#references).

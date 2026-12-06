@@ -108,7 +108,7 @@ describe("selected conversation (G1)", () => {
     expect(card).toContain('href="/graph?focus=p2"');
     expect(card).toContain('aria-label="Explore connections: Conversation p2"');
     expect(card).toContain('href="/graph?conversation=p2"'); // the landscape, with it selected (G1f)
-    expect(card).toContain('aria-label="Show in the graph: Conversation p2"');
+    expect(card).toContain('aria-label="Show in the landscape: Conversation p2"');
     expect(card).toContain('href="/map?theme=th-a"'); // Clear: the theme stays
     expect(panel).toMatch(/<li[^>]*aria-current="true"[^>]*data-picked=""><a[^>]*href="\/conversations\/p2"/);
     expect(panel.match(/aria-current="true"/g)).toHaveLength(1);

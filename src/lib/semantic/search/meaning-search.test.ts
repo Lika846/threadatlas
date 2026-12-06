@@ -137,7 +137,7 @@ describe("parseMeaningQuery", () => {
 
 describe("messages", () => {
   it("labels and notices are static text and counts", () => {
-    expect(matchedByLabel("both")).toBe("Similar meaning · matches your words");
+    expect(matchedByLabel("both")).toBe("Found by meaning · matches your words");
     expect(noticeMessage({ kind: "partial", notIndexed: 3 })).toBe("3 conversations aren't indexed yet; they appear only when the exact words match.");
     expect(noticeMessage({ kind: "fallback", reason: "MODEL_MISSING" })).toContain("npm run model:fetch");
   });

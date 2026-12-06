@@ -31,11 +31,11 @@ test("the Graph item opens the landscape; find a conversation, its measured link
   await p.goto("/");
   const nav = p.getByRole("navigation", { name: "Main" });
   const items = await nav.getByRole("link").allTextContents();
-  expect(items.indexOf("Graph")).toBe(items.indexOf("Map") + 1);
+  expect(items.indexOf("Graph")).toBe(items.indexOf("Mind map") + 1);
   expect(items.indexOf("Import")).toBe(items.indexOf("Graph") + 1);
   await nav.getByRole("link", { name: "Graph" }).click();
   await expect(p).toHaveURL(/\/graph$/);
-  await expect(p).toHaveTitle("Graph · ThreadAtlas");
+  await expect(p).toHaveTitle("Landscape · ThreadAtlas");
   await expect(nav.getByRole("link", { name: "Graph" })).toHaveAttribute("aria-current", "page");
   await ready(p);
   await expect(p.getByTestId("landscape-overview-panel")).toContainText(/[\d,]+ conversations, [\d,]+ links/);
@@ -59,15 +59,15 @@ test("the Graph item opens the landscape; find a conversation, its measured link
   await expect(selected(p).getByTestId("landscape-themes")).toContainText("Mainly about");
   await expect(selected(p)).toContainText("not a stated, causal or dependent relationship");
 
-  // Evidence only on request: no evidence request until "Why?".
+  // Evidence only on request: no evidence request until "Why related?".
   const evidence: string[] = [];
   p.on("request", (r) => {
     if (r.url().includes("/api/graph/evidence")) evidence.push(r.url());
   });
   expect(evidence).toEqual([]);
-  // Its name changes to "Hide why" once open: found by what it controls instead.
+  // Found by what it controls; its name stays "Why related?" and aria-expanded carries the state.
   const why = toZero.locator('button[aria-controls^="why-"]');
-  await expect(why).toHaveText("Why?");
+  await expect(why).toHaveText("Why related?");
   await why.focus();
   await p.keyboard.press("Enter");
   await expect(why).toHaveAttribute("aria-expanded", "true");
@@ -88,7 +88,7 @@ test("across: a linked conversation, the focus mode and back, the map, the reade
   const guards = attachPrivacyGuards(p, baseURL);
   // From the reader.
   await p.goto(`/conversations/${id("graph-chain-0")}`);
-  await p.getByTestId("related-explore").getByRole("link", { name: "Show in the graph" }).click();
+  await p.getByTestId("related-explore").getByRole("link", { name: "Show in the landscape" }).click();
   await expect(p).toHaveURL(new RegExp(`/graph\\?conversation=${id("graph-chain-0")}$`));
   await ready(p);
   await expect(selected(p).getByRole("heading", { level: 2 })).toHaveText("Zqgraph kettle descaling");
@@ -105,9 +105,9 @@ test("across: a linked conversation, the focus mode and back, the map, the reade
   await ready(p);
   await expect(selected(p).getByRole("heading", { level: 2 })).toHaveText("Zqgraph kettle and lantern");
   // To the map and back.
-  await selected(p).getByRole("link", { name: "Show on the map" }).click();
+  await selected(p).getByRole("link", { name: "Show on the mind map" }).click();
   await expect(p).toHaveURL(new RegExp(`/map\\?conversation=${id("graph-chain-1")}`));
-  await p.getByRole("link", { name: "Show in the graph: Zqgraph kettle and lantern" }).click();
+  await p.getByRole("link", { name: "Show in the landscape: Zqgraph kettle and lantern" }).click();
   await expect(p).toHaveURL(new RegExp(`/graph\\?conversation=${id("graph-chain-1")}$`));
   await ready(p);
   // The reader.

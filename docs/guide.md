@@ -21,9 +21,12 @@ state, with one main action at a time:
 It also serves returning users:
 - **Partly indexed:** continue indexing; what is ready can already be explored.
 - **A new import waiting:** indexing comes back as the next step.
-- **Everything indexed:** the map is the main action, with **Open the graph** beside it.
+- **Everything indexed:** **Open the mind map** is the main action, with **Open the landscape** beside it.
 
-After an import, the Import page links straight to indexing.
+After an import, the Import page links straight to indexing. Its **Last import** section shows an
+import that is still running as **Import in progress** and updates itself until it finishes; an
+import that stopped because the app was closed or restarted says so, and the next import marks it
+interrupted.
 
 ## The semantic model
 
@@ -81,7 +84,10 @@ Indexing from **Import → Semantic index** (below the import form, so it is the
   when it ends). The panel shows indexed, waiting, in-progress and failed counts and
   refreshes every 2 seconds while the page is open. Leaving or reloading the page does not
   stop the run. One run at a time per database: a second ThreadAtlas process is told that
-  another one is indexing.
+  another one is indexing. When everything is indexed, the button is hidden and the status
+  says so; it comes back by itself when an import adds conversations. When something blocks
+  indexing (no model, another process indexing), the button stays visible but disabled and
+  the status says why.
 - **Pause:** stops after the current batch (well under a second). The conversation in
   progress goes back to the queue; nothing partial is stored.
 - **Retry failed:** gives conversations that failed three times (or were too large) three
@@ -125,7 +131,17 @@ Search has two modes:
     the best match, and every conversation that contains all your words. The rest, up to 50
     in total, stays in the same ranking under **Other results**, which opens on the same page
     without searching again. Each result shows the passage that matched, links to its
-    message, and says why it matched ("Similar meaning", "Matches your words" or both).
+    message, and says how it was found ("Found by meaning", "Matches your words" or both).
+  - **Passages as plain text:** in search results and under **Why related?**, Markdown
+    syntax that can't mean anything else (code-fence lines, `##` heading marks, `**bold**`
+    and `*emphasis*` asterisks, `[links](https://…)`) is left out. Code, inline `code`,
+    identifiers such as `snake_case` or `__init__`, and maths such as `2*3*4` stay as
+    written, and anything ambiguous is left as it is. The stored messages are unchanged.
+  - **Closest, not matching:** the heading says **Closest in meaning**, because a search by
+    meaning always lists the conversations nearest to your words, even when none of them is
+    really about them (a nonsense query still gets results). Check the passages. How to show
+    the strength of a match is still being studied (roadmap R4); there are no confidence
+    percentages.
   - **The cutoff:** on the synthetic research sets, close matches hold 80–91% of the relevant
     conversations among about 3–6 results. A broad query can leave many conversations within
     the margin.
@@ -164,9 +180,9 @@ This is not a guarantee that search terms can't be seen anywhere: they are visib
 any request, in the browser's developer tools and in the request body sent to the local
 server.
 
-## Map
+## Mind map
 
-**Map** (in the main navigation) groups your conversations by similar meaning into **themes**
+**Mind map** (in the main navigation) groups your conversations by similar meaning into **themes**
 and, within them, **topics**, using the vectors the semantic index already stored. Nothing is
 sent anywhere, nothing is stored, and no model runs.
 
@@ -180,14 +196,17 @@ sent anywhere, nothing is stored, and no model runs.
 - **Selecting:** click a theme or topic in the list or on the map. Both always show the same
   thing, and the selection is in the address (`/map?theme=…&topic=…`), so Back, reload and
   bookmarks keep it. Drag to pan, scroll or pinch to zoom; the controls zoom or fit the whole map.
-  Selecting never zooms out so far that labels become unreadable.
+  Opening, closing or changing a theme moves no theme on the map. The view moves only when
+  the selected theme and its topics are not already in view, as little as possible, and never
+  zooms out so far that labels become unreadable. A theme with more topics than fit is shown from
+  the top; drag, or Tab through its topics, to reach the rest.
 - **Keyboard and screen readers:**
   - Every theme and topic is a link: Tab moves through them in reading order, and Enter selects.
   - The map has no other focus stops, and a focused item out of view is brought into view.
   - The side panel announces what it shows.
   - With reduced motion, the view changes without animation.
 - **Phones and 200% zoom:** the list comes first. Selecting shows that theme's or topic's
-  conversations, and **Map** shows the map. Everything works without JavaScript except the map.
+  conversations, and **Mind map** shows the drawing. Everything works without JavaScript except the drawing.
 - **Group by: Sections or Whole conversations.** At the top of the map:
   - **Sections** (the default, `/map`; ADR 0003): each conversation is cut into topical
     sections where its subject changes, and the sections are grouped. A long conversation that
@@ -204,7 +223,7 @@ sent anywhere, nothing is stored, and no model runs.
     listed under one theme.
 
   The choice is kept in every link on the map, so it stays while you select themes and topics,
-  and Back and reload restore it; the **Map** link at the top of every page opens the default.
+  and Back and reload restore it; the **Mind map** link at the top of every page opens the default.
 - **How groups are made:**
   - **Language factored out:** each message's language is detected (English, Norwegian and
     Russian are recognised; other text counts as "other"). Each language's average vector is
@@ -303,11 +322,15 @@ Each conversation page has a **Related conversations** section: up to five conve
 close to it in meaning, most similar first, with links. It is experimental and computed from
 the semantic index; nothing is stored, sent anywhere or run through a model.
 
+- **What the count counts:** these are the conversation's **own** closest conversations (at
+  most five). Other conversations may list it among theirs: the landscape's panel counts both
+  directions ("5 in this conversation's related list, 6 more list it among theirs"), and
+  Connections counts the conversations in its drawing, the focus included.
 - **How:** the same language-corrected conversation vectors as the map (so
   conversations on one subject in different languages can be related), compared by cosine
   similarity. Only conversations at or above 0.35 are listed, so a conversation close to no
   other shows **No close conversations**; there are no forced matches.
-- **Why related:** for most links, a disclosure shows one passage from each conversation that
+- **Why related?** For most links, a disclosure shows one passage from each conversation that
   explains the link, as plain text, each linked to its message. A passage is chosen for being
   close to both conversations. Boilerplate (a passage repeated in 3 or more unrelated
   conversations, such as "I hope this helps! Let me know if…") is never shown. When no passage
@@ -318,10 +341,10 @@ the semantic index; nothing is stored, sent anywhere or run through a model.
   topics, including reading the message text for language detection) and kept in memory; each
   page then takes a few milliseconds.
 
-## Graph (the semantic landscape)
+## Graph: Landscape
 
-**Graph**, in the main navigation, shows every indexed conversation on one landscape: nearby
-dots are usually about similar things, colours are the map's themes, and lines appear for the
+**Graph**, in the main navigation, opens the **Landscape**, which places every indexed conversation by meaning: nearby
+dots are usually about similar things, colours are the mind map's themes, and lines appear for the
 conversation you point at or select. It is prepared in the background from the semantic index;
 nothing is sent anywhere or run through a model.
 
@@ -338,14 +361,15 @@ nothing is sent anywhere or run through a model.
   themes overlap and spread). Nothing you do moves a dot.
 - **Finding a conversation:** type part of a title in **Find a conversation by title**; choosing
   one selects it and frames it with the conversations linked to it. (Searching the text is the
-  Search page's job.) **Show in the graph** on a conversation page and in the map's selected
+  Search page's job.) **Show in the landscape** on a conversation page and in the mind map's selected
   conversation opens the landscape with that conversation selected.
-- **A selected conversation:** the panel shows its links, most similar first, with the score
-  and where each link comes from (in this conversation's related list, in the other's, or in
-  both); **Why?** finds one passage from each side that explains it (computed only then), each
+- **A selected conversation:** the panel shows its **Related conversations**, most similar
+  first, with a line saying how many are in its own related list and how many more list it among
+  theirs; each with the score and where it comes from (in this conversation's related list, in
+  the other's, or in both). **Why related?** finds one passage from each side that explains it (computed only then), each
   linked to its message. It also shows the theme the conversation is mainly about and the
   themes it touches on, each with a link to its part, and the links **Open conversation**,
-  **Explore connections** (the focus mode below) and **Show on the map**. A conversation
+  **Explore connections** (Connections, below) and **Show on the mind map**. A conversation
   without links says so: its position alone is not a relationship.
 - **Themes:** the eight largest themes have their own colour; the others share one grey, and
   conversations without a theme are a lighter grey. Names never rely on colour alone: the
@@ -359,17 +383,18 @@ nothing is sent anywhere or run through a model.
   the background (about 15 seconds at 3,000 conversations and a minute at 10,000 on the
   development machine) and the page says what it is doing; afterwards it opens in under a
   second until the index changes. If the index changes while the page is open, it says so and offers to
-  reload. Above 15,000 conversations there is no landscape yet. Themes appear once the map has
+  reload. Above 15,000 conversations there is no landscape yet. Themes appear once the mind map has
   been prepared (the page says so meanwhile, and adds them when they are ready). The layout
   isn't kept across imports yet: each index change gives a new (deterministic) picture.
 - **The address** keeps the selected conversation and the list view (`/graph?conversation=…`),
   never a title.
 
-## Connections (knowledge graph)
+## Graph: Connections
 
-**Explore connections** (the landscape's **focus mode**), under a conversation's related conversations, opens its connections:
-the conversation, the conversations similar to it in meaning, and the themes they belong to,
-as a list and, on wide screens, a drawing beside it. The map stays the place for an overview;
+**Explore connections**, under a conversation's related conversations and in the landscape's panel, opens
+its **Connections**: the conversation, its related conversations, and the themes they belong to,
+as a list and, on wide screens, a drawing beside it. The count above it is the conversations
+shown, this one included. The mind map stays the place for an overview;
 connections follow links from one conversation across themes, languages and topics.
 
 - **Expand** a conversation to add the conversations similar to *it*, which may not be similar
@@ -377,22 +402,22 @@ connections follow links from one conversation across themes, languages and topi
   focus** starts again from that conversation. At most six conversations can be expanded at
   once, and the graph stays under about 40 nodes; beyond that, make a conversation the focus to
   explore from there.
-- **Why connected:** each link shows its score and, for most links, one passage from each
-  conversation that explains it, linked to its message (as in Related conversations). "Similar
-  in meaning" is computed, not stated: it is a reason to look, never a claim that two
+- **Why related?** Each link shows its similarity score and, for most links, one passage from
+  each conversation that explains it, linked to its message (as in Related conversations). The
+  similarity is computed, not stated: it is a reason to look, never a claim that two
   conversations are about the same thing.
 - **Themes:** each conversation shows the theme it is mainly about; the focus and expanded
   conversations also show the themes they touch on, with a link to the part on each. A link
   between conversations mainly about different themes is marked (and drawn thicker). **Hide
-  themes** removes them from the drawing and the list. Each theme links to the map with the
+  themes** removes them from the drawing and the list. Each theme links to the mind map with the
   conversation selected.
 - **The drawing:** dashed lines are similarity, with the score; dotted lines are theme
   membership (thicker for the main theme). Solid lines are kept for stated relationships, which
   ThreadAtlas doesn't have yet. Every node is a link to its entry in the list, where the
   passages and actions are; positions don't move when you expand another conversation.
-- **Map and conversation:** **Show on the map** (on the conversation page and in the graph)
-  opens the map with the conversation selected: its main theme is shown, the conversation is
-  marked in the list, and **Explore connections** leads back to the graph. Map rows have no
+- **Mind map and conversation:** **Show on the mind map** (on the conversation page and in the
+  graph views) opens the mind map with the conversation selected: its main theme is shown, the
+  conversation is marked in the list, and **Explore connections** leads back. Mind map rows have no
   extra controls; **Clear** removes the selection.
 - **Back to the landscape:** **Show in the landscape** opens the Graph page with the focus
   conversation selected, where it was.
@@ -400,9 +425,9 @@ connections follow links from one conversation across themes, languages and topi
   is expanded. Only conversation ids appear in it, never titles.
 - **Phones and 200% zoom:** the list comes first, with the drawing one tap away. The list works
   with a keyboard, a screen reader and without JavaScript.
-- **Themes not shown yet:** themes come from the map, and the graph never prepares the map
-  itself. Just after indexing or a restart, the graph shows similar conversations at once and
-  says themes are still being prepared (or that opening the map prepares them).
+- **Themes not shown yet:** themes come from the mind map, and Connections never prepares the
+  mind map itself. Just after indexing or a restart, it shows related conversations at once and
+  says themes are still being prepared (or that opening the mind map prepares them).
 - **Speed:** the first time a conversation's connections are worked out in an index state,
   checking its passages for boilerplate takes time: on a large synthetic archive of long
   conversations (about 3,000), usually under a second and up to a few seconds per conversation

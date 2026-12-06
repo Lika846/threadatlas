@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DB_ERROR_DEFINITIONS, type DbErrorCode } from "../db/errors";
-import { rejectionMessage, resultAnnouncement, searchErrorMessage } from "./messages";
+import { matchedByLabel, MEANING_RESULTS_NOTE, meaningAnnouncementText, meaningHeading, rejectionMessage, resultAnnouncement, searchErrorMessage } from "./messages";
 import { parseSearchQuery, type QueryRejection } from "./query";
 
 const rejectionOf = (input: unknown): QueryRejection => {
@@ -41,5 +41,23 @@ describe("search messages", () => {
     expect(resultAnnouncement({ total: 12, page: 1, totalPages: 1, first: 1, last: 12 })).toBe("12 conversations match.");
     expect(resultAnnouncement({ total: 87, page: 2, totalPages: 5, first: 21, last: 40 })).toBe("87 conversations match. Page 2 of 5, results 21–40.");
     expect(resultAnnouncement({ total: 2_500, page: 1, totalPages: 125, first: 1, last: 20 })).toBe("2,500 conversations match. Page 1 of 125, results 1–20.");
+  });
+});
+
+describe("search by meaning wording (UX audit F2)", () => {
+  it("says closest, never matching or similar, and counts like the heading", () => {
+    expect(meaningHeading(0)).toBe("No conversations found");
+    expect(meaningHeading(1)).toBe("Closest in meaning: 1 conversation");
+    expect(meaningHeading(1_234)).toBe("Closest in meaning: 1,234 conversations");
+    expect(meaningAnnouncementText(6, 44)).toBe("Closest in meaning: 6 conversations. 44 other results.");
+    expect(meaningAnnouncementText(50, 0)).toBe("Closest in meaning: 50 conversations.");
+    expect(meaningAnnouncementText(0, 0)).toBe("No conversations found.");
+    for (const s of [meaningHeading(3), meaningAnnouncementText(3, 2), MEANING_RESULTS_NOTE]) expect(s).not.toMatch(/match|similar|%|confiden/i);
+  });
+
+  it("labels how a result was found, not how good it is", () => {
+    expect(matchedByLabel("meaning")).toBe("Found by meaning");
+    expect(matchedByLabel("both")).toBe("Found by meaning · matches your words");
+    expect(matchedByLabel("words")).toBe("Matches your words");
   });
 });

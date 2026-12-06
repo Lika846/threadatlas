@@ -151,7 +151,7 @@ test("production (G1): the knowledge graph is reachable from a conversation and 
   await expect(page.getByTestId("graph-list").getByRole("link", { name: /alpha conversation [123]/ }).first()).toBeVisible();
 
   await page.goBack();
-  await related.getByRole("link", { name: "Show on the map" }).click();
+  await related.getByRole("link", { name: "Show on the mind map" }).click();
   await expect(page).toHaveURL(`${BASE}/map?conversation=${id}`);
   const selected = page.getByTestId("selected-conversation");
   await expect(selected).toBeVisible({ timeout: 60_000 });

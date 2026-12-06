@@ -25,7 +25,7 @@ export function ModelHelp({ state }: { state: Exclude<ModelState, "ok"> }) {
       {state !== "dir-invalid" && (
         <>
           <p className="mt-2">
-            Search by meaning, the map and related conversations use a small multilingual model (multilingual-e5-small, about {sizeMB} MB)
+            Search by meaning, the mind map and related conversations use a small multilingual model (multilingual-e5-small, about {sizeMB} MB)
             that runs on this computer. Install it once by running this command in the ThreadAtlas folder, then reload this page:
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">

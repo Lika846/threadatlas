@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { displayTitle, formatEpochSeconds, isoFromEpochSeconds } from "@/lib/conversations/display";
+import { plainPassage } from "@/lib/conversations/plain-passage";
 import { collapseOpen, GRAPH_LIMITS, type Graph, type GraphConversation, type MembershipEdge, type Passage, type SimilarEdge } from "@/lib/semantic/graph/assemble";
 import { conversationAnchor, themeAnchor } from "@/lib/semantic/graph/drawing";
 import { graphHref, type GraphParams } from "@/lib/semantic/graph/graph-params";
@@ -16,8 +17,9 @@ import { FOCUS, LINK, MUTED } from "@/components/styles";
  * - The focus, then its similar conversations; an expanded conversation lists its new
  *   neighbours under it, and "Also similar to" for neighbours already shown elsewhere, so every
  *   link appears exactly once.
- * - Each link says what it is: "Similar in meaning" with its score, never "related to", since
- *   it is computed; "Mainly about" and "Touches on" for theme membership.
+ * - Each link says what it is: a similarity score, with "Why related?" for its evidence; never
+ *   a stated relationship, since it is computed; "Mainly about" and "Touches on" for theme
+ *   membership.
  * - Titles and passages are imported text, rendered as text.
  */
 
@@ -32,7 +34,7 @@ function PassageView({ label, passage }: { label: string; passage: Passage }) {
           message {passage.messageNumber.toLocaleString("en-US")}
         </Link>
       </figcaption>
-      <blockquote className="mt-1 border-l-2 border-neutral-300 pl-3 text-sm break-words whitespace-pre-wrap dark:border-neutral-700">{passage.text}</blockquote>
+      <blockquote className="mt-1 border-l-2 border-neutral-300 pl-3 text-sm break-words whitespace-pre-wrap dark:border-neutral-700">{plainPassage(passage.text)}</blockquote>
     </figure>
   );
 }
@@ -41,9 +43,9 @@ function Why({ edge, from, titles }: { edge: SimilarEdge; from: string; titles: 
   const passages = edge.passages ? [...edge.passages].sort((x, y) => (x.conversation === from ? -1 : y.conversation === from ? 1 : 0)) : null;
   return (
     <details className="mt-1">
-      <summary className={`cursor-pointer rounded text-sm text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white ${FOCUS}`}>Why connected</summary>
+      <summary className={`cursor-pointer rounded text-sm text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white ${FOCUS}`}>Why related?</summary>
       <p className={`mt-1 ${MUTED}`}>
-        Similar in meaning: {edge.similarity.toFixed(2)}, found automatically from the conversations&apos; overall content
+        Similarity score {edge.similarity.toFixed(2)}, found automatically from the conversations&apos; overall content
         {edge.foundBy.length > 1 ? " (each is among the other's closest)" : ""}.
       </p>
       {passages ? (
@@ -140,7 +142,7 @@ export function GraphList({ graph, partHref, params }: Props) {
         )}
         {edge && (
           <span className={`block tabular-nums ${MUTED}`} data-testid="graph-similarity">
-            Similar in meaning: {edge.similarity.toFixed(2)}
+            Similarity score: {edge.similarity.toFixed(2)}
             {edge.acrossThemes && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-950 dark:bg-amber-900 dark:text-amber-50">mainly about a different theme</span>}
           </span>
         )}
@@ -210,7 +212,7 @@ export function GraphList({ graph, partHref, params }: Props) {
                   <Link href={atlasHref({ theme: t.id, conversation: graph.focus })} className={LINK}>
                     {t.name}
                   </Link>{" "}
-                  <span className={MUTED}>on the map</span>
+                  <span className={MUTED}>on the mind map</span>
                   <span className={`block ${MUTED}`}>
                     {ms.map((m, i) => (
                       <span key={m.id}>

@@ -18,6 +18,7 @@ const view = (over: Partial<IndexView> = {}): IndexView => ({
   counts: { conversations: 10, indexed: 0, waiting: 10, running: 0, failed: 0, tooLarge: 0, chunks: 0 },
   running: false,
   canStart: true,
+  showStart: true,
   startLabel: "Start indexing",
   canPause: false,
   pausing: false,
@@ -47,6 +48,15 @@ describe("SemanticIndexPanel (M5.1b-2)", () => {
     const html = renderToStaticMarkup(<SemanticIndexPanel initial={view({ canRetry: true, counts: { ...view().counts, failed: 2, tooLarge: 1 } })} />);
     expect(html).toContain("Retry failed");
     expect(html).toContain(">3 (1 too large)<");
+  });
+
+  it("nothing to index: no Start button, the status says why (UX audit F20)", () => {
+    const done = view({ tone: "success", message: "All 10 conversations are indexed.", canStart: false, showStart: false, counts: { ...view().counts, indexed: 10, waiting: 0 } });
+    const html = renderToStaticMarkup(<SemanticIndexPanel initial={done} />);
+    expect(html).not.toContain("indexing</button>");
+    expect(html).toMatch(/role="status" aria-live="polite"[^>]*>All 10 conversations are indexed\.</);
+    // Failures can still be retried with Start hidden.
+    expect(renderToStaticMarkup(<SemanticIndexPanel initial={{ ...done, canRetry: true }} />)).toContain("Retry failed");
   });
 
   it("says so when the status cannot be read", () => {

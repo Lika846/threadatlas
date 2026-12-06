@@ -168,32 +168,32 @@ function MoreNode({ data }: NodeProps<Node<MoreData>>) {
 const nodeTypes = { root: RootNode, theme: ThemeNode, topic: TopicNode, more: MoreNode };
 
 /**
- * Themes alternate right and left of the centre, each side a vertical stack; a selected theme
- * makes room for its topics. Nodes are listed in reading order (their DOM and Tab order).
+ * Themes alternate right and left of the centre, each side a vertical stack; a selected theme's
+ * topics are centred on it in the outer column, which holds no other node. Opening, closing or
+ * switching a theme therefore moves no theme (UX audit F9: the mental map stays). Nodes are
+ * listed in reading order (their DOM and Tab order).
  */
 export function layout(data: AtlasMapData): { nodes: Node[]; edges: Edge[] } {
   const nodes: Node[] = [{ id: "root", type: "root", position: { x: 0, y: 0 }, data: { total: data.total, href: data.homeHref } }];
   const edges: Edge[] = [];
   const sideOf = (i: number): Side => (i % 2 === 0 ? 1 : -1);
   const rows = (t: MapTheme) => t.topics.length + (t.moreTopics > 0 ? 1 : 0);
-  const height = (t: MapTheme) => (rows(t) > 0 ? Math.max(THEME_H, rows(t) * ROW) : THEME_H);
   const ys = new Map<string, number>();
   for (const side of [1, -1] as const) {
     const column = data.themes.filter((_, i) => sideOf(i) === side);
-    let y = -(column.reduce((s, t) => s + height(t), 0) + GAP * Math.max(0, column.length - 1)) / 2;
+    let y = -(column.length * THEME_H + GAP * Math.max(0, column.length - 1)) / 2;
     for (const t of column) {
-      ys.set(t.id, y);
-      y += height(t) + GAP;
+      ys.set(t.id, y + THEME_H / 2);
+      y += THEME_H + GAP;
     }
   }
   data.themes.forEach((t, i) => {
     const side = sideOf(i);
-    const h = height(t);
     const y = ys.get(t.id)!;
     const id = `theme:${t.id}`;
-    nodes.push({ id, type: "theme", position: { x: side * THEME_X, y: y + h / 2 }, data: { theme: t, side } });
+    nodes.push({ id, type: "theme", position: { x: side * THEME_X, y }, data: { theme: t, side } });
     edges.push({ id: `e:root:${t.id}`, source: "root", sourceHandle: side === 1 ? "r" : "l", target: id, focusable: false });
-    const top = y + (h - rows(t) * ROW) / 2;
+    const top = y - (rows(t) * ROW) / 2;
     t.topics.forEach((p, j) => {
       const pid = `topic:${p.id}`;
       nodes.push({ id: pid, type: "topic", position: { x: side * (THEME_X + TOPIC_X), y: top + ROW * (j + 0.5) }, data: { topic: p, side } });
@@ -247,6 +247,73 @@ export function viewportFor(nodes: readonly Node[], width: number, height: numbe
   return { x, y, zoom };
 }
 
+type Box = { left: number; right: number; top: number; bottom: number };
+
+function boxOf(nodes: readonly Node[], sizes: Record<string, [number, number]> = SIZE): Box | null {
+  if (nodes.length === 0) return null;
+  const b: Box = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
+  for (const n of nodes) {
+    const [w, h] = sizes[n.type ?? ""] ?? [200, 40];
+    b.left = Math.min(b.left, n.position.x - w / 2);
+    b.right = Math.max(b.right, n.position.x + w / 2);
+    b.top = Math.min(b.top, n.position.y - h / 2);
+    b.bottom = Math.max(b.bottom, n.position.y + h / 2);
+  }
+  return b;
+}
+
+/** Whether `nodes` fit in a `width` × `height` canvas at `zoom`, with the padding (a fraction of each side). */
+export function fitsAt(nodes: readonly Node[], zoom: number, width: number, height: number, padding: number, sizes?: Record<string, [number, number]>): boolean {
+  const b = boxOf(nodes, sizes);
+  return b !== null && (b.right - b.left) * zoom <= width * (1 - 2 * padding) && (b.bottom - b.top) * zoom <= height * (1 - 2 * padding);
+}
+
+/**
+ * The smallest camera move that shows `nodes` (UX audit F9), or null when they are already in
+ * view at a readable zoom: the view doesn't move for a selection the user can already read.
+ * - Zoom: kept when the nodes fit at the current zoom; otherwise reduced only as far as needed,
+ *   never below `minZoom`. Raised only from a zoom below `minZoom` (an overview of a large map
+ *   in a small window), and then only to `minZoom`, so the selection's labels are readable.
+ * - Pan: just enough to bring the nodes inside the padded canvas, after zooming about its centre.
+ * - Too large to fit even at `minZoom` (a theme with many topics): the edge on the `anchor`'s
+ *   side is aligned with the canvas (the top, vertically), and the anchor itself stays in view;
+ *   the rest is reached by panning, never by an unreadable zoom.
+ */
+export function revealViewport(
+  current: Viewport,
+  nodes: readonly Node[],
+  width: number,
+  height: number,
+  opts: { minZoom: number; padding: number; anchor?: Node; sizes?: Record<string, [number, number]> },
+): Viewport | null {
+  const b = boxOf(nodes, opts.sizes);
+  if (b === null || width <= 0 || height <= 0) return null;
+  const [px, py] = [width * opts.padding, height * opts.padding];
+  const inside = (v: Viewport) => b.left * v.zoom + v.x >= px - 0.5 && b.right * v.zoom + v.x <= width - px + 0.5 && b.top * v.zoom + v.y >= py - 0.5 && b.bottom * v.zoom + v.y <= height - py + 0.5;
+  const readable = current.zoom >= opts.minZoom - 1e-6;
+  if (readable && inside(current)) return null;
+  const fit = Math.min((width - 2 * px) / (b.right - b.left), (height - 2 * py) / (b.bottom - b.top));
+  const zoom = !readable ? opts.minZoom : fit >= current.zoom ? current.zoom : Math.max(fit, opts.minZoom);
+  // Zoom about the canvas centre, then pan as little as possible.
+  let x = width / 2 - ((width / 2 - current.x) / current.zoom) * zoom;
+  let y = height / 2 - ((height / 2 - current.y) / current.zoom) * zoom;
+  const a = opts.anchor ? boxOf([opts.anchor], opts.sizes)! : b;
+  if ((b.right - b.left) * zoom <= width - 2 * px) {
+    if (b.left * zoom + x < px) x = px - b.left * zoom;
+    else if (b.right * zoom + x > width - px) x = width - px - b.right * zoom;
+  } else {
+    x = (a.left + a.right) / 2 <= (b.left + b.right) / 2 ? px - b.left * zoom : width - px - b.right * zoom;
+  }
+  if ((b.bottom - b.top) * zoom <= height - 2 * py) {
+    if (b.top * zoom + y < py) y = py - b.top * zoom;
+    else if (b.bottom * zoom + y > height - py) y = height - py - b.bottom * zoom;
+  } else {
+    y = py - b.top * zoom;
+    if (a.bottom * zoom + y > height - py) y = height / 2 - ((a.top + a.bottom) / 2) * zoom;
+  }
+  return { x, y, zoom };
+}
+
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 function subscribeMotion(onChange: () => void) {
   const m = window.matchMedia(reducedMotionQuery);
@@ -259,7 +326,7 @@ export function usePrefersReducedMotion(): boolean {
 }
 
 function Flow({ data }: { data: AtlasMapData }) {
-  const { getNode, getViewport, setCenter, setViewport } = useReactFlow();
+  const { getViewport, setViewport } = useReactFlow();
   const theme = useTheme();
   const reduced = usePrefersReducedMotion();
   const duration = reduced ? 0 : 300;
@@ -268,68 +335,114 @@ function Flow({ data }: { data: AtlasMapData }) {
   const selected = data.themes.find((t) => t.selected) ?? null;
   const selectionKey = selected ? `${selected.id}:${selected.topics.length}:${selected.moreTopics}` : "";
   // The canvas size: hidden on small screens until the map view is chosen, so refit when it changes.
+  // React Flow is mounted only while the canvas has a size (audit backlog B1): nodes measured in a
+  // hidden canvas get no size, React Flow keeps them hidden, and it doesn't measure them again
+  // when the canvas is shown, so the drawing stayed empty after switching to the map view.
   const [size, setSize] = useState("0x0");
+  const [shown, setShown] = useState(false);
   useEffect(() => {
     const el = wrapper.current;
     if (!el) return;
     const observer = new ResizeObserver(([entry]) => {
       const r = entry!.contentRect;
       setSize(`${Math.round(r.width / 20)}x${Math.round(r.height / 20)}`);
+      setShown(r.width > 0 && r.height > 0);
     });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  // Bring the selection into view (or everything, without one), never below a readable zoom.
-  // Computed from the layout itself, so it doesn't wait for React Flow to measure new nodes.
+  // The camera (UX audit F9). Computed from the layout itself, so it doesn't wait for React Flow
+  // to measure new nodes; never below a readable zoom.
+  // - First view (and when a hidden canvas is shown): fit the selected branch, with the centre
+  //   when both fit at a readable zoom, or everything without a selection.
+  // - A selection changes: the smallest move that shows the branch (none if it is already in
+  //   view, the user's zoom kept where it fits), also showing the centre and the related themes
+  //   when that needs no further zoom. Closing a theme doesn't move the view.
+  // - The canvas is resized (also when the related-themes legend above it appears or goes): the
+  //   branch is kept in view the same way; without one, the view stays (the fit button refits).
+  const fitted = useRef(false);
   useEffect(() => {
     const box = wrapper.current?.getBoundingClientRect();
-    if (!box) return;
+    if (!shown || !box || box.width === 0 || box.height === 0) {
+      fitted.current = false; // hidden (small screens), or React Flow not mounted yet: fit afresh when shown
+      return;
+    }
     const wanted = selected ? new Set([`theme:${selected.id}`, `more:${selected.id}`, ...selected.topics.map((p) => `topic:${p.id}`)]) : null;
-    const target = wanted ? nodes.filter((n) => wanted.has(n.id)) : nodes;
-    const v = viewportFor(target, box.width, box.height, wanted ? { minZoom: FIT_MIN_ZOOM, maxZoom: 1.1, padding: 0.06 } : { minZoom: FIT_ALL_MIN_ZOOM, maxZoom: 1.1, padding: 0.04 });
+    const branch = wanted ? nodes.filter((n) => wanted.has(n.id)) : null;
+    const PAD = 0.06;
+    let v: Viewport | null = null;
+    if (!fitted.current) {
+      const withRoot = branch ? [...branch, ...nodes.filter((n) => n.id === "root")] : null;
+      const target = branch ? (fitsAt(withRoot!, FIT_MIN_ZOOM, box.width, box.height, PAD) ? withRoot! : branch) : nodes;
+      v = viewportFor(target, box.width, box.height, branch ? { minZoom: FIT_MIN_ZOOM, maxZoom: 1.1, padding: PAD } : { minZoom: FIT_ALL_MIN_ZOOM, maxZoom: 1.1, padding: 0.04 });
+      // A branch wider than a narrow canvas (a phone) is centred, which can cut off the selected
+      // theme: the smallest further move brings the theme itself into view.
+      const anchor = selected && nodes.find((n) => n.id === `theme:${selected.id}`);
+      if (v && anchor) v = revealViewport(v, [anchor], box.width, box.height, { minZoom: FIT_MIN_ZOOM, padding: PAD }) ?? v;
+      fitted.current = v !== null;
+    } else if (branch) {
+      const current = getViewport();
+      const opts = { minZoom: FIT_MIN_ZOOM, padding: PAD, anchor: nodes.find((n) => n.id === `theme:${selected!.id}`) };
+      v = revealViewport(current, branch, box.width, box.height, opts);
+      if (v) {
+        const context = nodes.filter((n) => n.id === "root" || (n.type === "theme" && (n.data as ThemeData).theme.related));
+        const wider = revealViewport(current, [...branch, ...context], box.width, box.height, opts);
+        if (wider && Math.abs(wider.zoom - v.zoom) < 1e-6 && fitsAt([...branch, ...context], v.zoom, box.width, box.height, PAD)) v = wider;
+      }
+    }
     if (v) void setViewport(v, { duration });
     // Only when the selection or the canvas size changes: not on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectionKey, size]);
+  }, [selectionKey, size, shown]);
 
-  // A link focused by keyboard that is outside the visible area is brought into view.
+  // A link focused by keyboard that is outside the visible area is brought into view, with the
+  // smallest move at a readable zoom. Decided from the layout and the viewport, not from the
+  // node's position on screen: the browser scrolls the canvas to the focused link before this
+  // runs (React Flow then undoes that scroll), so on screen it always looks visible. A click
+  // focuses its link too, but the user can see what they clicked: no move then.
+  const pointerDown = useRef(false);
+  const onPointerDown = useCallback(() => {
+    pointerDown.current = true;
+    setTimeout(() => (pointerDown.current = false), 0); // the click's focus comes in the same task
+  }, []);
   const onFocus = useCallback(
     (e: FocusEvent<HTMLDivElement>) => {
+      if (pointerDown.current) return;
       const el = (e.target as HTMLElement).closest<HTMLElement>(".react-flow__node");
       const box = wrapper.current?.getBoundingClientRect();
-      if (!el || !box) return;
-      const r = el.getBoundingClientRect();
-      if (r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom) return;
-      const node = getNode(el.dataset.id ?? "");
-      if (!node) return;
-      void setCenter(node.position.x, node.position.y, { zoom: Math.max(getViewport().zoom, FIT_MIN_ZOOM), duration });
+      const node = el ? nodes.find((n) => n.id === el.dataset.id) : undefined;
+      if (!node || !box) return;
+      const v = revealViewport(getViewport(), [node], box.width, box.height, { minZoom: FIT_MIN_ZOOM, padding: 0.04 });
+      if (v) void setViewport(v, { duration });
     },
-    [getNode, getViewport, setCenter, duration],
+    [nodes, getViewport, setViewport, duration],
   );
 
   return (
-    <div ref={wrapper} className="h-full" onFocusCapture={onFocus}>
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        nodeTypes={nodeTypes}
-        nodeOrigin={[0.5, 0.5]}
-        nodesDraggable={false}
-        nodesConnectable={false}
-        nodesFocusable={false}
-        edgesFocusable={false}
-        elementsSelectable={false}
-        disableKeyboardA11y
-        minZoom={0.3}
-        maxZoom={2}
-        colorMode={theme ?? "system"}
-        ariaLabelConfig={ARIA_LABELS}
-        defaultEdgeOptions={{ style: { strokeWidth: 1.5 } }}
-      >
-        <Background gap={24} />
-        <Controls showInteractive={false} />
-      </ReactFlow>
+    <div ref={wrapper} className="h-full" onFocusCapture={onFocus} onPointerDownCapture={onPointerDown}>
+      {shown && (
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          nodeOrigin={[0.5, 0.5]}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          nodesFocusable={false}
+          edgesFocusable={false}
+          elementsSelectable={false}
+          disableKeyboardA11y
+          minZoom={0.3}
+          maxZoom={2}
+          colorMode={theme ?? "system"}
+          ariaLabelConfig={ARIA_LABELS}
+          defaultEdgeOptions={{ style: { strokeWidth: 1.5 } }}
+        >
+          <Background gap={24} />
+          <Controls showInteractive={false} />
+        </ReactFlow>
+      )}
     </div>
   );
 }
@@ -344,7 +457,7 @@ export function TopicMapView({ data, className = "" }: { data: AtlasMapData; cla
       data-testid="topic-map"
     >
       <p id="map-help" className="sr-only">
-        Each theme and topic is a link. Tab moves between them; Enter selects one and lists its conversations next to the map.
+        Each theme and topic is a link. Tab moves between them; Enter selects one and lists its conversations next to the mind map.
       </p>
       {/* A strip above the canvas, not over it, so it never hides a node. */}
       {related && (

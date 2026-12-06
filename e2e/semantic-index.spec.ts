@@ -52,7 +52,7 @@ test("Start indexes every conversation; counts update; the browser receives only
   await expect(page.getByRole("button", { name: "Pause" })).toBeEnabled();
   await expect(status(page)).toHaveText(`All ${total.toLocaleString("en-US")} conversations are indexed.`, { timeout: 120_000 });
   await expect(page.getByTestId("semantic-indexed")).toHaveText(`${total} of ${total}`);
-  await expect(startButton(page)).toBeDisabled();
+  await expect(startButton(page)).toBeHidden(); // nothing to index (UX audit F20)
   expectIntact();
   // Server Action replies: no titles, conversation ids or paths.
   const titles = query<{ title: string; id: string }>(E2E_DB, `SELECT "title", "id" FROM "Conversation"`);
@@ -67,9 +67,12 @@ test("Start indexes every conversation; counts update; the browser receives only
 });
 
 test("Pause stops after the current batch; Resume finishes with no stale or duplicate vectors", async ({ page, baseURL }) => {
-  await importViaRoute(baseURL!, exportText(syntheticExport(6, { messages: 30, textLength: 900, idPrefix: "pause", tag: "pausetest" })));
   await page.goto("/import");
+  await expect(startButton(page)).toBeHidden();
+  await importViaRoute(baseURL!, exportText(syntheticExport(6, { messages: 30, textLength: 900, idPrefix: "pause", tag: "pausetest" })));
+  // The open page finds the new conversations by itself, and Start is back (UX audit F20).
   await expect(status(page)).toContainText("6 conversations not indexed yet");
+  await expect(startButton(page)).toBeEnabled();
   await startButton(page).click();
   const pause = page.getByRole("button", { name: "Pause" });
   await expect(pause).toBeEnabled();
@@ -95,6 +98,11 @@ test("two Starts at the same moment start one session and one inference process"
   await expect.poll(async () => [await notice(a).innerText(), await notice(b).innerText()].sort()).toEqual(["Indexing is already running.", "Indexing started."]);
   const total = conversationCount();
   await expect(status(a)).toHaveText(`All ${total.toLocaleString("en-US")} conversations are indexed.`, { timeout: 120_000 });
+  // The notices were about the run: gone once it has finished (UX audit F20).
+  await expect(status(b)).toHaveText(`All ${total.toLocaleString("en-US")} conversations are indexed.`);
+  await expect(notice(a)).toHaveText("");
+  await expect(notice(b)).toHaveText("");
+  await expect(startButton(a)).toBeHidden();
   expect(inferenceEvents(EVENTS).filter((e) => e === "init").length).toBe(inits + 1);
   expectIntact();
   await a.close();
@@ -110,7 +118,7 @@ test("a missing model file: the panel and the home page say how to install it, a
   await expect(homeStep(page, "index")).toHaveAttribute("data-state", "current");
   await expect(homeStep(page, "index").getByRole("link", { name: "Continue indexing" })).toHaveAttribute("href", "/import#semantic-index-title");
   await expect(homeStep(page, "explore")).toHaveAttribute("data-state", "available");
-  await expect(homeStep(page, "explore").getByRole("link", { name: "Open the graph" })).toHaveAttribute("href", "/graph");
+  await expect(homeStep(page, "explore").getByRole("link", { name: "Open the landscape" })).toHaveAttribute("href", "/graph");
   const aside = `${MODEL_FILE}.aside`;
   fs.renameSync(MODEL_FILE, aside);
   try {
@@ -137,20 +145,20 @@ test("a missing model file: the panel and the home page say how to install it, a
   await expect(homeStep(page, "explore")).toHaveAttribute("data-state", "current");
   // The map stays the primary action; the graph follows it, as a secondary button.
   const explore = homeStep(page, "explore").getByRole("link");
-  await expect(explore).toHaveText(["Open the map", "Open the graph", "Search", "All conversations"]);
+  await expect(explore).toHaveText(["Open the mind map", "Open the landscape", "Search", "All conversations"]);
   const cls = (name: string) => homeStep(page, "explore").getByRole("link", { name }).getAttribute("class");
-  expect(await cls("Open the graph")).toBe(await cls("Search"));
-  expect(await cls("Open the map")).not.toBe(await cls("Open the graph"));
+  expect(await cls("Open the landscape")).toBe(await cls("Search"));
+  expect(await cls("Open the mind map")).not.toBe(await cls("Open the landscape"));
   for (const viewport of [{ width: 375, height: 812 }, { width: 640, height: 400 }]) {
     await page.setViewportSize(viewport);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
   await page.setViewportSize({ width: 1280, height: 720 });
-  await homeStep(page, "explore").getByRole("link", { name: "Open the graph" }).click();
+  await homeStep(page, "explore").getByRole("link", { name: "Open the landscape" }).click();
   await expect(page).toHaveURL("/graph");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.goto("/");
-  await homeStep(page, "explore").getByRole("link", { name: "Open the map" }).click();
+  await homeStep(page, "explore").getByRole("link", { name: "Open the mind map" }).click();
   await expect(page).toHaveURL("/map");
 });
 
@@ -186,7 +194,7 @@ test("search by meaning: the matching conversation first, why it matched, the pa
   await searchFor(page, MEANING_TEXT);
   const first = page.locator("ol > li").first();
   await expect(first.getByRole("link")).toHaveText("Zqlantern log");
-  await expect(first.getByTestId("matched-by")).toHaveText("Similar meaning · matches your words");
+  await expect(first.getByTestId("matched-by")).toHaveText("Found by meaning · matches your words");
   await expect(first).toContainText("weathered logbook");
   await first.getByRole("link").click();
   await expect(page).toHaveURL(/\/conversations\/[^/?#]+#m-2$/);
@@ -199,7 +207,8 @@ test("search by meaning: close matches first; Other results expands on the same 
   const close = await page.locator("ol").first().locator("> li").count();
   expect(close).toBeGreaterThanOrEqual(1);
   expect(close).toBeLessThan(50);
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText(`${close} matching conversation${close === 1 ? "" : "s"}`);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(`Closest in meaning: ${close} conversation${close === 1 ? "" : "s"}`);
+  await expect(page.getByTestId("meaning-results-note")).toContainText("even when none of them is really about it");
   const toggle = page.getByRole("button", { name: `Other results (${50 - close})` });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByRole("list", { name: "Other results" })).toHaveCount(0);
@@ -215,7 +224,7 @@ test("search by meaning: close matches first; Other results expands on the same 
   expect(requests).toBe(0); // expanded from the same response
   const labels = await page.getByTestId("matched-by").allInnerTexts();
   expect(labels).toHaveLength(50);
-  expect(new Set(labels)).toEqual(new Set(["Similar meaning"]));
+  expect(new Set(labels)).toEqual(new Set(["Found by meaning"]));
 });
 
 test("search by meaning says when conversations aren't indexed yet", async ({ page, baseURL }) => {

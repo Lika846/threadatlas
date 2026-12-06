@@ -143,7 +143,7 @@ export function ImportForm({ maxBytes }: { maxBytes: number }) {
           <BatchSummaryView summary={phase.body.batch} />
           {phase.body.batch.counts.added + phase.body.batch.counts.updated > 0 && (
             <p className={`mt-6 max-w-prose ${NOTE.info}`} data-testid="import-next-step">
-              <strong>Next:</strong> index the new and changed conversations, so the map, search by meaning and related conversations
+              <strong>Next:</strong> index the new and changed conversations, so the mind map, search by meaning and related conversations
               include them.{" "}
               <a href="#semantic-index-title" className={LINK}>
                 Go to indexing

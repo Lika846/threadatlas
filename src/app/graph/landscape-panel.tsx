@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BUTTON_SECONDARY, FOCUS, LINK, MUTED, NOTE } from "@/components/styles";
+import { plainPassage } from "@/lib/conversations/plain-passage";
 import type { ConversationThemes, RelationshipEvidence } from "@/lib/semantic/graph/global-graph";
 import { graphHref } from "@/lib/semantic/graph/graph-params";
 import { COLOURED_THEMES, edgesOf, themeColour, type EdgeView, type Landscape, type Mode } from "@/lib/semantic/graph/landscape";
@@ -134,11 +135,11 @@ function Overview({ model, mode, themeName, filter, setFilter, colourByTheme, se
 function ThemeNote({ status }: { status: Landscape["overview"]["themes"]["status"] }) {
   const text =
     status === "preparing"
-      ? "Themes are still being prepared for the map; they will be added here when ready."
+      ? "Themes are still being prepared for the mind map; they will be added here when ready."
       : status === "absent"
-        ? "Themes appear once the map has been prepared."
+        ? "Themes appear once the mind map has been prepared."
         : status === "unavailable"
-          ? "Themes aren't shown: the index changed since the map was prepared, or the map has no themes."
+          ? "Themes aren't shown: the index changed since the mind map was prepared, or the mind map has no themes."
           : status === "fallback"
             ? "Themes come from grouping whole conversations, because grouping by sections isn't available."
             : null;
@@ -148,7 +149,7 @@ function ThemeNote({ status }: { status: Landscape["overview"]["themes"]["status
       {text}{" "}
       {(status === "absent" || status === "unavailable") && (
         <Link href="/map" className={LINK}>
-          Open the Map
+          Open the mind map
         </Link>
       )}
     </p>
@@ -202,7 +203,7 @@ function Selected({ model, mode, selected, onSelect, themeName, onStale }: Props
           Explore connections
         </Link>
         <Link href={atlasHref({ conversation: id })} className={LINK}>
-          Show on the map
+          Show on the mind map
         </Link>
       </p>
 
@@ -243,7 +244,8 @@ function Selected({ model, mode, selected, onSelect, themeName, onStale }: Props
         )}
       </div>
 
-      <h3 className={H3}>Similar in meaning ({edges.length})</h3>
+      <h3 className={H3}>Related conversations ({edges.length})</h3>
+      {edges.length > 0 && <p className={`mt-0.5 ${MUTED}`} data-testid="landscape-link-counts">{linkCounts(edges)}</p>}
       {edges.length === 0 ? (
         <p className={`mt-1 ${MUTED}`} data-testid="landscape-no-links">
           No conversation is close enough in meaning to be linked. Its position is approximate: nearby dots aren&apos;t necessarily similar.
@@ -260,6 +262,17 @@ function Selected({ model, mode, selected, onSelect, themeName, onStale }: Props
       </p>
     </div>
   );
+}
+
+/**
+ * What the count above counts (UX audit F6): relationships in both directions. Its own related
+ * list (the reader's count, at most 5) and the conversations that list it among theirs.
+ */
+export function linkCounts(edges: readonly EdgeView[]): string {
+  const own = edges.filter((e) => e.inOwnList).length;
+  const listIt = edges.length - own;
+  const ownText = `${own} in this conversation's related list`;
+  return listIt === 0 ? `${ownText}.` : `${ownText}, ${listIt} more ${listIt === 1 ? "lists" : "list"} it among ${listIt === 1 ? "its" : "theirs"}.`;
 }
 
 function provenance(e: EdgeView): string {
@@ -304,7 +317,7 @@ function LinkItem({ model, from, e, onSelect, onStale }: { model: Landscape; fro
         {provenance(e)}
       </p>
       <button type="button" onClick={why} aria-expanded={open} aria-controls={panelId} className={`mt-1 text-xs font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 ${FOCUS}`}>
-        {open ? "Hide why" : "Why?"}
+        Why related?
       </button>
       {open && (
         <div id={panelId} className="mt-2" data-testid="landscape-evidence">
@@ -331,7 +344,7 @@ function LinkItem({ model, from, e, onSelect, onStale }: { model: Landscape; fro
 function Passage({ label, p }: { label: string; p: { text: string; messageNumber: number; href: string } }) {
   return (
     <figure>
-      <blockquote className="border-l-2 border-neutral-300 pl-2 text-sm whitespace-pre-line text-neutral-800 dark:border-neutral-700 dark:text-neutral-200">{p.text}</blockquote>
+      <blockquote className="border-l-2 border-neutral-300 pl-2 text-sm whitespace-pre-line text-neutral-800 dark:border-neutral-700 dark:text-neutral-200">{plainPassage(p.text)}</blockquote>
       <figcaption className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">
         <span className="break-words">{label}</span>,{" "}
         <Link href={p.href} className={LINK}>

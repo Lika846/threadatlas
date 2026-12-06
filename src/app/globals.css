@@ -50,3 +50,14 @@ article[data-linked] {
 body:has(#main-content > [data-layout="wide"]) .page-width {
   max-width: 96rem;
 }
+
+/*
+ * Dates never break in the middle ("2026-↵05-23 22:17 UTC"; UX audit F18). Only <time>
+ * elements with a datetime value: the long text shown for an undisplayable date may still
+ * wrap. In the base layer, so a utility class can override it.
+ */
+@layer base {
+  time[datetime] {
+    white-space: nowrap;
+  }
+}
